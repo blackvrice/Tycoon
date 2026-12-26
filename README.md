@@ -165,3 +165,4 @@ Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 
 ## Documentation
 
 - [Development Status](DEVELOPMENT_STATUS.md)
+- [완성판 게임 설계](docs/GAME_DESIGN.md) · [기술 설계와 구현 순서](docs/TECH_DESIGN.md)
