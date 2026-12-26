@@ -154,8 +154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.UI.InventoryShopUIController
   createDebugRuntimeData: 0
-  inventoryCapacity: 36
-  startGold: 100
   shopItems: []
   hotbarControl: {fileID: 1300000000000000303}
   startClosed: 1
@@ -302,7 +300,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19c8f6e5e6dc493782dd798645221c9b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.UI.InventoryUIController
-  inventoryCapacity: 36
   hotbarControl: {fileID: 1300000000000000303}
   startClosed: 1
 --- !u!1 &1300000000000000500
@@ -376,7 +373,3 @@ MonoBehaviour:
   startClosed: 1
   settingsManager: {fileID: 0}
   gameManager: {fileID: 0}
-  farmTileControl: {fileID: 0}
-  hotbarControl: {fileID: 0}
-  inventoryUIController: {fileID: 0}
-  inventoryShopUIController: {fileID: 0}

@@ -44,5 +44,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79a9b674f2a64af39e4834f6f6cae23d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameSession
-  defaultInventoryCapacity: 36
-  defaultGold: 100

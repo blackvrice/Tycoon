@@ -4,7 +4,7 @@
 
 ## 1. 구조를 바꾸는 이유
 
-지금은 밭, 동물, 나무, 시설의 상태를 **그 씬의 컨트롤러가** 들고 있다. 그래서 상태마다 별도의 임시 보관 장치가 붙었고, 빠뜨린 곳마다 결함이 됐다.
+M1 전에는 밭, 동물, 나무, 시설의 상태를 **그 씬의 컨트롤러가** 들고 있었다. 그래서 상태마다 별도의 임시 보관 장치가 붙었고, 빠뜨린 곳마다 결함이 됐다.
 
 | 상태 | 씬을 떠날 때 | 결과 |
 |---|---|---|
@@ -13,7 +13,7 @@
 | 방목장 동물 | 없음 | D1 소실 |
 | 나무 | 없음 | D2 즉시 부활 |
 
-축산, 시장, 주문, 대출을 이 구조에 얹으면 보관 장치가 네 개 더 생긴다. 그래서 콘텐츠보다 구조를 먼저 바꾼다.
+축산, 시장, 주문, 대출을 이 구조에 얹으면 보관 장치가 네 개 더 생긴다. 그래서 콘텐츠보다 구조를 먼저 바꿨다(M1).
 
 ## 2. 목표 구조
 
@@ -33,6 +33,8 @@
 
 ### 2.1 WorldState
 
+아래는 M4까지 마친 모습이다. 필드는 그 기능을 만드는 단계에서 추가한다.
+
 ```csharp
 [Serializable]
 public sealed class WorldState
@@ -50,6 +52,19 @@ public sealed class WorldState
     public ProgressState progress;   // toolLevel, tutorialStep, endingSeen, dailyIncome[]
 }
 ```
+
+M1에서 만든 것은 다음과 같다. 규칙은 아직 틱 단위다.
+
+| 상태 | M1에 있는 필드 | 바뀌는 단계 |
+|---|---|---|
+| `clock` | `tick` | M2에서 `day`, `minuteOfDay` |
+| `player` | `scene`, `position`, `hotbarSlot`, `inventory[]` | |
+| `farm` | `tiles[]`(빈 땅 제외), `structures[]` | M4에서 구획, 스프링클러 |
+| `livestock` | `nextAnimalId`, `animals[]{ id, kind, productionTick, hasProduct }` | M4에서 닭장, 급여 |
+| `forest` | `felledTrees[]{ index, regrowTicksRemaining }` | M2에서 `regrowDay` |
+| `economy` | `gold` | M3에서 누적 매출, 수요 |
+
+시간이 지나 생기는 변화는 `WorldTicker.Tick(WorldState, ContentCatalog)` 한 곳에서 처리하고, M2에서 `DaySettlement`로 바꾼다. 상태가 통째로 바뀌면 `GameSession.WorldReplaced`가 알리고, 열려 있는 씬의 컨트롤러가 다시 그린다.
 
 - `GameSession`이 `WorldState`를 하나 소유한다. 새 게임은 `NewGameFactory.Create()`가 만든 새 객체로 **통째로 교체**한다. 시작 도구와 씨앗도 여기서 넣으므로 씬 오브젝트가 빠져서 생긴 D9가 재발하지 않는다.
 - 등급은 저장하지 않고 `lifetimeRevenue`에서 계산한다.
@@ -75,42 +90,44 @@ public sealed class WorldState
 
 ### 2.3 데이터
 
-- `GameDatabase`를 씬 오브젝트에서 `Resources/ContentCatalog.asset`으로 옮긴다. 모든 씬이 같은 목록을 보고, `AnimalContentBootstrap`과 `StructureContentBootstrap`이 리플렉션으로 비공개 목록에 끼워 넣는 코드가 사라진다.
+- (M1 완료) 아이템, 작물, 동물, 시설, 상점 재고, 시작 구성을 `Resources/ContentCatalog.asset` 하나에 모았다. 모든 씬이 같은 목록을 보므로 어디서 불러와도 아이템이 사라지지 않는다(D10). 씬마다 있던 `GameDatabase`와, 리플렉션으로 목록을 끼워 넣던 코드는 없앴다. **새 콘텐츠는 이 에셋에 등록해야 저장된다.**
 - `CropData`: `growDays`, `regrowDays`, `unlockRank`, `dailyDemand` 추가. `ticksPerStage`와, 실제와 다른 값을 돌려주는 `GetTotalGrowthTicks()`(D7) 제거. 그림 단계는 `자란 일수 / growDays` 비율로 고른다.
 - `ItemData.itemName`은 한국어로 바꾸고 `itemId`는 유지한다. 저장 호환은 ID가 책임진다.
 - 가격이 `CropData`, `ItemData`, 상점 목록에 중복돼 있다. `ItemData` 하나만 남긴다.
 - 등급, 구획, 도구, 대출 표는 `BalanceConfig.asset` 하나에 모은다.
 
-### 2.4 저장 v3
+### 2.4 저장 v3 (M1 완료)
 
-- 임시 파일에 쓴 뒤 교체하고, 직전 저장은 `save_data.bak`으로 남긴다. 지금은 바로 덮어써서 저장 중 종료되면 파일이 깨진다.
-- 불러오기에 실패하면 `.bak`을 시도하고, 그것도 안 되면 이유를 화면에 알린다. 지금은 로그만 남는다.
-- v2 파일은 골드, 인벤토리, 밭만 옮기고 나머지는 새로 시작한다. 원본은 `save_data.v2.json`으로 보관한다. 농장에 놓인 동물은 구매가로 환불한다.
-- 상점과 정산 화면에서는 수동 저장을 막아 중간 상태가 저장되지 않게 한다.
+- 임시 파일에 쓴 뒤 교체하고, 직전 저장은 `save_data.bak`으로 남긴다. 저장 중에 꺼져도 둘 중 하나는 온전하다.
+- 최근 저장이 깨졌으면 `save_data.corrupt.json`으로 옮기고 `.bak`을 불러온다. 둘 다 안 되면 이유를 화면에 알린다. 더 새로운 버전의 저장은 불러오지도 덮어쓰지도 않도록 타이틀에서 멈춘다.
+- v2 파일은 골드, 인벤토리, 밭, 농장 시설을 옮기고 시간과 위치는 새로 시작한다. 원본은 `save_data.v2.json`으로 보관한다. 농장에 놓인 동물은 구매가로 환불하고, 도끼가 없으면 하나 넣어 준다. 이제 도끼 없이는 나무를 벨 수 없기 때문이다.
+- (M2) 상점과 정산 화면에서는 수동 저장을 막아 중간 상태가 저장되지 않게 한다.
 
 ## 3. 파일별 변경
 
+**M1**은 M1에서 끝난 항목이다.
+
 | 대상 | 처리 | 내용 |
 |---|---|---|
-| `Inventory`, `InventorySlot`, `ItemStack` | 유지 | `CanReceive(item, amount)` 추가. 같은 검사가 6개 클래스에 복사돼 있음 |
+| `Inventory`, `InventorySlot`, `ItemStack` | 유지 | **M1** `CanReceive(item, amount)`로 6개 클래스에 복사돼 있던 검사를 모음 |
 | `InputManager`, `GameWorldGrid`, `CameraMove`, `SceneTransitionController`, `SettingsManager`, `AudioManager` | 유지 | |
-| `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | 일 단위 성장. `OnCatchupTick`, `ApplyCatchupTicks` 삭제 |
-| `FarmTileControl` | 축소 | 타일맵 그리기만. 출발 시각과 캐시 코드 삭제 |
+| `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | **M1** 상태를 `WorldState` 기록에 두고 실제 시계 보정 삭제. M2에서 일 단위 성장 |
+| `FarmTileControl` | 축소 | **M1** 타일맵 그리기만. 출발 시각과 캐시 코드 삭제 |
 | `FarmInteractionController` | 수정 | 도구 단계별 대상 칸 계산 |
 | `TickManager` | 교체 | `GameClock`. 화면이 열려 있으면 정지 |
-| `GameManager` | 축소 | 상태 전환과 저장 요청만 |
-| `GameSession` | 수정 | `WorldState` 소유. 개별 캐시 필드 삭제 |
-| `SaveManager` | 수정 | `WorldState` 직렬화, 안전한 쓰기, v2 변환 |
+| `GameManager` | 축소 | **M1** 상태 전환과 저장 요청만 |
+| `GameSession` | 수정 | **M1** `WorldState` 소유. 개별 캐시 필드 삭제 |
+| `SaveManager` | 수정 | **M1** `WorldState` 직렬화, 안전한 쓰기, v2 변환 |
 | `ShopSystem` | 수정 | 수요량과 60% 가격 |
-| `AnimalPenController` + `LivestockYardController` | 통합 | `LivestockView` 하나. 농장 배치 기능 삭제 |
-| `ResourceStructureController`, `RanchTreeController` | 수정 | 상태를 `WorldState`로. 도끼 확인 추가(D5) |
+| `AnimalPenController` + `LivestockYardController` | 통합 | **M1** 농장 배치 기능을 삭제하고 `LivestockYardController`만 남김 |
+| `ResourceStructureController`, `RanchTreeController` | 수정 | **M1** 상태를 `WorldState`로. 도끼 확인 추가(D5) |
 | `LocalMerchantNpc` + `MarketplaceShopkeeper` | 통합 | 역할이 같은 상인 둘을 하나로 |
-| `StartingInventoryLoader` | 삭제 | `NewGameFactory`로 이동 |
+| `StartingInventoryLoader`, `GameDatabase`, `GameStartRequest` | 삭제 | **M1** `NewGameFactory`, `ContentCatalog`, `GameSession`으로 이동 |
 | `FirstPlayGuideController` | 수정 | 3일 구성, 진행도를 저장 파일로 |
-| `Scripts/Network` 14개 | 삭제 | 어디에도 연결되지 않음 |
-| 신규 | | `WorldState`, `DaySettlement`, `Market`, `LoanLedger`, `OrderBoard`, `FarmRank`, `Workshop`, `NewGameFactory`, 정산·주문·대화 화면 |
+| `Scripts/Network` 14개 | 삭제 | M0. 어디에도 연결되지 않음 |
+| 신규 | | **M1** `WorldState`, `WorldTicker`, `NewGameFactory`, `SaveMigration`, `ContentCatalog`. 이후 `DaySettlement`, `Market`, `LoanLedger`, `OrderBoard`, `FarmRank`, `Workshop`, 정산·주문·대화 화면 |
 
-씬 검색(`FindFirstObjectByType`, `FindObjectsByType`)은 현재 30개 파일에 97곳이다. 한꺼번에 없애지 않고, 손대는 파일에서만 씬의 `GameplayContext` 참조로 바꾼다.
+씬 검색(`FindFirstObjectByType`, `FindObjectsByType`)은 M1 전에 30개 파일에 97곳이었다. 한꺼번에 없애지 않고, 손대는 파일에서만 씬의 `GameplayContext` 참조로 바꾼다.
 
 ## 4. 테스트
 
@@ -121,7 +138,7 @@ public sealed class WorldState
 | 씬 계약 | 5개 씬 로드, 필수 오브젝트, 씬 왕복 후 상태 동일 | PlayMode. 현재 테스트 확장 |
 | 화면 | 3개 해상도 경계, 새 화면 3종 | PlayMode. 현재 테스트 확장 |
 
-D1~D9는 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. 지금은 씬을 오가는 PlayMode 테스트가 실제 저장 폴더의 `save_data.json`을 덮어쓴다. 저장 경로를 주입할 수 있게 바꿔 플레이 중인 저장 파일을 건드리지 않게 한다.
+결함은 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. D1~D6, D8, D10은 `WorldPersistencePlayModeTests`에, D9는 `WorldRulesPlayModeTests`에 있다. PlayMode 테스트는 `PlayModeTestEnvironment`가 지정한 임시 폴더에 저장하므로 플레이 중인 저장 파일을 건드리지 않는다.
 
 ## 5. 구현 순서
 
@@ -139,6 +156,7 @@ D1~D9는 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. �
 
 - `WorldState`, `NewGameFactory`, `ContentCatalog`, 저장 v3 도입. 틱 규칙은 그대로 두되, 어느 씬에 있든 `WorldState` 전체에 적용한다
 - **완료 기준:** D7을 뺀 D1~D9 테스트 통과. 다섯 씬을 한 바퀴 돌고 저장·불러오기를 해도 `WorldState`가 동일
+- **완료(2026-12-26).** D10을 추가로 찾아 함께 고쳤다. 씬과 프리팹에서는 쓰지 않게 된 오브젝트와 필드만 지웠고, 설치 도구도 같은 구성을 만들도록 맞췄다
 
 ### M2 하루
 

@@ -20,7 +20,8 @@
 
 ### Save / Load / New Game
 
-- Save v2: Scene, 위치, 선택 슬롯, Tick/Day, Gold, Inventory, Farm, Animal, Structure
+- Save v3: `WorldState` 전체(Scene, 위치, 선택 슬롯, Tick, Gold, Inventory, Farm, 축사, 시설, 나무)
+- 임시 파일에 쓴 뒤 교체, 직전 저장 백업과 복구, v2 저장 자동 변환
 - 작물 단계 내부 `GrowthTick`까지 저장·복원
 - New Game: 저장 삭제, 세션 초기화, 시작 인벤토리 재지급
 - 씬 전환 전 자동 저장과 Title Load의 저장 Scene 복귀
@@ -39,7 +40,7 @@
 - Farm scene setup 도구의 Unity 6 Tile 경로와 3종 작물 wiring
 - Windows Portfolio Build 메뉴/CLI
 - C# compile 3종 warning 0 / error 0
-- Unity EditMode 4/4, PlayMode 80/80 (2026-12-26)
+- Unity EditMode 4/4, PlayMode 109/109 (2026-12-26)
 - 실제 FarmScene 코어 루프 10단계 캡처와 11.15초 README GIF
 - 같은 캡처를 설명 흐름으로 편집한 64초 H.264 무음 시스템 프리뷰
 - Windows Standalone build 성공: `Builds/Windows/Tycoon.exe`, 약 103.4MB

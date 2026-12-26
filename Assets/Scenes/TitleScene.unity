@@ -169,96 +169,6 @@ MonoBehaviour:
   defaultSfxVolume: 0.85
   defaultFullScreen: 1
   defaultVSync: 1
---- !u!1 &87322248
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 87322249}
-  - component: {fileID: 87322250}
-  m_Layer: 0
-  m_Name: GameDatabase
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &87322249
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87322248}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1447876986}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &87322250
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 87322248}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f49048d9381454c91daaff4f571e5cd, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameDatabase
-  itemDataList:
-  - {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
-  - {fileID: 11400000, guid: f2a4650d3c3e98a4b919bd69b0c0cd35, type: 2}
-  - {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
-  - {fileID: 11400000, guid: 1992fad3b5204ba98d3171c800521d33, type: 2}
-  - {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd101, type: 2}
-  - {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}
-  - {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
-  - {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}
-  cropDataList:
-  - {fileID: 11400000, guid: d78ab6b3279e41441aac36c16192410e, type: 2}
-  - {fileID: 11400000, guid: 66822bd71e9e46a4be6182b7c0135996, type: 2}
-  - {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd103, type: 2}
-  shopItems:
-  - item: {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
-    buyPrice: 30
-    sellPrice: 15
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: f2a4650d3c3e98a4b919bd69b0c0cd35, type: 2}
-    buyPrice: 35
-    sellPrice: 18
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
-    buyPrice: 4
-    sellPrice: 1
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: 1992fad3b5204ba98d3171c800521d33, type: 2}
-    buyPrice: 6
-    sellPrice: 1
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd101, type: 2}
-    buyPrice: 10
-    sellPrice: 2
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}
-    buyPrice: 8
-    sellPrice: 6
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
-    buyPrice: 14
-    sellPrice: 10
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}
-    buyPrice: 24
-    sellPrice: 18
-    isUnlocked: 1
 --- !u!1 &144556064
 GameObject:
   m_ObjectHideFlags: 0
@@ -965,7 +875,6 @@ Transform:
   - {fileID: 779857815}
   - {fileID: 49239056}
   - {fileID: 261270081}
-  - {fileID: 87322249}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1555440063
@@ -1147,7 +1056,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5626b8d06d31454481c03aaf7635f3bf, type: 3}
   m_Name:
   m_EditorClassIdentifier: Game.Runtime::Tycoon.UI.TitleUIController
-  gameplaySceneName: MainScene
   sceneFlowManager: {fileID: 261270080}
 --- !u!114 &1998386413
 MonoBehaviour:

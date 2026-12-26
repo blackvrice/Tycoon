@@ -45,7 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameManager
   tickManager: {fileID: 0}
-  startGold: 100
   player: {fileID: 0}
-  itemDataList: []
-  cropDataList: []

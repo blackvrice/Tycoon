@@ -23676,96 +23676,6 @@ Transform:
   - {fileID: 746774714}
   m_Father: {fileID: 1324956468}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &620460391
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 620460393}
-  - component: {fileID: 620460392}
-  m_Layer: 0
-  m_Name: GameDatabase
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &620460392
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 620460391}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f49048d9381454c91daaff4f571e5cd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameDatabase
-  itemDataList:
-  - {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
-  - {fileID: 11400000, guid: f2a4650d3c3e98a4b919bd69b0c0cd35, type: 2}
-  - {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
-  - {fileID: 11400000, guid: 1992fad3b5204ba98d3171c800521d33, type: 2}
-  - {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd101, type: 2}
-  - {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}
-  - {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
-  - {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}
-  cropDataList:
-  - {fileID: 11400000, guid: d78ab6b3279e41441aac36c16192410e, type: 2}
-  - {fileID: 11400000, guid: 66822bd71e9e46a4be6182b7c0135996, type: 2}
-  - {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd103, type: 2}
-  shopItems:
-  - item: {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
-    buyPrice: 30
-    sellPrice: 15
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: f2a4650d3c3e98a4b919bd69b0c0cd35, type: 2}
-    buyPrice: 35
-    sellPrice: 18
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
-    buyPrice: 4
-    sellPrice: 1
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: 1992fad3b5204ba98d3171c800521d33, type: 2}
-    buyPrice: 6
-    sellPrice: 1
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd101, type: 2}
-    buyPrice: 10
-    sellPrice: 2
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}
-    buyPrice: 8
-    sellPrice: 6
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
-    buyPrice: 14
-    sellPrice: 10
-    isUnlocked: 1
-  - item: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}
-    buyPrice: 24
-    sellPrice: 18
-    isUnlocked: 1
---- !u!4 &620460393
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 620460391}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1324956468}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &746774712
 GameObject:
   m_ObjectHideFlags: 0
@@ -24128,9 +24038,7 @@ MonoBehaviour:
   height: 16
   originCell: {x: -8, y: -8}
   initializeOnAwake: 1
-  gameManager: {fileID: 1581139922}
   tickManager: {fileID: 1423235806}
-  maxCatchupDays: 30
   groundTilemap: {fileID: 561481899}
   cropTilemap: {fileID: 965942811}
   wateredOverlayTilemap: {fileID: 2134250248}
@@ -24145,7 +24053,6 @@ MonoBehaviour:
   wateredTileColor: {r: 0.32, g: 0.18, b: 0.09, a: 1}
   cropSpriteMinCellFill: 0.85
   usePaintedTilemapAsGrid: 1
-  loadSaveOnStart: 0
   clearTilemapsOnInitialize: 0
   waterDurationTicks: 48
 --- !u!156049354 &1031141937
@@ -24343,7 +24250,6 @@ Transform:
   - {fileID: 618108273}
   - {fileID: 1528357077}
   - {fileID: 1121766102}
-  - {fileID: 620460393}
   - {fileID: 1423235807}
   - {fileID: 1581139921}
   m_Father: {fileID: 0}
@@ -24582,66 +24488,6 @@ PrefabInstance:
       propertyPath: tickManager
       value: 
       objectReference: {fileID: 1423235806}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: gameDatabase
-      value: 
-      objectReference: {fileID: 620460392}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: cropDataList.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: itemDataList.Array.size
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: startingInventoryLoader
-      value: 
-      objectReference: {fileID: 1852207503}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'cropDataList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: d78ab6b3279e41441aac36c16192410e, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'cropDataList.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 66822bd71e9e46a4be6182b7c0135996, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'cropDataList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd103, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'itemDataList.Array.data[0]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'itemDataList.Array.data[1]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f2a4650d3c3e98a4b919bd69b0c0cd35, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'itemDataList.Array.data[2]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'itemDataList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 1992fad3b5204ba98d3171c800521d33, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'itemDataList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd101, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'itemDataList.Array.data[5]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'itemDataList.Array.data[6]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: 'itemDataList.Array.data[7]'
-      value: 
-      objectReference: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}
     - target: {fileID: 2496647177773269525, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
       propertyPath: m_Name
       value: GameManager
@@ -24698,74 +24544,8 @@ Transform:
   m_Children:
   - {fileID: 1031141938}
   - {fileID: 1913940143}
-  - {fileID: 1852207502}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1852207501
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1852207502}
-  - component: {fileID: 1852207503}
-  m_Layer: 0
-  m_Name: StartingInventory
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1852207502
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1852207501}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1597451996}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1852207503
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1852207501}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b24685eba9e49218eea662fbd3f3a80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Inventory.StartingInventoryLoader
-  player: {fileID: 1135616708}
-  fallbackInventoryCapacity: 36
-  grantOnStart: 1
-  grantOnlyWhenInventoryEmpty: 1
-  clearInventoryBeforeGrant: 0
-  startingItems:
-  - Item: {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
-    Amount: 1
-    PreferredSlot: 0
-  - Item: {fileID: 11400000, guid: f2a4650d3c3e98a4b919bd69b0c0cd35, type: 2}
-    Amount: 1
-    PreferredSlot: 1
-  - Item: {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
-    Amount: 12
-    PreferredSlot: 2
-  - Item: {fileID: 11400000, guid: 1992fad3b5204ba98d3171c800521d33, type: 2}
-    Amount: 8
-    PreferredSlot: 3
-  hotbarControl: {fileID: 502640098}
-  inventoryUIController: {fileID: 502640097}
-  inventoryShopUIController: {fileID: 502640096}
 --- !u!1001 &1872559522
 PrefabInstance:
   m_ObjectHideFlags: 0

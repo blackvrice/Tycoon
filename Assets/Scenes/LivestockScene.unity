@@ -1427,53 +1427,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &633986048
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 633986050}
-  - component: {fileID: 633986049}
-  m_Layer: 0
-  m_Name: GameDatabase
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &633986049
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 633986048}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f49048d9381454c91daaff4f571e5cd, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameDatabase
-  itemDataList: []
-  cropDataList: []
-  shopItems: []
---- !u!4 &633986050
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 633986048}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 890146941}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &636998640
 GameObject:
   m_ObjectHideFlags: 0
@@ -1706,9 +1659,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4d7568e6ecf07244a46c986bb8e2ae4, type: 3}
   m_Name:
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Zones.LivestockYardController
-  animals:
-  - {fileID: 11400000, guid: 2ce08078863a4db8a9fc9214deccdec9, type: 2}
-  - {fileID: 11400000, guid: d9582063118a4f45aede71f73bb44a0d, type: 2}
   penBounds:
     serializedVersion: 2
     x: -6
@@ -2360,7 +2310,6 @@ Transform:
   - {fileID: 1590460026}
   - {fileID: 932970927}
   - {fileID: 1974462143}
-  - {fileID: 633986050}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &932970926
@@ -10401,10 +10350,6 @@ PrefabInstance:
       propertyPath: tickManager
       value:
       objectReference: {fileID: 1606579709}
-    - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: gameDatabase
-      value:
-      objectReference: {fileID: 633986049}
     - target: {fileID: 2496647177773269525, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
       propertyPath: m_Name
       value: GameManager
