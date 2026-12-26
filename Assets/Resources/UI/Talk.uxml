@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Talk.uss"/>
+    <ui:VisualElement name="TalkRoot" class="talk-root hidden">
+        <ui:VisualElement name="TalkBox" class="talk-box" picking-mode="Ignore">
+            <ui:VisualElement name="TalkPortrait" class="talk-portrait" picking-mode="Ignore"/>
+            <ui:Label name="TalkNameLabel" text="은행원 은솔" class="talk-name" picking-mode="Ignore"/>
+            <ui:Button name="TalkSkipButton" text="Esc 건너뛰기" class="talk-skip"/>
+            <ui:Label name="TalkTextLabel" text="" class="talk-text" picking-mode="Ignore"/>
+            <ui:VisualElement name="TalkNextIndicator" class="talk-next" picking-mode="Ignore">
+                <ui:Label text="E ▼" class="talk-next-label" picking-mode="Ignore"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

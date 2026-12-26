@@ -6,9 +6,9 @@
 
 **Portfolio Ready — 코드, 자동 테스트, Windows 빌드, README GIF, 64초 무음 시스템 프리뷰와 최종 Gameplay Video까지 준비 완료.**
 
-핵심 3~5분 루프는 `Title → New Game → Main → Farm → Till → Plant → Water → Sleep → Harvest → Sell → Buy Seed → Save/Load`로 연결되어 있습니다. 첫 플레이 가이드는 Farm/Inventory/Economy 상태를 관찰하며 7단계를 안내합니다.
+핵심 3~5분 루프는 `Title → New Game → Main → Farm → Till → Plant → Water → Sleep → Harvest → Sell → Buy Seed → Save/Load`로 연결되어 있습니다. 첫 플레이 가이드는 게임 상태를 관찰하며 첫 사흘을 12단계로 안내합니다.
 
-새 게임부터 엔딩까지 이어지는 28일 캠페인(M3)에 작물 10종, 밭 구획, 도구 강화, 주문판, 축산, 작업장(M4)이 들어갔습니다. 자동 플레이의 완납일은 여섯 조건 모두 설계의 ±2일 안입니다. 사람이 처음부터 끝까지 해 보는 확인과 안내·그림·음악 다듬기(M5)가 남아 있습니다.
+새 게임부터 엔딩까지 이어지는 28일 캠페인(M3)에 작물 10종, 밭 구획, 도구 강화, 주문판, 축산, 작업장(M4)이 들어갔습니다. 자동 플레이의 완납일은 여섯 조건 모두 설계의 ±2일 안입니다. 3일 안내, 대화 상자, 마을 사람 그림, 배경음악, 타이틀·설정(M5)까지 구현했고, 게임을 모르는 사람 3명이 7일차까지 해 보는 M5 완료 기준과 처음부터 끝까지 해 보는 확인(M6)이 남아 있습니다.
 
 ## Completed
 
@@ -25,8 +25,8 @@
 
 ### Save / Load / New Game
 
-- Save v6: `WorldState` 전체(Scene, 위치, 선택 슬롯, 날짜와 시각, Gold, 대출, 매출 기록, Inventory, Farm, 구획과 강화, 축사, 시설, 나무, 주문, 작업장)
-- 임시 파일에 쓴 뒤 교체, 직전 저장 백업과 복구, v2~v5 저장 자동 변환
+- Save v7: `WorldState` 전체(Scene, 위치, 선택 슬롯, 날짜와 시각, Gold, 대출, 매출 기록, Inventory, Farm, 구획과 강화, 축사, 시설, 나무, 주문, 작업장, 안내와 대화 기록)
+- 임시 파일에 쓴 뒤 교체, 직전 저장 백업과 복구, v2~v6 저장 자동 변환
 - 작물이 자란 날 수를 저장·복원, 정산 직후에는 다음 날 아침 상태로 자동 저장
 - New Game: 저장 삭제, 세션 초기화, 시작 인벤토리 재지급
 - 씬 전환 전 자동 저장과 Title Load의 저장 Scene 복귀
@@ -35,7 +35,10 @@
 
 - 공통 UI Toolkit HUD, Hotbar, Inventory, Shop, Settings, 장부와 주문, 작업장, 잠자기 확인, 밤 정산과 엔딩
 - 날짜/시간, Gold, 등급과 다음 상환일, 선택 도구, 대상 타일/작물, 행동 결과 메시지
-- 7단계 상태 기반 첫 플레이 가이드와 Skip
+- 첫 사흘 12단계 상태 기반 가이드와 길을 가리키는 화살표, Skip
+- 마을 사람 다섯과 대화 상자(도입, 상환일, 연체, 완납, 등급과 새 시설)
+- 타이틀의 이어하기 요약, 새 게임 확인, 만든 사람들과 설정의 타이틀로 돌아가기
+- 타이틀·낮·저녁 배경음악, 씬 이동 중 이어 재생
 - 모달 UI 동안 HUD/Hotbar를 숨겨 제목·닫기 버튼 겹침 제거
 - 1920×1080, 1600×900, 1280×720 렌더 캡처 확인
 
@@ -45,16 +48,17 @@
 - Farm scene setup 도구의 Unity 6 Tile 경로와 도구 wiring
 - Windows Portfolio Build 메뉴/CLI
 - C# compile 3종 warning 0 / error 0
-- Unity EditMode 70/70, PlayMode 141/141 (2026-12-26)
+- Unity EditMode 80/80, PlayMode 154/154 (2026-12-26)
 - 실제 FarmScene 코어 루프 10단계 캡처와 11.15초 README GIF
 - 같은 캡처를 설명 흐름으로 편집한 64초 H.264 무음 시스템 프리뷰
-- Windows Standalone build 성공: `Builds/Windows/Tycoon.exe`, 약 103.6MB
+- Windows Standalone build 성공: `Builds/Windows/Tycoon.exe`, 약 105MB
 - Standalone headless boot에서 Unity 6000.3.10f1과 Title 입력 시스템 초기화 확인
 
 ## Known Issues
 
 - 밸런스는 자동 플레이로만 맞췄습니다. 사람이 끝까지 해 본 기록이 없고, 이동과 벌목에 쓰는 시간은 가정한 값입니다.
-- 첫 플레이 안내는 밭과 상점까지만 다룹니다. 주문판, 축산, 작업장은 가까이 갔을 때의 짧은 안내만 있습니다(M5).
+- 안내와 대화가 처음 하는 사람에게 충분한지는 아직 확인하지 않았습니다. 배경음악도 크기와 이음매만 숫자로 확인했습니다.
+- 농장 씬의 카메라에 `MainCamera` 태그가 없어, 마우스로 가리킨 칸을 고르는 기능(`preferMouseTarget`)이 동작하지 않고 늘 바라보는 칸이 대상이 됩니다.
 - 가지와 파인애플은 28일 안에서는 같은 등급의 호박, 멜론보다 칸당 이익이 낮습니다. 값은 사람이 해 본 뒤 정합니다(M6).
 - Headless Standalone 로그에서 Unity 외부 서비스 인증서 경고가 발생할 수 있습니다. 게임 코드 예외나 오프라인 루프 실패는 확인되지 않았습니다.
 

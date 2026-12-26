@@ -23,6 +23,11 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: b9fc7a29e3b2b614f87705fc90c29b62, type: 3}
   - type: 5
     clip: {fileID: 8300000, guid: 89470a4347b709d46b56c825389c8fd3, type: 3}
+  - type: 6
+    clip: {fileID: 8300000, guid: 4e5269d4adf42bc4687ce32f4ca965af, type: 3}
   footstepClips:
   - {fileID: 8300000, guid: edf281f42e1082348a39960604ba95d5, type: 3}
   - {fileID: 8300000, guid: 8945aa6d39e0e184494d6cad8f9661e8, type: 3}
+  titleMusic: {fileID: 8300000, guid: 8fed9d23cde74d46af679306d63b5215, type: 3}
+  dayMusic: {fileID: 8300000, guid: c7f6d9428f994751baacf688701ac9bb, type: 3}
+  eveningMusic: {fileID: 8300000, guid: 95f6cbd6c29d4c25b274af75e67b3e9e, type: 3}

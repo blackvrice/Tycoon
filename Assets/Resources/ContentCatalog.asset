@@ -133,6 +133,38 @@ MonoBehaviour:
   farmSignSprite: {fileID: 5104417029386251208, guid: 25c94057c62a434bab257b1f0d9afb2b, type: 3}
   emptyTroughSprite: {fileID: 5104417029386251209, guid: 25c94057c62a434bab257b1f0d9afb2b, type: 3}
   fullTroughSprite: {fileID: 5104417029386251210, guid: 25c94057c62a434bab257b1f0d9afb2b, type: 3}
+  villagers:
+  - id: 0
+    displayName: "\uC740\uD589\uC6D0 \uC740\uC194"
+    portrait: {fileID: 5893146198013222912, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    talkingPortrait: {fileID: 5893146198013222913, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    standingSprite: {fileID: 5893146198013222914, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    breathingSprite: {fileID: 5893146198013222915, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+  - id: 1
+    displayName: "\uC0C1\uC778 \uBCF4\uB9AC"
+    portrait: {fileID: 5893146198013222916, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    talkingPortrait: {fileID: 5893146198013222917, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    standingSprite: {fileID: 5893146198013222918, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    breathingSprite: {fileID: 5893146198013222919, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+  - id: 2
+    displayName: "\uBAA9\uC218 \uB3C4\uB2F4"
+    portrait: {fileID: 5893146198013222920, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    talkingPortrait: {fileID: 5893146198013222921, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    standingSprite: {fileID: 5893146198013222922, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    breathingSprite: {fileID: 5893146198013222923, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+  - id: 3
+    displayName: "\uB098\uBB34\uAFBC \uC0B0\uC774"
+    portrait: {fileID: 5893146198013222924, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    talkingPortrait: {fileID: 5893146198013222925, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    standingSprite: {fileID: 5893146198013222926, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    breathingSprite: {fileID: 5893146198013222927, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+  - id: 4
+    displayName: "\uBAA9\uC7A5\uC9C0\uAE30 \uB2EC\uB798"
+    portrait: {fileID: 5893146198013222928, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    talkingPortrait: {fileID: 5893146198013222929, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    standingSprite: {fileID: 5893146198013222930, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+    breathingSprite: {fileID: 5893146198013222931, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+  guideArrowSprite: {fileID: 5893146198013222932, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
   startingGold: 100
   startingItems:
   - item: {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}

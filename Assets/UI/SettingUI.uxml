@@ -35,7 +35,8 @@
                     <ui:Toggle name="VSyncToggle" value="true" class="setting-toggle"/>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="setting-section">
+            <!-- 타이틀에서는 저장할 게임이 없으므로 이 묶음과 '타이틀로'를 감춘다 -->
+            <ui:VisualElement name="GameSection" class="setting-section">
                 <ui:Label text="게임" class="section-title"/>
                 <ui:VisualElement class="game-actions-row">
                     <ui:Button name="SaveGameButton" text="저장" class="secondary-button"/>
@@ -46,6 +47,7 @@
             </ui:VisualElement>
             <ui:VisualElement class="setting-actions">
                 <ui:Button name="ResetSettingsButton" text="초기화" class="secondary-button"/>
+                <ui:Button name="TitleButton" text="타이틀로" class="secondary-button"/>
                 <ui:Button name="QuitGameButton" text="게임 종료" class="danger-button"/>
                 <ui:Button name="ResumeButton" text="돌아가기" class="primary-button"/>
             </ui:VisualElement>

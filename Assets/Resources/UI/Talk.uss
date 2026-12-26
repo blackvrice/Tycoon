@@ -1,0 +1,91 @@
+/* 상자 그림(304x64)을 세 배로 보여 준다. 안쪽 요소의 위치는 그림의 액자와 말풍선에 맞춘 값이다. */
+.talk-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 28px;
+    background-color: rgba(18, 20, 24, 0.28);
+}
+
+.talk-box {
+    width: 912px;
+    height: 192px;
+    flex-shrink: 0;
+    background-image: url("project://database/Assets/Sprite/Sprout%20Lands%20-%20UI%20Pack%20-%20Basic%20pack/Sprite%20sheets/Dialouge%20UI/Premade%20dialog%20box%20%20big.png?fileID=2800000&guid=5295275d94e3da54993bc5ae203633e0&type=3#Premade dialog box  big");
+    background-size: 100% 100%;
+}
+
+.talk-portrait {
+    position: absolute;
+    left: 48px;
+    top: 45px;
+    width: 96px;
+    height: 96px;
+    background-size: 100% 100%;
+}
+
+.talk-name {
+    position: absolute;
+    left: 190px;
+    top: 20px;
+    padding: 0;
+    margin: 0;
+    color: rgb(92, 55, 52);
+    font-size: 19px;
+    -unity-font-style: bold;
+}
+
+.talk-skip {
+    position: absolute;
+    right: 30px;
+    top: 18px;
+    height: 28px;
+    margin: 0;
+    padding: 2px 10px;
+    border-width: 1px;
+    border-color: rgb(182, 137, 98);
+    border-radius: 6px;
+    background-color: rgb(232, 207, 166);
+    color: rgb(122, 82, 66);
+    font-size: 13px;
+}
+
+.talk-skip:hover {
+    background-color: rgb(243, 229, 194);
+}
+
+.talk-text {
+    position: absolute;
+    left: 204px;
+    top: 62px;
+    width: 664px;
+    height: 88px;
+    padding: 0;
+    margin: 0;
+    color: rgb(74, 48, 52);
+    font-size: 19px;
+    -unity-text-align: middle-left;
+    white-space: normal;
+}
+
+.talk-next {
+    position: absolute;
+    right: 40px;
+    bottom: 15px;
+}
+
+.talk-next-label {
+    margin: 0;
+    padding: 0;
+    color: rgb(122, 82, 66);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.hidden {
+    display: none;
+}

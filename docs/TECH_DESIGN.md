@@ -33,13 +33,13 @@ M1 전에는 밭, 동물, 나무, 시설의 상태를 **그 씬의 컨트롤러�
 
 ### 2.1 WorldState
 
-M4까지 마친 모습이다. 필드는 그 기능을 만드는 단계에서 추가한다.
+M5까지 마친 모습이다. 필드는 그 기능을 만드는 단계에서 추가한다.
 
 ```csharp
 [Serializable]
 public sealed class WorldState
 {
-    public int version = 6;
+    public int version = 7;
     public ClockState clock;         // day(1부터), minuteOfDay(360~1320)
     public PlayerState player;       // scene, position, hotbar, inventory[]
     public FarmState farm;           // unlockedPlots, tiles[], structures[](스프링클러, 벌목소)
@@ -49,30 +49,31 @@ public sealed class WorldState
     public EconomyState economy;     // gold, lifetimeRevenue, soldToday[]{ itemId, amount }
     public LoanState loan;           // principal, prepaid, missedPayments, paidOffDay
     public OrderState orders;        // active[]{ itemId, amount, dueDay, unitPrice }, randomState
-    public ProgressState progress;   // toolLevel, endingSeen, (M5) tutorialStep, dailyIncome[], bestIncome, harvests[]
+    public ProgressState progress;   // toolLevel, endingSeen, guideStep, introPending, seen[], dailyIncome[], bestIncome, harvests[]
 }
 ```
 
-M4까지 만든 것은 다음과 같다.
+종류별 필드는 다음과 같다.
 
-| 상태 | 지금 있는 필드 | 바뀌는 단계 |
-|---|---|---|
-| `clock` | `day`, `minuteOfDay` | |
-| `player` | `scene`, `position`, `hotbarSlot`, `inventory[]` | |
-| `farm` | `tiles[]{ x, y, state, isWatered, cropId, grownDays }`(빈 땅 제외), `unlockedPlots`, `structures[]{ x, y, structureId, hasProduct }` | |
-| `livestock` | `nextAnimalId`, `animals[]{ id, kind, isFed, hasProduct }`, `hasCoop`, `hasBarn`, `hasFeeder` | |
-| `forest` | `felledTrees[]{ index, regrowDay }` | |
-| `economy` | `gold`, `todayIncome`, `todaySpending`, `lifetimeRevenue`, `soldToday[]{ itemId, amount }` | |
-| `loan` | `principal`, `prepaid`, `missedPayments`, `paidOffDay` | |
-| `orders` | `active[]{ itemId, amount, unitPrice, dueDay }`, `randomState` | |
-| `workshop` | `isBuilt`, `jobs[]{ recipeId, amount, readyAtMinute }` | |
-| `progress` | `toolLevel`, `endingSeen`, `dailyIncome[]`(최근 7일), `bestIncome`, `bestIncomeDay`, `harvests[]{ cropId, count }` | M5에서 안내 |
+| 상태 | 필드 |
+|---|---|
+| `clock` | `day`, `minuteOfDay` |
+| `player` | `scene`, `position`, `hotbarSlot`, `inventory[]` |
+| `farm` | `tiles[]{ x, y, state, isWatered, cropId, grownDays }`(빈 땅 제외), `unlockedPlots`, `structures[]{ x, y, structureId, hasProduct }` |
+| `livestock` | `nextAnimalId`, `animals[]{ id, kind, isFed, hasProduct }`, `hasCoop`, `hasBarn`, `hasFeeder` |
+| `forest` | `felledTrees[]{ index, regrowDay }` |
+| `economy` | `gold`, `todayIncome`, `todaySpending`, `lifetimeRevenue`, `soldToday[]{ itemId, amount }` |
+| `loan` | `principal`, `prepaid`, `missedPayments`, `paidOffDay` |
+| `orders` | `active[]{ itemId, amount, unitPrice, dueDay }`, `randomState` |
+| `workshop` | `isBuilt`, `jobs[]{ recipeId, amount, readyAtMinute }` |
+| `progress` | `toolLevel`, `endingSeen`, `guideStep`, `introPending`, `seen[]`(들은 대화와 열어 본 화면), `dailyIncome[]`(최근 7일), `bestIncome`, `bestIncomeDay`, `harvests[]{ cropId, count }` |
 
 하루 안에서 저절로 바뀌는 것은 `clock.minuteOfDay`뿐이다. 나머지 변화는 모두 밤에 `DaySettlement.Run` 한 곳에서 일어난다. 상태가 통째로 바뀌면 `GameSession.WorldReplaced`가 알리고, 열려 있는 씬의 컨트롤러가 다시 그린다.
 
 - `GameSession`이 `WorldState`를 하나 소유한다. 새 게임은 `NewGameFactory.Create()`가 만든 새 객체로 **통째로 교체**한다. 시작 도구와 씨앗도 여기서 넣으므로 씬 오브젝트가 빠져서 생긴 D9가 재발하지 않는다.
 - 등급은 저장하지 않고 `lifetimeRevenue`에서 계산한다. 이 값에는 상점에서 살 수 없는 것(수확물, 생산물, 목재)을 판 돈만 더하므로, 씨앗을 사고되파는 것으로는 등급이 오르지 않는다.
 - 다음 납부액도 저장하지 않는다. `BalanceConfig`의 일정, 남은 원금, 미리 낸 돈(`prepaid`)에서 `LoanLedger.GetSchedule`이 매번 계산한다.
+- (M5 완료) 마을 사람이 할 말도 저장하지 않는다. `StoryTalks.GetPending`이 날짜, 등급, 대출, 건물을 보고 아직 하지 않은 말을 고르고, 다 들은 것만 `seen`에 남긴다. 안내 단계는 `FirstPlayGuide`가 같은 방식으로 판단한다.
 - `JsonUtility`가 사전을 지원하지 않으므로 목록으로 두고, 불러온 뒤 조회용 사전을 만든다.
 
 ### 2.2 밤 정산 순서
@@ -105,40 +106,44 @@ M4까지 만든 것은 다음과 같다.
 - (M4 완료) 한 번만 사는 강화(구획, 도구, 닭장, 외양간, 작업장, 자동 급여기)는 `UpgradeData`, 가공법은 `RecipeData`에 두고 `ContentCatalog`에 등록한다. 값과 등급은 다른 물건처럼 `ItemData`에 있고, 목재가 드는 물건은 `woodCost`를 쓴다. 강화는 사는 즉시 `FarmUpgrades`가 `WorldState`에 적용하며 인벤토리에 들어가지 않는다.
 - (M4 완료) `StructureData.waterRange`가 0보다 크면 스프링클러, `AnimalData`의 `home`, `capacity`, `feedPerDay`가 사는 건물, 수용 수, 사료를 정한다.
 
-### 2.4 저장 v6 (M4 완료)
+### 2.4 저장 v7 (M5 완료)
 
 - 임시 파일에 쓴 뒤 교체하고, 직전 저장은 `save_data.bak`으로 남긴다. 저장 중에 꺼져도 둘 중 하나는 온전하다.
 - 최근 저장이 깨졌으면 `save_data.corrupt.json`으로 옮기고 `.bak`을 불러온다. 둘 다 안 되면 이유를 화면에 알린다. 더 새로운 버전의 저장은 불러오지도 덮어쓰지도 않도록 타이틀에서 멈춘다.
 - v2 파일은 골드, 인벤토리, 밭, 농장 시설을 옮기고 시간과 위치는 새로 시작한다. 원본은 `save_data.v2.json`으로 보관한다. 농장에 놓인 동물은 구매가로 환불하고, 도끼가 없으면 하나 넣어 준다. 이제 도끼 없이는 나무를 벨 수 없기 때문이다.
 - v3(M1)와 v4(M2) 파일은 골드, 아이템, 밭, 동물, 위치를 그대로 두고 **1일차 06:00에 새 대출로 시작한다.** 대출이 없던 저장을 원래 날짜로 이으면 상환일이 이미 지나 있기 때문이다. 이 사실은 불러온 뒤 화면에 알린다. v3의 작물은 자란 비율을 지키되, 덜 자란 작물이 변환만으로 수확 가능해지지는 않는다. v3에서 베어 둔 나무는 다음 날 아침에 자라고, v4의 나무는 남은 날 수를 지킨다.
 - v5(M3)와 그 이전 파일은 쓰던 밭 구획을 열어 주고, 길이 된 가운데 줄의 작물과 없어진 목장 시설은 구매가로 돌려준다. 이미 동물이 있으면 그 동물이 사는 건물도 지어 준다. v5는 날짜와 대출을 그대로 잇는다.
+- v6(M4)은 안내와 대화 기록만 더한다. v6과 그 이전 저장은 하던 농장이므로 안내를 마친 것으로 치고, 이미 지난 일의 대화는 다시 나오지 않는다.
+- 타이틀은 `SaveManager.Peek`으로 어디까지 했는지만 읽어 보여 준다. 깨진 파일을 옮기는 일은 실제로 불러올 때만 한다.
 - 정산 직후의 자동 저장은 늘 다음 날 아침 집 앞이다. 씬을 옮길 때, 게임을 끌 때, 설정에서 저장할 때는 하루 중간의 시각과 위치를 그대로 저장한다.
-- 상점, 장부, 잠자기 확인, 정산, 엔딩 화면이 열려 있으면 설정이 열리지 않아 수동 저장도 할 수 없다.
+- 상점, 장부, 대화, 잠자기 확인, 정산, 엔딩 화면이 열려 있으면 설정이 열리지 않아 수동 저장도 할 수 없다.
 
 ## 3. 파일별 변경
 
-**M1**~**M4**가 붙은 것은 그 단계에서 끝난 항목이다.
+**M1**~**M5**가 붙은 것은 그 단계에서 끝난 항목이다.
 
 | 대상 | 처리 | 내용 |
 |---|---|---|
 | `Inventory`, `InventorySlot`, `ItemStack` | 유지 | **M1** `CanReceive(item, amount)`로 6개 클래스에 복사돼 있던 검사를 모음 |
-| `InputManager`, `GameWorldGrid`, `CameraMove`, `SceneTransitionController`, `SettingsManager`, `AudioManager` | 유지 | |
+| `InputManager`, `GameWorldGrid`, `CameraMove`, `SceneTransitionController`, `SettingsManager` | 유지 | |
+| `AudioManager` | 수정 | **M5** 배경음악은 씬이 바뀌어도 남는 `MusicPlayer`가 재생. `AudioManager`는 곡과 음량만 알려 줌 |
 | `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | **M1** 상태를 `WorldState` 기록에 두고 실제 시계 보정 삭제. **M2** 일 단위 성장과 재수확 |
 | `FarmTileControl` | 축소 | **M1** 타일맵 그리기만. 출발 시각과 캐시 코드 삭제 |
 | `FarmInteractionController` | 수정 | **M4** 도구 단계별 대상 칸 계산과 범위 표시 |
 | `TickManager` | 교체 | **M2** `GameClock`. 화면이 열려 있거나 씬을 옮기는 동안 정지 |
 | `GameManager` | 축소 | **M1** 상태 전환과 저장 요청만 |
 | `GameSession` | 수정 | **M1** `WorldState` 소유. 개별 캐시 필드 삭제 |
-| `SaveManager` | 수정 | **M1** `WorldState` 직렬화, 안전한 쓰기, v2 변환. **M2** v3 변환. **M3** v4 변환. **M4** v5 변환 |
+| `SaveManager` | 수정 | **M1** `WorldState` 직렬화, 안전한 쓰기, v2 변환. **M2** v3 변환. **M3** v4 변환. **M4** v5 변환. **M5** v6 변환, 타이틀용 요약 읽기 |
 | `ShopSystem` | 수정 | **M3** 가격과 등급은 `ItemData`, 판매 대금은 `Market`을 따름. 판매는 상점이 열려 있을 때만. **M4** 강화와 동물은 사는 즉시 적용, 목재 비용, 살 수 없는 이유 |
 | `GameplayHudInputBridge`, `ShopItemData`, `ShopItemEntry` | 삭제 | **M3** `B` 키는 `UIController`가 장부에 연결하고, 상점 재고는 `ItemData` 목록으로 대체 |
 | `AnimalPenController` + `LivestockYardController` | 통합 | **M1** 농장 배치 기능을 삭제하고 `LivestockYardController`만 남김 |
 | `ResourceStructureController`, `RanchTreeController` | 수정 | **M1** 상태를 `WorldState`로. 도끼 확인 추가(D5). **M4** 시설을 길에도 놓고 괭이로 거둘 수 있음 |
-| `LocalMerchantNpc` + `MarketplaceShopkeeper` | 통합 | 역할이 같은 상인 둘을 하나로 |
+| `LocalMerchantNpc` + `MarketplaceShopkeeper` | 통합 | **M5** 역할이 같은 상인 둘을 `LocalMerchantNpc` 하나로. 겉모습과 다가갔을 때의 안내는 `VillagerFigure`가 맡음 |
 | `StartingInventoryLoader`, `GameDatabase`, `GameStartRequest` | 삭제 | **M1** `NewGameFactory`, `ContentCatalog`, `GameSession`으로 이동 |
-| `FirstPlayGuideController` | 수정 | 3일 구성, 진행도를 저장 파일로 |
+| `FirstPlayGuideController` | 수정 | **M5** 3일 구성, 진행도를 저장 파일로. 판단은 `FirstPlayGuide`로 옮기고 문구와 화살표만 맡음 |
+| `TitleUIController`, `SettingUIController` | 수정 | **M5** 이어하기 요약, 새 게임 확인, 만든 사람들, 타이틀로 돌아가기 |
 | `Scripts/Network` 14개 | 삭제 | M0. 어디에도 연결되지 않음 |
-| 신규 | | **M1** `WorldState`, `NewGameFactory`, `SaveMigration`, `ContentCatalog`. **M2** `DaySettlement`(M1의 `WorldTicker`를 대체), `DayReport`, `HomeDoor`, `DayEndScreen`. **M3** `Market`, `FarmRank`, `LoanLedger`, `EndingSummary`, `BalanceConfig`, `LedgerScreen`. **M4** `FarmPlots`, `FarmUpgrades`, `ToolArea`, `Irrigation`, `LivestockCare`, `OrderBoard`, `Workshop`, `FacilityBuilding`, `VillageProps`, `WorkshopScreen`. 이후 대화 화면 |
+| 신규 | | **M1** `WorldState`, `NewGameFactory`, `SaveMigration`, `ContentCatalog`. **M2** `DaySettlement`(M1의 `WorldTicker`를 대체), `DayReport`, `HomeDoor`, `DayEndScreen`. **M3** `Market`, `FarmRank`, `LoanLedger`, `EndingSummary`, `BalanceConfig`, `LedgerScreen`. **M4** `FarmPlots`, `FarmUpgrades`, `ToolArea`, `Irrigation`, `LivestockCare`, `OrderBoard`, `Workshop`, `FacilityBuilding`, `VillageProps`, `WorkshopScreen`. **M5** `FirstPlayGuide`, `StoryTalks`, `TalkScripts`, `TalkScreen`, `GuideArrow`, `VillagerData`, `VillagerFigure`, `BankerNpc`, `MusicPlayer` |
 
 씬 검색(`FindFirstObjectByType`, `FindObjectsByType`)은 M1 전에 30개 파일에 97곳이었다. 한꺼번에 없애지 않고, 손대는 파일에서만 씬의 `GameplayContext` 참조로 바꾼다.
 
@@ -147,11 +152,12 @@ M4까지 만든 것은 다음과 같다.
 | 층 | 대상 | 방식 |
 |---|---|---|
 | 규칙 | 시장, 등급, 대출, 엔딩 / 구획, 도구, 물, 주문, 축산, 작업장 | EditMode `CampaignRulesEditModeTests` / `FarmExpansionRulesEditModeTests`. 씬 없이 실행 (정산과 저장 변환은 PlayMode) |
+| 이야기 | 안내 단계, 대화가 나오는 때와 순서, 빠진 대본 | EditMode `StoryRulesEditModeTests` |
 | 캠페인 | 실제 데이터로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 확인 | EditMode `CampaignBotEditModeTests` |
 | 씬 계약 | 5개 씬 로드, 필수 오브젝트, 씬 왕복 후 상태 동일 | PlayMode. 현재 테스트 확장 |
 | 화면 | 3개 해상도 경계, 새 화면 4종 | PlayMode. 현재 테스트 확장 |
 
-결함은 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. D1~D6, D8, D10은 `WorldPersistencePlayModeTests`에, D7과 D9는 `WorldRulesPlayModeTests`에 있다. 하루의 흐름(취침, 강제 귀가, 정산, 시간 정지, 3일 플레이)은 `DayCyclePlayModeTests`가 실제 씬에서 확인한다. 상인 거래, 장부 상환, 엔딩으로 이어지는 화면은 `CampaignFlowPlayModeTests`가 확인한다. PlayMode 테스트는 `PlayModeTestEnvironment`가 지정한 임시 폴더에 저장하므로 플레이 중인 저장 파일을 건드리지 않는다. 구획부터 작업장까지 M4 시설을 사서 쓰는 흐름은 `FarmExpansionPlayModeTests`에 있고, 새로 세우는 것이 바닥에 가려지지 않는지도 여기서 확인한다.
+결함은 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. D1~D6, D8, D10은 `WorldPersistencePlayModeTests`에, D7과 D9는 `WorldRulesPlayModeTests`에 있다. 하루의 흐름(취침, 강제 귀가, 정산, 시간 정지, 3일 플레이)은 `DayCyclePlayModeTests`가 실제 씬에서 확인한다. 상인 거래, 장부 상환, 엔딩으로 이어지는 화면은 `CampaignFlowPlayModeTests`가 확인한다. PlayMode 테스트는 `PlayModeTestEnvironment`가 지정한 임시 폴더에 저장하므로 플레이 중인 저장 파일을 건드리지 않는다. 구획부터 작업장까지 M4 시설을 사서 쓰는 흐름은 `FarmExpansionPlayModeTests`에 있고, 새로 세우는 것이 바닥에 가려지지 않는지도 여기서 확인한다. 대화가 다른 화면과 겹치지 않고 키 입력으로 넘어가는지, 모든 대사가 말풍선에 들어가는지는 `TalkPlayModeTests`가 확인한다.
 
 ## 5. 구현 순서
 
@@ -193,6 +199,7 @@ M4까지 만든 것은 다음과 같다.
 
 - 3일 안내(새 시설 안내 포함), 대화 상자, 상인 그림, 배경음악, 타이틀·설정 보완
 - **완료 기준:** 게임을 모르는 사람 3명이 설명 없이 7일차까지 진행
+- **구현 완료(2026-12-26).** 만들면서 설정을 열면 실제와 달리 음량이 0%로 보이던 것과, 농장의 안내가 다른 지역까지 따라오던 것을 함께 고쳤다. **완료 기준인 세 사람의 플레이는 아직 하지 않았다.** 배경음악은 크기와 이음매만 숫자로 확인했으므로 사람이 들어 봐야 한다
 
 ### M6 출시
 

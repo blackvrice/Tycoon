@@ -1,16 +1,47 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/TitleUI.uss?fileID=7433441132597879392&amp;guid=19e43d8ee65a4ac49ce6050ca554eabf&amp;type=3#TitleUI"/>
     <ui:VisualElement name="TitleRoot" class="title-screen">
-        <ui:VisualElement class="title-menu">
+        <ui:VisualElement name="TitleMenu" class="title-menu">
             <ui:Label name="TitleLabel" text="Farm Tycoon" class="title-label"/>
+            <ui:Label text="물려받은 농장을 일궈&#10;대출을 모두 갚으세요" class="goal-label"/>
             <ui:VisualElement class="button-stack">
-                <ui:Button name="NewGameButton" text="새게임" class="menu-button primary-button"/>
-                <ui:Button name="LoadGameButton" text="불러오기" class="menu-button secondary-button"/>
+                <!-- 저장이 있을 때만 보인다 -->
+                <ui:VisualElement name="ContinueGroup" class="continue-group hidden">
+                    <ui:Button name="LoadGameButton" text="이어하기" class="menu-button primary-button"/>
+                    <ui:Label name="SaveSummaryLabel" text="" class="save-summary"/>
+                </ui:VisualElement>
+                <ui:Button name="NewGameButton" text="새 게임" class="menu-button secondary-button"/>
+                <ui:Button name="SettingsButton" text="설정" class="menu-button secondary-button"/>
+                <ui:Button name="CreditsButton" text="만든 사람들" class="menu-button secondary-button"/>
                 <ui:Button name="ExitButton" text="나가기" class="menu-button secondary-button"/>
             </ui:VisualElement>
             <ui:Label name="StatusLabel" text="" class="status-label"/>
         </ui:VisualElement>
         <!-- Sprout Lands 라이선스가 요구하는 제작자 표기. 지우지 않는다. -->
         <ui:Label name="CreditLabel" text="Assets: Sprout Lands by Cup Nooble" picking-mode="Ignore" class="credit-label"/>
+        <ui:VisualElement name="NewGameConfirmDialog" class="dialog hidden">
+            <ui:VisualElement class="dialog-window">
+                <ui:Label text="새 게임을 시작할까요?" class="dialog-title"/>
+                <ui:Label text="지금까지 저장한 농장은 지워지고 되돌릴 수 없습니다." class="dialog-text"/>
+                <ui:VisualElement class="dialog-actions">
+                    <ui:Button name="CancelNewGameButton" text="취소" class="dialog-button secondary-button"/>
+                    <ui:Button name="ConfirmNewGameButton" text="새 게임" class="dialog-button danger-button"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="CreditsPanel" class="dialog hidden">
+            <ui:VisualElement class="dialog-window">
+                <ui:Label text="만든 사람들" class="dialog-title"/>
+                <ui:Label text="그림, 화면, 효과음" class="credit-heading"/>
+                <ui:Label text="Sprout Lands — Cup Nooble&#10;cupnooble.itch.io/sprout-lands-asset-pack" class="dialog-text"/>
+                <ui:Label text="시설, 가공품 그림과 배경음악" class="credit-heading"/>
+                <ui:Label text="Farm Tycoon을 위해 새로 만들었습니다. 마을 사람은 Sprout Lands의 캐릭터를 고쳐 그렸습니다." class="dialog-text"/>
+                <ui:Label text="엔진" class="credit-heading"/>
+                <ui:Label text="Unity 6" class="dialog-text"/>
+                <ui:VisualElement class="dialog-actions">
+                    <ui:Button name="CloseCreditsButton" text="닫기" class="dialog-button secondary-button"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
