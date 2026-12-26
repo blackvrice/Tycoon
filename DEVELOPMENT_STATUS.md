@@ -48,14 +48,14 @@
 - Unity EditMode 70/70, PlayMode 141/141 (2026-12-26)
 - 실제 FarmScene 코어 루프 10단계 캡처와 11.15초 README GIF
 - 같은 캡처를 설명 흐름으로 편집한 64초 H.264 무음 시스템 프리뷰
-- Windows Standalone build 성공: `Builds/Windows/Tycoon.exe`, 약 103.4MB
+- Windows Standalone build 성공: `Builds/Windows/Tycoon.exe`, 약 103.6MB
 - Standalone headless boot에서 Unity 6000.3.10f1과 Title 입력 시스템 초기화 확인
 
 ## Known Issues
 
 - 밸런스는 자동 플레이로만 맞췄습니다. 사람이 끝까지 해 본 기록이 없고, 이동과 벌목에 쓰는 시간은 가정한 값입니다.
 - 첫 플레이 안내는 밭과 상점까지만 다룹니다. 주문판, 축산, 작업장은 가까이 갔을 때의 짧은 안내만 있습니다(M5).
-- 가지는 같은 등급의 호박보다 이익이 낮아 자동 플레이가 심지 않습니다.
+- 가지와 파인애플은 28일 안에서는 같은 등급의 호박, 멜론보다 칸당 이익이 낮습니다. 값은 사람이 해 본 뒤 정합니다(M6).
 - Headless Standalone 로그에서 Unity 외부 서비스 인증서 경고가 발생할 수 있습니다. 게임 코드 예외나 오프라인 루프 실패는 확인되지 않았습니다.
 
 ## Deferred / Out of Scope
