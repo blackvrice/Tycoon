@@ -10,5 +10,7 @@
             </ui:VisualElement>
             <ui:Label name="StatusLabel" text="" class="status-label"/>
         </ui:VisualElement>
+        <!-- Sprout Lands 라이선스가 요구하는 제작자 표기. 지우지 않는다. -->
+        <ui:Label name="CreditLabel" text="Assets: Sprout Lands by Cup Nooble" picking-mode="Ignore" class="credit-label"/>
     </ui:VisualElement>
 </ui:UXML>

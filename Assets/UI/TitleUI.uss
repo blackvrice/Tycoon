@@ -61,3 +61,14 @@
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
+
+/* 메뉴의 중앙 정렬에 영향을 주지 않도록 화면 아래에 따로 고정한다 */
+.credit-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 20px;
+    color: rgb(176, 184, 168);
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}

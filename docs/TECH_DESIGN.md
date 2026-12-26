@@ -132,7 +132,8 @@ D1~D9는 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. �
 - 커밋 안 된 씬 작업(`FarmScene`, `LivestockScene`, 씬 빌더)을 검토해 확정하고 D9를 복구
 - README와 타이틀에 Cup Nooble 표기, README의 성장 시간과 테스트 수 수정
 - `Network` 삭제, 추적 중인 `.plastic`과 `InitTestScene…unity` 정리
-- **완료 기준:** 작업 트리가 깨끗하고 79개 PlayMode와 4개 EditMode 테스트가 모두 통과
+- **완료 기준:** 작업 트리가 깨끗하고 PlayMode(제작자 표기 테스트를 더해 80개)와 EditMode 4개 테스트가 모두 통과
+- **남은 것(2026-12-26):** 작업 중인 `FarmScene`, `LivestockScene`, 씬 빌더 커밋. 커밋된 `LivestockScene`에는 테스트가 요구하는 `LivestockGateOpening`이 없어 그때까지 1개가 실패한다. 나머지 항목은 끝났다
 
 ### M1 상태 일원화
 

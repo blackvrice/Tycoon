@@ -10,7 +10,7 @@ Unity 6와 C#으로 제작한 싱글 플레이 농장 경영 Vertical Slice입�
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 4/4 · PlayMode 74/74 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 4/4 · PlayMode 79/80 · Windows Build |
 
 ## Overview
 
@@ -68,9 +68,9 @@ SceneFlow / Runtime Installer / UI Toolkit
 
 | 작물 | 총 성장 Tick | 씨앗 구매 | 수확물 판매 | 단위 이익 | 역할 |
 |---|---:|---:|---:|---:|---|
-| Wheat | 40 | 4G | 6G | 2G | 빠른 회전 |
-| Tomato | 48 | 6G | 10G | 4G | 균형형 |
-| Sunflower | 72 | 10G | 18G | 8G | 느린 고수익 |
+| Wheat | 30 | 4G | 6G | 2G | 빠른 회전 |
+| Tomato | 36 | 6G | 10G | 4G | 균형형 |
+| Sunflower | 54 | 10G | 18G | 8G | 느린 고수익 |
 
 실제 FarmScene 데이터의 성장 시간과 가격 순서, 양의 재투자 이익은 PlayMode 테스트가 검증합니다.
 
@@ -89,10 +89,10 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 Item/Crop ID로 `GameD
 
 ## Automated Testing
 
-2026-09-01 Unity Test Runner 결과:
+2026-12-26 Unity Test Runner 결과:
 
 - **EditMode 4/4** — Runtime installer의 설치, 재설치 멱등성, 참조/데이터 계약
-- **PlayMode 74/74** — Farm 규칙, Inventory/Shop/Economy, Save/Load/New Game, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
+- **PlayMode 79/80** ([남은 1개](DEVELOPMENT_STATUS.md#known-issues)) — Farm 규칙, Inventory/Shop/Economy, Save/Load/New Game, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
 - **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 HUD/상점/설정 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
@@ -158,7 +158,6 @@ Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 
 
 ## Scope
 
-- `Assets/Scripts/Network`는 플레이 루프에 연결되지 않은 실험 초안이며 완성 기능으로 주장하지 않습니다.
 - Pasture/Livestock의 동물·시설은 보조 확장 콘텐츠입니다. 포트폴리오 핵심 평가는 Farm → Sell → Reinvest → Save/Load 루프입니다.
 - 최종 Gameplay Video는 [YouTube](https://youtu.be/VSVncw0xsNU)에 공개했습니다.
 
@@ -166,3 +165,16 @@ Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 
 
 - [Development Status](DEVELOPMENT_STATUS.md)
 - [완성판 게임 설계](docs/GAME_DESIGN.md) · [기술 설계와 구현 순서](docs/TECH_DESIGN.md)
+
+## Asset Credits
+
+**Assets — From: Sprout Lands — By: [Cup Nooble](https://cupnooble.itch.io/sprout-lands-asset-pack)**
+
+`Assets/Sprite`의 그림, UI, 효과음은 모두 Cup Nooble의 Sprout Lands Basic Pack, UI Pack(Basic), Sorry Pack입니다. 이 에셋에는 다음 조건이 적용됩니다.
+
+- 비상업 프로젝트에만 사용할 수 있으며 수정은 허용됩니다.
+- 수정본을 포함해 에셋 팩 자체를 재배포하거나 판매할 수 없습니다.
+- NFT와 AI 학습에 사용할 수 없습니다.
+- 제작자(Cup Nooble)를 표기해야 합니다.
+
+조건 전문은 `Assets/Sprite` 안 각 팩 폴더의 `read_me.txt`에 있습니다.

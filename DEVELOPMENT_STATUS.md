@@ -1,6 +1,6 @@
 # Tycoon Development Status
 
-갱신일: 2026-09-01 · 기준 버전: Unity 6000.3.10f1 / `main`
+갱신일: 2026-12-26 · 기준 버전: Unity 6000.3.10f1 / `main`
 
 ## Current Status
 
@@ -39,7 +39,7 @@
 - Farm scene setup 도구의 Unity 6 Tile 경로와 3종 작물 wiring
 - Windows Portfolio Build 메뉴/CLI
 - C# compile 3종 warning 0 / error 0
-- Unity EditMode 4/4, PlayMode 74/74
+- Unity EditMode 4/4, PlayMode 79/80 (2026-12-26, 남은 1개는 Known Issues 참고)
 - 실제 FarmScene 코어 루프 10단계 캡처와 11.15초 README GIF
 - 같은 캡처를 설명 흐름으로 편집한 64초 H.264 무음 시스템 프리뷰
 - Windows Standalone build 성공: `Builds/Windows/Tycoon.exe`, 약 103.4MB
@@ -47,11 +47,12 @@
 
 ## Known Issues
 
+- 커밋된 `LivestockScene`에 `LivestockGateOpening` 오브젝트가 없어 PlayMode 테스트 `LivestockScene_LoadsFencedFarmLayout`이 실패합니다. 아직 커밋하지 않은 새 `LivestockScene`에서는 80개가 모두 통과합니다.
 - Headless Standalone 로그에서 Unity 외부 서비스 인증서 경고가 발생할 수 있습니다. 게임 코드 예외나 오프라인 루프 실패는 확인되지 않았습니다.
 
 ## Deferred / Out of Scope
 
-- `Assets/Scripts/Network`의 Multiplayer 초안 연결과 권위 모델
+- 멀티플레이 (연결되지 않던 `Scripts/Network` 초안은 삭제, Git 기록에 보존)
 - 계절, 퀘스트, 대규모 콘텐츠 확장
 - 동물/시설을 핵심 경제 루프와 같은 깊이로 확장하는 작업
 - 세이브 마이그레이션 UI와 복수 저장 슬롯
@@ -60,7 +61,7 @@
 
 - [x] Unity 6000.3.10f1에서 C# compile
 - [x] EditMode 전체 통과
-- [x] PlayMode 전체 통과
+- [ ] PlayMode 전체 통과 (79/80)
 - [x] 5개 Build Settings Scene smoke
 - [x] 3개 대표 해상도 UI 렌더 QA
 - [x] Windows Standalone build
