@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7469980170655616799}
   - component: {fileID: 769555413442322435}
   m_Layer: 0
-  m_Name: TickManager
+  m_Name: GameClock
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43,9 +43,5 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dc5ef6f72c04604a39a708de4ca4b13, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.TickManager
-  tickInterval: 0.5
-  ticksPerDay: 48
-  autoStart: 0
-  enableDebugLog: 0
-  logEveryTick: 0
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameClock
+  secondsPerStep: 2.5

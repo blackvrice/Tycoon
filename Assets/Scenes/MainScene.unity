@@ -568,7 +568,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6078153880472157637, guid: 49461ef4b0f246d4fb8099fb61ef242c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 6.9
       objectReference: {fileID: 0}
     - target: {fileID: 6078153880472157637, guid: 49461ef4b0f246d4fb8099fb61ef242c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -882,6 +882,14 @@ PrefabInstance:
       propertyPath: m_SortingOrder
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3627015193121482532, guid: 3b45d93c7eac4cf4bb5b6d71ad7d7216, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761091418897486458, guid: 3b45d93c7eac4cf4bb5b6d71ad7d7216, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4041875229314524000, guid: 3b45d93c7eac4cf4bb5b6d71ad7d7216, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -963,6 +971,63 @@ PrefabInstance:
       addedObject: {fileID: 793950356}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3b45d93c7eac4cf4bb5b6d71ad7d7216, type: 3}
+--- !u!1001 &1026850876
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 673542671411034786, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_Name
+      value: PlayerHome
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 764303065061349849, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e128e50944197fd4dadfc5cfde5c9553, type: 3}
 --- !u!1001 &1112607235
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -91341,7 +91406,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9184681097899358637, guid: 5927cadf34032d04e8c515b83e8412fa, type: 3}
       propertyPath: m_Name
-      value: TickManager
+      value: GameClock
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -91358,7 +91423,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dc5ef6f72c04604a39a708de4ca4b13, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.TickManager
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameClock
 --- !u!4 &1423235807 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7469980170655616799, guid: 5927cadf34032d04e8c515b83e8412fa, type: 3}
@@ -91503,7 +91568,7 @@ PrefabInstance:
       value:
       objectReference: {fileID: 834667541}
     - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: tickManager
+      propertyPath: gameClock
       value:
       objectReference: {fileID: 1423235806}
     - target: {fileID: 2496647177773269525, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
@@ -91915,3 +91980,4 @@ SceneRoots:
   - {fileID: 1135616707}
   - {fileID: 834667540}
   - {fileID: 1597451997}
+  - {fileID: 1026850876}

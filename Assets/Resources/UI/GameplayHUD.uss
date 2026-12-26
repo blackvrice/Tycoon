@@ -32,13 +32,6 @@
     -unity-font-style: bold;
 }
 
-.status-secondary {
-    flex-grow: 1;
-    color: rgb(153, 164, 181);
-    font-size: 12px;
-    -unity-text-align: middle-right;
-}
-
 .gold-label {
     margin-top: 8px;
     color: rgb(255, 214, 102);

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
   cropId: sunflower
   cropName: Sunflower
-  totalGrowthStage: 4
-  ticksPerStage: 18
+  growDays: 5
+  regrowDays: 0
   stageSprites:
   - {fileID: -3789835460045379964, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
   - {fileID: -2381489172831826401, guid: 1e15fa4859940f041a3412422c777f46, type: 3}

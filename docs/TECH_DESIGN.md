@@ -39,7 +39,7 @@ M1 전에는 밭, 동물, 나무, 시설의 상태를 **그 씬의 컨트롤러�
 [Serializable]
 public sealed class WorldState
 {
-    public int version = 3;
+    public int version = 4;
     public ClockState clock;         // day(1부터), minuteOfDay(360~1320)
     public PlayerState player;       // scene, position, hotbar, inventory[]
     public FarmState farm;           // unlockedPlots, tiles[], sprinklers[]
@@ -53,18 +53,18 @@ public sealed class WorldState
 }
 ```
 
-M1에서 만든 것은 다음과 같다. 규칙은 아직 틱 단위다.
+M2까지 만든 것은 다음과 같다.
 
-| 상태 | M1에 있는 필드 | 바뀌는 단계 |
+| 상태 | 지금 있는 필드 | 바뀌는 단계 |
 |---|---|---|
-| `clock` | `tick` | M2에서 `day`, `minuteOfDay` |
+| `clock` | `day`, `minuteOfDay` | |
 | `player` | `scene`, `position`, `hotbarSlot`, `inventory[]` | |
-| `farm` | `tiles[]`(빈 땅 제외), `structures[]` | M4에서 구획, 스프링클러 |
-| `livestock` | `nextAnimalId`, `animals[]{ id, kind, productionTick, hasProduct }` | M4에서 닭장, 급여 |
-| `forest` | `felledTrees[]{ index, regrowTicksRemaining }` | M2에서 `regrowDay` |
-| `economy` | `gold` | M3에서 누적 매출, 수요 |
+| `farm` | `tiles[]{ x, y, state, isWatered, cropId, grownDays }`(빈 땅 제외), `structures[]` | M4에서 구획, 스프링클러 |
+| `livestock` | `nextAnimalId`, `animals[]{ id, kind, hasProduct }` | M4에서 닭장, 급여 |
+| `forest` | `felledTrees[]{ index, regrowDay }` | |
+| `economy` | `gold`, `todayIncome`, `todaySpending` | M3에서 누적 매출, 수요 |
 
-시간이 지나 생기는 변화는 `WorldTicker.Tick(WorldState, ContentCatalog)` 한 곳에서 처리하고, M2에서 `DaySettlement`로 바꾼다. 상태가 통째로 바뀌면 `GameSession.WorldReplaced`가 알리고, 열려 있는 씬의 컨트롤러가 다시 그린다.
+하루 안에서 저절로 바뀌는 것은 `clock.minuteOfDay`뿐이다. 나머지 변화는 모두 밤에 `DaySettlement.Run` 한 곳에서 일어난다. 상태가 통째로 바뀌면 `GameSession.WorldReplaced`가 알리고, 열려 있는 씬의 컨트롤러가 다시 그린다.
 
 - `GameSession`이 `WorldState`를 하나 소유한다. 새 게임은 `NewGameFactory.Create()`가 만든 새 객체로 **통째로 교체**한다. 시작 도구와 씨앗도 여기서 넣으므로 씬 오브젝트가 빠져서 생긴 D9가 재발하지 않는다.
 - 등급은 저장하지 않고 `lifetimeRevenue`에서 계산한다.
@@ -86,22 +86,28 @@ M1에서 만든 것은 다음과 같다. 규칙은 아직 틱 단위다.
 | 8 | 날짜 +1, 시각 06:00(강제 귀가면 08:00) | |
 | 9 | `DayReport` 작성 후 자동 저장 | 저장 파일은 늘 아침 상태 |
 
+M2에는 2, 3(급여 없이 매일 생산), 5, 8, 9가 있다. 나머지는 해당 시스템을 넣는 단계에서 이 순서에 끼운다.
+
+하루는 `SceneFlowManager.EndDay`로만 끝낸다. 집 문(`HomeDoor`)에서 자거나 22:00이 되면 화면을 가린 채 정산하고 저장한 뒤 `MainScene`을 새로 연다. 집에서 잤더라도 씬을 새로 열기 때문에, 밤사이 바뀐 상태를 각 컨트롤러가 따로 갱신할 필요가 없다. 정산 화면(`DayEndScreen`)은 새 씬이 열린 뒤 `DayReport`를 읽어 보여 주기만 하므로, 화면을 보다가 게임을 꺼도 잃는 것이 없다.
+
 주문 난수는 `randomState`를 저장해 쓴다. 저장과 불러오기를 반복해 원하는 주문을 뽑을 수 없다.
 
 ### 2.3 데이터
 
 - (M1 완료) 아이템, 작물, 동물, 시설, 상점 재고, 시작 구성을 `Resources/ContentCatalog.asset` 하나에 모았다. 모든 씬이 같은 목록을 보므로 어디서 불러와도 아이템이 사라지지 않는다(D10). 씬마다 있던 `GameDatabase`와, 리플렉션으로 목록을 끼워 넣던 코드는 없앴다. **새 콘텐츠는 이 에셋에 등록해야 저장된다.**
-- `CropData`: `growDays`, `regrowDays`, `unlockRank`, `dailyDemand` 추가. `ticksPerStage`와, 실제와 다른 값을 돌려주는 `GetTotalGrowthTicks()`(D7) 제거. 그림 단계는 `자란 일수 / growDays` 비율로 고른다.
+- `CropData`: (M2 완료) `growDays`, `regrowDays`를 넣고, `ticksPerStage`와 실제와 다른 값을 돌려주던 `GetTotalGrowthTicks()`(D7)를 없앴다. 그림 단계는 `자란 일수 / growDays` 비율로 고른다. 남은 것은 `unlockRank`, `dailyDemand`.
 - `ItemData.itemName`은 한국어로 바꾸고 `itemId`는 유지한다. 저장 호환은 ID가 책임진다.
 - 가격이 `CropData`, `ItemData`, 상점 목록에 중복돼 있다. `ItemData` 하나만 남긴다.
 - 등급, 구획, 도구, 대출 표는 `BalanceConfig.asset` 하나에 모은다.
 
-### 2.4 저장 v3 (M1 완료)
+### 2.4 저장 v4 (M2 완료)
 
 - 임시 파일에 쓴 뒤 교체하고, 직전 저장은 `save_data.bak`으로 남긴다. 저장 중에 꺼져도 둘 중 하나는 온전하다.
 - 최근 저장이 깨졌으면 `save_data.corrupt.json`으로 옮기고 `.bak`을 불러온다. 둘 다 안 되면 이유를 화면에 알린다. 더 새로운 버전의 저장은 불러오지도 덮어쓰지도 않도록 타이틀에서 멈춘다.
 - v2 파일은 골드, 인벤토리, 밭, 농장 시설을 옮기고 시간과 위치는 새로 시작한다. 원본은 `save_data.v2.json`으로 보관한다. 농장에 놓인 동물은 구매가로 환불하고, 도끼가 없으면 하나 넣어 준다. 이제 도끼 없이는 나무를 벨 수 없기 때문이다.
-- (M2) 상점과 정산 화면에서는 수동 저장을 막아 중간 상태가 저장되지 않게 한다.
+- v3 파일(M1)은 48틱을 하루로 보고 날짜만 옮겨 그날 06:00에 시작한다. 작물은 자란 비율을 지키되, 덜 자란 작물이 변환만으로 수확 가능해지지는 않는다. 베어 둔 나무는 다음 날 아침에 자란다.
+- 정산 직후의 자동 저장은 늘 다음 날 아침 집 앞이다. 씬을 옮길 때, 게임을 끌 때, 설정에서 저장할 때는 하루 중간의 시각과 위치를 그대로 저장한다.
+- 상점, 잠자기 확인, 정산 화면이 열려 있으면 설정이 열리지 않아 수동 저장도 할 수 없다.
 
 ## 3. 파일별 변경
 
@@ -111,13 +117,13 @@ M1에서 만든 것은 다음과 같다. 규칙은 아직 틱 단위다.
 |---|---|---|
 | `Inventory`, `InventorySlot`, `ItemStack` | 유지 | **M1** `CanReceive(item, amount)`로 6개 클래스에 복사돼 있던 검사를 모음 |
 | `InputManager`, `GameWorldGrid`, `CameraMove`, `SceneTransitionController`, `SettingsManager`, `AudioManager` | 유지 | |
-| `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | **M1** 상태를 `WorldState` 기록에 두고 실제 시계 보정 삭제. M2에서 일 단위 성장 |
+| `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | **M1** 상태를 `WorldState` 기록에 두고 실제 시계 보정 삭제. **M2** 일 단위 성장과 재수확 |
 | `FarmTileControl` | 축소 | **M1** 타일맵 그리기만. 출발 시각과 캐시 코드 삭제 |
 | `FarmInteractionController` | 수정 | 도구 단계별 대상 칸 계산 |
-| `TickManager` | 교체 | `GameClock`. 화면이 열려 있으면 정지 |
+| `TickManager` | 교체 | **M2** `GameClock`. 화면이 열려 있거나 씬을 옮기는 동안 정지 |
 | `GameManager` | 축소 | **M1** 상태 전환과 저장 요청만 |
 | `GameSession` | 수정 | **M1** `WorldState` 소유. 개별 캐시 필드 삭제 |
-| `SaveManager` | 수정 | **M1** `WorldState` 직렬화, 안전한 쓰기, v2 변환 |
+| `SaveManager` | 수정 | **M1** `WorldState` 직렬화, 안전한 쓰기, v2 변환. **M2** v3 변환 |
 | `ShopSystem` | 수정 | 수요량과 60% 가격 |
 | `AnimalPenController` + `LivestockYardController` | 통합 | **M1** 농장 배치 기능을 삭제하고 `LivestockYardController`만 남김 |
 | `ResourceStructureController`, `RanchTreeController` | 수정 | **M1** 상태를 `WorldState`로. 도끼 확인 추가(D5) |
@@ -125,7 +131,7 @@ M1에서 만든 것은 다음과 같다. 규칙은 아직 틱 단위다.
 | `StartingInventoryLoader`, `GameDatabase`, `GameStartRequest` | 삭제 | **M1** `NewGameFactory`, `ContentCatalog`, `GameSession`으로 이동 |
 | `FirstPlayGuideController` | 수정 | 3일 구성, 진행도를 저장 파일로 |
 | `Scripts/Network` 14개 | 삭제 | M0. 어디에도 연결되지 않음 |
-| 신규 | | **M1** `WorldState`, `WorldTicker`, `NewGameFactory`, `SaveMigration`, `ContentCatalog`. 이후 `DaySettlement`, `Market`, `LoanLedger`, `OrderBoard`, `FarmRank`, `Workshop`, 정산·주문·대화 화면 |
+| 신규 | | **M1** `WorldState`, `NewGameFactory`, `SaveMigration`, `ContentCatalog`. **M2** `DaySettlement`(M1의 `WorldTicker`를 대체), `DayReport`, `HomeDoor`, `DayEndScreen`. 이후 `Market`, `LoanLedger`, `OrderBoard`, `FarmRank`, `Workshop`, 주문·대화 화면 |
 
 씬 검색(`FindFirstObjectByType`, `FindObjectsByType`)은 M1 전에 30개 파일에 97곳이었다. 한꺼번에 없애지 않고, 손대는 파일에서만 씬의 `GameplayContext` 참조로 바꾼다.
 
@@ -138,7 +144,7 @@ M1에서 만든 것은 다음과 같다. 규칙은 아직 틱 단위다.
 | 씬 계약 | 5개 씬 로드, 필수 오브젝트, 씬 왕복 후 상태 동일 | PlayMode. 현재 테스트 확장 |
 | 화면 | 3개 해상도 경계, 새 화면 3종 | PlayMode. 현재 테스트 확장 |
 
-결함은 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. D1~D6, D8, D10은 `WorldPersistencePlayModeTests`에, D9는 `WorldRulesPlayModeTests`에 있다. PlayMode 테스트는 `PlayModeTestEnvironment`가 지정한 임시 폴더에 저장하므로 플레이 중인 저장 파일을 건드리지 않는다.
+결함은 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. D1~D6, D8, D10은 `WorldPersistencePlayModeTests`에, D7과 D9는 `WorldRulesPlayModeTests`에 있다. 하루의 흐름(취침, 강제 귀가, 정산, 시간 정지, 3일 플레이)은 `DayCyclePlayModeTests`가 실제 씬에서 확인한다. PlayMode 테스트는 `PlayModeTestEnvironment`가 지정한 임시 폴더에 저장하므로 플레이 중인 저장 파일을 건드리지 않는다.
 
 ## 5. 구현 순서
 
@@ -162,6 +168,7 @@ M1에서 만든 것은 다음과 같다. 규칙은 아직 틱 단위다.
 
 - `GameClock`, 집과 취침, `DaySettlement`, 일 단위 성장, 정산 화면, 화면이 열리면 시간 정지
 - **완료 기준:** D7 테스트 통과. 갈기부터 수확까지 3일을 직접 플레이
+- **구현 완료(2026-12-26).** D7과 3일 플레이는 자동 테스트로 통과했다. 사람이 직접 해 보는 확인은 아직 남아 있다. 작물 가격은 M3에서 바꾸므로, 그때까지는 여러 번 수확하는 토마토가 지나치게 유리하다
 
 ### M3 시작부터 엔딩까지
 

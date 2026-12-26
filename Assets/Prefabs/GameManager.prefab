@@ -44,5 +44,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 070c2e68cf784dc59d272633c4816fe1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameManager
-  tickManager: {fileID: 0}
+  gameClock: {fileID: 0}
   player: {fileID: 0}

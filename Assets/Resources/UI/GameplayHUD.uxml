@@ -4,8 +4,7 @@
         <ui:VisualElement class="status-card" picking-mode="Ignore">
             <ui:VisualElement class="status-row" picking-mode="Ignore">
                 <ui:Label name="DayLabel" text="1일차" class="status-primary" picking-mode="Ignore"/>
-                <ui:Label name="TimeLabel" text="00:00" class="status-primary" picking-mode="Ignore"/>
-                <ui:Label name="TickLabel" text="틱 0" class="status-secondary" picking-mode="Ignore"/>
+                <ui:Label name="TimeLabel" text="06:00" class="status-primary" picking-mode="Ignore"/>
             </ui:VisualElement>
             <ui:Label name="GoldLabel" text="골드: 0 G" class="gold-label" picking-mode="Ignore"/>
             <ui:Label name="SelectionLabel" text="아이템: -" class="selection-label" picking-mode="Ignore"/>

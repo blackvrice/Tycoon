@@ -1673,7 +1673,6 @@ MonoBehaviour:
   growingColor: {r: 1, g: 1, b: 1, a: 1}
   readyColor: {r: 1, g: 0.94, b: 0.55, a: 1}
   fenceColor: {r: 0.58, g: 0.35, b: 0.16, a: 1}
-  tickManager: {fileID: 0}
   hudUI: {fileID: 0}
 --- !u!4 &647030258
 Transform:
@@ -9091,7 +9090,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9184681097899358637, guid: 5927cadf34032d04e8c515b83e8412fa, type: 3}
       propertyPath: m_Name
-      value: TickManager
+      value: GameClock
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9108,7 +9107,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dc5ef6f72c04604a39a708de4ca4b13, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.TickManager
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameClock
 --- !u!1 &1625037315
 GameObject:
   m_ObjectHideFlags: 0
@@ -10347,7 +10346,7 @@ PrefabInstance:
       value:
       objectReference: {fileID: 1424872924}
     - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: tickManager
+      propertyPath: gameClock
       value:
       objectReference: {fileID: 1606579709}
     - target: {fileID: 2496647177773269525, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}

@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
   cropId: tomato
   cropName: Tomato
-  totalGrowthStage: 4
-  ticksPerStage: 12
+  growDays: 4
+  regrowDays: 2
   stageSprites:
   - {fileID: 6325485877500199750, guid: a7f449139c9c2d94f8646098394906e4, type: 3}
   - {fileID: -8709406779607625839, guid: a7f449139c9c2d94f8646098394906e4, type: 3}

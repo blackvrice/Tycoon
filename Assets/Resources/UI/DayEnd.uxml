@@ -1,0 +1,56 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="DayEnd.uss"/>
+    <ui:VisualElement name="DayEndRoot" class="day-end-root hidden">
+        <ui:VisualElement name="SleepPanel" class="panel sleep-panel hidden">
+            <ui:Label text="오늘을 마칠까요?" class="panel-title"/>
+            <ui:Label name="SleepTimeLabel" text="1일차 06:00" class="panel-text"/>
+            <ui:Label name="SleepWarningLabel" text="" class="warning-text hidden"/>
+            <ui:VisualElement class="button-row">
+                <ui:Button name="CancelSleepButton" text="더 있기" class="secondary-button"/>
+                <ui:Button name="SleepButton" text="잠자기" class="primary-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="ReportPanel" class="panel report-panel hidden">
+            <ui:Label name="ReportTitleLabel" text="1일차 정산" class="panel-title"/>
+            <ui:Label name="ReportNoticeLabel" text="" class="panel-text hidden"/>
+
+            <ui:VisualElement class="money-row">
+                <ui:VisualElement class="money-card">
+                    <ui:Label text="판매 수입" class="money-name"/>
+                    <ui:Label name="IncomeLabel" text="0 G" class="money-value income"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="money-card">
+                    <ui:Label text="지출" class="money-name"/>
+                    <ui:Label name="SpendingLabel" text="0 G" class="money-value"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="money-card last">
+                    <ui:Label text="남은 골드" class="money-name"/>
+                    <ui:Label name="GoldTotalLabel" text="0 G" class="money-value gold"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="report-columns">
+                <ui:VisualElement class="section crop-section">
+                    <ui:VisualElement class="table-row table-header">
+                        <ui:Label text="밭" class="section-title cell-name"/>
+                        <ui:Label text="자람" class="cell-head"/>
+                        <ui:Label text="내일 수확" class="cell-head"/>
+                        <ui:Label text="물 없음" class="cell-head"/>
+                    </ui:VisualElement>
+                    <ui:ScrollView name="CropList" class="list" horizontal-scroller-visibility="Hidden"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="section product-section">
+                    <ui:Label text="내일 거둘 생산물" class="section-title"/>
+                    <ui:ScrollView name="ProductList" class="list" horizontal-scroller-visibility="Hidden"/>
+                    <ui:Label name="TreeLabel" text="" class="tree-text hidden"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="report-footer">
+                <ui:Label name="SaveLabel" text="저장했습니다." class="save-text"/>
+                <ui:Button name="NextDayButton" text="2일차 시작" class="primary-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

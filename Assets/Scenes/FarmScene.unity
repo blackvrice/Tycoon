@@ -24038,7 +24038,6 @@ MonoBehaviour:
   height: 16
   originCell: {x: -8, y: -8}
   initializeOnAwake: 1
-  tickManager: {fileID: 1423235806}
   groundTilemap: {fileID: 561481899}
   cropTilemap: {fileID: 965942811}
   wateredOverlayTilemap: {fileID: 2134250248}
@@ -24054,7 +24053,6 @@ MonoBehaviour:
   cropSpriteMinCellFill: 0.85
   usePaintedTilemapAsGrid: 1
   clearTilemapsOnInitialize: 0
-  waterDurationTicks: 48
 --- !u!156049354 &1031141937
 Grid:
   m_ObjectHideFlags: 0
@@ -24359,7 +24357,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9184681097899358637, guid: 5927cadf34032d04e8c515b83e8412fa, type: 3}
       propertyPath: m_Name
-      value: TickManager
+      value: GameClock
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -24376,7 +24374,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dc5ef6f72c04604a39a708de4ca4b13, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.TickManager
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameClock
 --- !u!4 &1423235807 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7469980170655616799, guid: 5927cadf34032d04e8c515b83e8412fa, type: 3}
@@ -24485,7 +24483,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1135616708}
     - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: tickManager
+      propertyPath: gameClock
       value: 
       objectReference: {fileID: 1423235806}
     - target: {fileID: 2496647177773269525, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}

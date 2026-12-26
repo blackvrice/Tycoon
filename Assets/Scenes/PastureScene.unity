@@ -781,7 +781,7 @@ PrefabInstance:
       value:
       objectReference: {fileID: 306765011}
     - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
-      propertyPath: tickManager
+      propertyPath: gameClock
       value:
       objectReference: {fileID: 1505236771}
     - target: {fileID: 2496647177773269525, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
@@ -824,7 +824,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Zones.RanchTreeController
   woodItem: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
   woodAmount: 3
-  respawnTicks: 12
   treePrefab: {fileID: 3761091418905499783, guid: 7fa8d7ab5d4878941a304e0076bdb0e6, type: 3}
   treePositions:
   - {x: -9, y: 4.5, z: 0}
@@ -839,7 +838,6 @@ MonoBehaviour:
   - {x: 7.5, y: 0.25, z: 0}
   - {x: 9.25, y: -2.5, z: 0}
   - {x: 7, y: -5.25, z: 0}
-  tickManager: {fileID: 0}
   hudUI: {fileID: 0}
   treeRoot: {fileID: 800158305}
   collectRange: 1.5
@@ -1342,7 +1340,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9184681097899358637, guid: 5927cadf34032d04e8c515b83e8412fa, type: 3}
       propertyPath: m_Name
-      value: TickManager
+      value: GameClock
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1359,7 +1357,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7dc5ef6f72c04604a39a708de4ca4b13, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.TickManager
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameClock
 --- !u!1001 &1645146355
 PrefabInstance:
   m_ObjectHideFlags: 0

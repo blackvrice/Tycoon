@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
   cropId: wheat
   cropName: Wheat
-  totalGrowthStage: 4
-  ticksPerStage: 10
+  growDays: 2
+  regrowDays: 0
   stageSprites:
   - {fileID: 7842502339710366499, guid: a7f449139c9c2d94f8646098394906e4, type: 3}
   - {fileID: 8009980020533041875, guid: a7f449139c9c2d94f8646098394906e4, type: 3}

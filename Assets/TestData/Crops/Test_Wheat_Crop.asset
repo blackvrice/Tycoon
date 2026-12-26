@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Data.CropData
   cropId: wheat
   cropName: "\uBC00"
-  totalGrowthStage: 4
-  ticksPerStage: 3
+  growDays: 2
+  regrowDays: 0
   stageSprites:
   - {fileID: -3416764831734118652, guid: 8d850deab914f22408b8bb636fde184e, type: 3}
   - {fileID: -424353319313006763, guid: 36569447229f6914ca87997a2157f4e9, type: 3}

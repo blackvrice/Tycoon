@@ -17,5 +17,4 @@ MonoBehaviour:
   structureItem: {fileID: 11400000, guid: 3c609afb0573422ba11f7a9f6833d096, type: 2}
   productItem: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
   productAmount: 3
-  productionTicks: 36
   sprite: {fileID: 7947428505529812925, guid: 5532989f19e3354498e0ff407a03e2b9, type: 3}

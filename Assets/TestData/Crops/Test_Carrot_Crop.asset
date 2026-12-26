@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Data.CropData
   cropId: carrot
   cropName: "\uB2F9\uADFC"
-  totalGrowthStage: 4
-  ticksPerStage: 2
+  growDays: 3
+  regrowDays: 0
   stageSprites:
   - {fileID: -1241568007666011267, guid: a7c03bda8a4e3af4d8749eafe011e095, type: 3}
   - {fileID: -2700093103011619214, guid: 4eba28956a2d52245b506a955b3558c5, type: 3}
