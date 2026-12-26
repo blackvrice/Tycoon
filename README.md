@@ -10,7 +10,7 @@ Unity 6와 C#으로 제작한 싱글 플레이 농장 경영 Vertical Slice입�
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 80/80 · PlayMode 154/154 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 80/80 · PlayMode 159/159 · Windows Build |
 
 ## Overview
 
@@ -113,7 +113,7 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`
 2026-12-26 Unity Test Runner 결과:
 
 - **EditMode 80/80** — Runtime installer의 설치와 재설치 멱등성, 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장 규칙, 안내와 대화의 조건과 대본, 실제 데이터로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이
-- **PlayMode 154/154** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v6 변환, 대화 상자와 안내 화살표, 타이틀과 설정, 시설을 사서 쓰는 흐름, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
+- **PlayMode 159/159** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v6 변환, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 시설을 사서 쓰는 흐름, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
 - **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 타이틀/HUD/상점/장부/작업장/대화/설정/정산/엔딩 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
@@ -178,7 +178,8 @@ README GIF도 같은 FarmScene 코어 루프 테스트에서 10개 실제 런타
 | 입력 | 동작 |
 |---|---|
 | WASD / Arrow | 이동 |
-| Left Click / Enter / Space | 선택 도구·씨앗 사용 |
+| Left Click | 가리킨 밭 칸(두 칸 거리까지)에 선택 도구·씨앗 사용. 더 멀면 바라보는 칸 |
+| Enter / Space | 바라보는 칸에 선택 도구·씨앗 사용 |
 | E | 수확 / 상인·은행원·주문판·작업장·축사 상호작용 / 집에서 잠자기 / 대화 넘기기 |
 | 1–9 / Wheel / Q·R | Hotbar 선택 |
 | I | Inventory |

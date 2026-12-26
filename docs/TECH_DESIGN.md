@@ -125,11 +125,12 @@ public sealed class WorldState
 | 대상 | 처리 | 내용 |
 |---|---|---|
 | `Inventory`, `InventorySlot`, `ItemStack` | 유지 | **M1** `CanReceive(item, amount)`로 6개 클래스에 복사돼 있던 검사를 모음 |
-| `InputManager`, `GameWorldGrid`, `CameraMove`, `SceneTransitionController`, `SettingsManager` | 유지 | |
+| `GameWorldGrid`, `CameraMove`, `SceneTransitionController`, `SettingsManager` | 유지 | |
 | `AudioManager` | 수정 | **M5** 배경음악은 씬이 바뀌어도 남는 `MusicPlayer`가 재생. `AudioManager`는 곡과 음량만 알려 줌 |
 | `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | **M1** 상태를 `WorldState` 기록에 두고 실제 시계 보정 삭제. **M2** 일 단위 성장과 재수확 |
 | `FarmTileControl` | 축소 | **M1** 타일맵 그리기만. 출발 시각과 캐시 코드 삭제 |
-| `FarmInteractionController` | 수정 | **M4** 도구 단계별 대상 칸 계산과 범위 표시 |
+| `FarmInteractionController` | 수정 | **M4** 도구 단계별 대상 칸 계산과 범위 표시. **M5** 마우스로 가리킨 칸 고르기 |
+| `InputManager` | 수정 | **M5** 마우스로 조준하는지 키보드로 하는지 구분(`IsAimingWithMouse`) |
 | `TickManager` | 교체 | **M2** `GameClock`. 화면이 열려 있거나 씬을 옮기는 동안 정지 |
 | `GameManager` | 축소 | **M1** 상태 전환과 저장 요청만 |
 | `GameSession` | 수정 | **M1** `WorldState` 소유. 개별 캐시 필드 삭제 |
@@ -157,7 +158,7 @@ public sealed class WorldState
 | 씬 계약 | 5개 씬 로드, 필수 오브젝트, 씬 왕복 후 상태 동일 | PlayMode. 현재 테스트 확장 |
 | 화면 | 3개 해상도 경계, 새 화면 4종 | PlayMode. 현재 테스트 확장 |
 
-결함은 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. D1~D6, D8, D10은 `WorldPersistencePlayModeTests`에, D7과 D9는 `WorldRulesPlayModeTests`에 있다. 하루의 흐름(취침, 강제 귀가, 정산, 시간 정지, 3일 플레이)은 `DayCyclePlayModeTests`가 실제 씬에서 확인한다. 상인 거래, 장부 상환, 엔딩으로 이어지는 화면은 `CampaignFlowPlayModeTests`가 확인한다. PlayMode 테스트는 `PlayModeTestEnvironment`가 지정한 임시 폴더에 저장하므로 플레이 중인 저장 파일을 건드리지 않는다. 구획부터 작업장까지 M4 시설을 사서 쓰는 흐름은 `FarmExpansionPlayModeTests`에 있고, 새로 세우는 것이 바닥에 가려지지 않는지도 여기서 확인한다. 대화가 다른 화면과 겹치지 않고 키 입력으로 넘어가는지, 모든 대사가 말풍선에 들어가는지는 `TalkPlayModeTests`가 확인한다.
+결함은 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. D1~D6, D8, D10은 `WorldPersistencePlayModeTests`에, D7과 D9는 `WorldRulesPlayModeTests`에 있다. 하루의 흐름(취침, 강제 귀가, 정산, 시간 정지, 3일 플레이)은 `DayCyclePlayModeTests`가 실제 씬에서 확인한다. 상인 거래, 장부 상환, 엔딩으로 이어지는 화면은 `CampaignFlowPlayModeTests`가 확인한다. PlayMode 테스트는 `PlayModeTestEnvironment`가 지정한 임시 폴더에 저장하므로 플레이 중인 저장 파일을 건드리지 않는다. 구획부터 작업장까지 M4 시설을 사서 쓰는 흐름은 `FarmExpansionPlayModeTests`에 있고, 새로 세우는 것이 바닥에 가려지지 않는지도 여기서 확인한다. 대화가 다른 화면과 겹치지 않고 키 입력으로 넘어가는지, 모든 대사가 말풍선에 들어가는지는 `TalkPlayModeTests`가 확인한다. 가리킨 밭 칸에 도구가 쓰이는지는 `MouseAimPlayModeTests`가 실제 농장 씬에 가상 마우스와 키보드를 연결해 확인한다. 농장 카메라의 `MainCamera` 태그가 다시 빠져도 이 테스트가 잡는다.
 
 ## 5. 구현 순서
 
