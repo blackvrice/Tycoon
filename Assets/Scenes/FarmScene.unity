@@ -204,6 +204,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Grid
       objectReference: {fileID: 0}
+    - target: {fileID: 3990190420744941519, guid: 7c8b9083ac4386148b3db90a8dc896bf, type: 3}
+      propertyPath: m_SortingLayer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3990190420744941519, guid: 7c8b9083ac4386148b3db90a8dc896bf, type: 3}
+      propertyPath: m_SortingLayerID
+      value: 262783729
+      objectReference: {fileID: 0}
     - target: {fileID: 4594787753835831988, guid: 7c8b9083ac4386148b3db90a8dc896bf, type: 3}
       propertyPath: m_Size.y
       value: 13
@@ -20453,7 +20461,8 @@ PrefabInstance:
       value: 65535
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4858771795968372850, guid: 7c8b9083ac4386148b3db90a8dc896bf, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c8b9083ac4386148b3db90a8dc896bf, type: 3}
@@ -20526,35 +20535,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[0].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[1].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: f2a4650d3c3e98a4b919bd69b0c0cd35, type: 2}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[2].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[3].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 1992fad3b5204ba98d3171c800521d33, type: 2}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[4].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd101, type: 2}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[5].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[6].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[7].item
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}
     - target: {fileID: 1300000000000000203, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: shopItems.Array.data[0].buyPrice
@@ -20654,7 +20663,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1300000000000000503, guid: c39eb29b5c7d4e40a3b0c29529639561, type: 3}
       propertyPath: settingsManager
-      value:
+      value: 
       objectReference: {fileID: 1528357076}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -20670,7 +20679,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 31d62580341d46b4911ec95a7a223621, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.UI.InventoryShopUIController
 --- !u!114 &502640097 stripped
 MonoBehaviour:
@@ -20681,7 +20690,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 19c8f6e5e6dc493782dd798645221c9b, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.UI.InventoryUIController
 --- !u!114 &502640098 stripped
 MonoBehaviour:
@@ -20692,7 +20701,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ed89911ec2b471d41b5ff0a5bd023810, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Hotbar.HotbarControl
 --- !u!1 &527118618
 GameObject:
@@ -20854,7 +20863,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 0
+      m_TileSpriteIndex: 21
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -22934,7 +22943,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 7
+      m_TileSpriteIndex: 8
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -23254,7 +23263,7 @@ Tilemap:
     second:
       serializedVersion: 2
       m_TileIndex: 0
-      m_TileSpriteIndex: 2
+      m_TileSpriteIndex: 7
       m_TileMatrixIndex: 0
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
@@ -23409,18 +23418,18 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741824
+      m_AllTileFlags: 1073741826
   m_AnimatedTiles: {}
   m_TileAssetArray:
   - m_RefCount: 256
     m_Data: {fileID: 11400000, guid: a1e4974f4b8742ae9b34408ef13e79cf, type: 2}
   m_TileSpriteArray:
-  - m_RefCount: 1
-    m_Data: {fileID: -894017592, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 10
     m_Data: {fileID: 28035923, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
-  - m_RefCount: 1
-    m_Data: {fileID: 3965100411994193434, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 3
     m_Data: {fileID: 1147438831, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
   - m_RefCount: 3
@@ -23430,9 +23439,9 @@ Tilemap:
   - m_RefCount: 10
     m_Data: {fileID: 1321618706, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
   - m_RefCount: 1
+    m_Data: {fileID: 3965100411994193434, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
+  - m_RefCount: 1
     m_Data: {fileID: 1488669828, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
   - m_RefCount: 3
     m_Data: {fileID: 992224667, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
   - m_RefCount: 2
@@ -23457,8 +23466,8 @@ Tilemap:
     m_Data: {fileID: 948059329, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
   - m_RefCount: 7
     m_Data: {fileID: -1420451618, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
+  - m_RefCount: 1
+    m_Data: {fileID: -894017592, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -477214419, guid: ed21c5e4963a3d64d84d871e60251fec, type: 3}
   - m_RefCount: 4
@@ -23576,9 +23585,9 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 262783729
+  m_SortingLayer: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -23694,7 +23703,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6f49048d9381454c91daaff4f571e5cd, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Core.GameDatabase
   itemDataList:
   - {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
@@ -24059,9 +24068,9 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingLayerID: 262783729
+  m_SortingLayer: 1
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
@@ -24232,15 +24241,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1628400285113593901, guid: 49461ef4b0f246d4fb8099fb61ef242c, type: 3}
       propertyPath: worldGrid
-      value:
+      value: 
       objectReference: {fileID: 257805157}
     - target: {fileID: 1628400285113593901, guid: 49461ef4b0f246d4fb8099fb61ef242c, type: 3}
       propertyPath: inputManager
-      value:
+      value: 
       objectReference: {fileID: 834667541}
     - target: {fileID: 1628400285113593901, guid: 49461ef4b0f246d4fb8099fb61ef242c, type: 3}
       propertyPath: farmInteractionController
-      value:
+      value: 
       objectReference: {fileID: 1913940142}
     - target: {fileID: 4648177778191225143, guid: 49461ef4b0f246d4fb8099fb61ef242c, type: 3}
       propertyPath: m_Name
@@ -24300,8 +24309,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f3448e40463e4c7598a5cd868a3d669f, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1324956467
 GameObject:
   m_ObjectHideFlags: 0
@@ -24599,7 +24608,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 66822bd71e9e46a4be6182b7c0135996, type: 2}
     - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
       propertyPath: 'cropDataList.Array.data[2]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd103, type: 2}
     - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
       propertyPath: 'itemDataList.Array.data[0]'
@@ -24627,11 +24636,11 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}
     - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
       propertyPath: 'itemDataList.Array.data[6]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
     - target: {fileID: 2293174770271990809, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
       propertyPath: 'itemDataList.Array.data[7]'
-      value:
+      value: 
       objectReference: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}
     - target: {fileID: 2496647177773269525, guid: 0e2f5d90271580240b968cbd9c7d28e4, type: 3}
       propertyPath: m_Name
@@ -24991,9 +25000,9 @@ TilemapRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingLayerID: 262783729
+  m_SortingLayer: 1
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_ChunkSize: {x: 32, y: 32, z: 32}
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}

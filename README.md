@@ -10,7 +10,7 @@ Unity 6와 C#으로 제작한 싱글 플레이 농장 경영 Vertical Slice입�
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 4/4 · PlayMode 79/80 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 4/4 · PlayMode 80/80 · Windows Build |
 
 ## Overview
 
@@ -92,7 +92,7 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 Item/Crop ID로 `GameD
 2026-12-26 Unity Test Runner 결과:
 
 - **EditMode 4/4** — Runtime installer의 설치, 재설치 멱등성, 참조/데이터 계약
-- **PlayMode 79/80** ([남은 1개](DEVELOPMENT_STATUS.md#known-issues)) — Farm 규칙, Inventory/Shop/Economy, Save/Load/New Game, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
+- **PlayMode 80/80** — Farm 규칙, Inventory/Shop/Economy, Save/Load/New Game, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
 - **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 HUD/상점/설정 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
