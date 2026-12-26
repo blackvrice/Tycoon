@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemAnimalMilkData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: milk
-  itemName: Milk
+  itemName: "\uC6B0\uC720"
   itemType: 5
   maxStack: 99
   buyPrice: 0

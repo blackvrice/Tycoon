@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemSeedCarrotData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: carrot_seed
-  itemName: Carrot Seed
+  itemName: "\uB2F9\uADFC \uC528\uC557"
   itemType: 1
   maxStack: 99
   buyPrice: 7

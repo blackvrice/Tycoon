@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WheatCropData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
   cropId: wheat
-  cropName: Wheat
+  cropName: "\uBC00"
   growDays: 2
   regrowDays: 0
   stageSprites:

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SunflowerCropData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
   cropId: sunflower
-  cropName: Sunflower
+  cropName: "\uD574\uBC14\uB77C\uAE30"
   growDays: 5
   regrowDays: 0
   stageSprites:

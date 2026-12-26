@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f1a467e7124f7888fc916d6aabf5c0, type: 3}
+  m_Name: PineappleCropData
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
+  cropId: pineapple
+  cropName: "\uD30C\uC778\uC560\uD50C"
+  growDays: 7
+  regrowDays: 3
+  stageSprites:
+  - {fileID: -4462457895831287496, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: -3046331407994610477, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: -6271943464759170233, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: 5104417029386251124, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  visualScale: 1
+  seedItem: {fileID: 11400000, guid: a271459b8c324f4dbc11657097f640ca, type: 2}
+  harvestItem: {fileID: 11400000, guid: 6e367c5c23364cb3b00c4ea92c377af4, type: 2}

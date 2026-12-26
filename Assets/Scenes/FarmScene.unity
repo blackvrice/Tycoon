@@ -24517,7 +24517,7 @@ MonoBehaviour:
   targetMarkerPadding: 0.03
   targetMarkerZOffset: -0.02
   targetMarkerSortingOrder: 100
-  targetMarkerSortingLayerName: Default
+  targetMarkerSortingLayerName: Object
   toolItems:
   - Item: {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}
     Action: 1

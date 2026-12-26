@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemSeedWheatData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: wheat_seed
-  itemName: Wheat Seed
+  itemName: "\uBC00 \uC528\uC557"
   itemType: 1
   maxStack: 99
   buyPrice: 4

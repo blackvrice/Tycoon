@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemCropWheatData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: wheat_crop
-  itemName: Wheat
+  itemName: "\uBC00"
   itemType: 2
   maxStack: 99
   buyPrice: 0

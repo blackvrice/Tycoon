@@ -31,5 +31,13 @@ MonoBehaviour:
   - day: 28
     amount: 0
   lateFeePercent: 10
+  ordersPerMorning: 2
+  maxOrders: 4
+  orderPricePercent: 140
+  orderMinDemandPercent: 25
+  orderMaxDemandPercent: 35
+  orderMinDays: 3
+  workshopSlots: 3
+  workshopBatch: 5
   goldEndingDay: 24
   silverEndingDay: 28

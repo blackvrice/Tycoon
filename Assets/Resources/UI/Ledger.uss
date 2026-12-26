@@ -11,7 +11,7 @@
 }
 
 .ledger-panel {
-    width: 760px;
+    width: 1080px;
     max-width: 100%;
     max-height: 100%;
     padding: 20px 24px;
@@ -58,13 +58,71 @@
 }
 
 .ledger-side {
-    width: 330px;
+    width: 300px;
     flex-shrink: 0;
 }
 
 .income-section {
     flex-grow: 1;
     margin-top: 10px;
+}
+
+.order-section {
+    width: 340px;
+    flex-shrink: 0;
+    margin-left: 10px;
+}
+
+.order-row {
+    min-height: 58px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    flex-direction: row;
+    align-items: center;
+    border-radius: 10px;
+    background-color: rgb(31, 35, 43);
+}
+
+.order-row.ready {
+    background-color: rgb(40, 62, 50);
+}
+
+.order-icon {
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.order-info {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.order-name {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(240, 243, 247);
+}
+
+.order-detail {
+    margin-top: 2px;
+    font-size: 13px;
+    color: rgb(190, 199, 212);
+    white-space: normal;
+}
+
+.order-row .ledger-button {
+    margin-left: 6px;
+    flex-shrink: 0;
+}
+
+.order-row .ledger-button:enabled {
+    background-color: rgb(75, 165, 116);
+}
+
+.order-row .ledger-button:enabled:hover {
+    background-color: rgb(95, 185, 136);
 }
 
 .ledger-caption {

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemWoodData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: wood
-  itemName: Wood
+  itemName: "\uBAA9\uC7AC"
   itemType: 5
   maxStack: 99
   buyPrice: 0

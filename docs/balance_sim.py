@@ -4,7 +4,8 @@
       python docs/balance_sim.py --days   보통 플레이의 일자별 진행표
 
 탐욕 전략으로 심고 투자하는 봇이다. 사람의 실력 차이나 재미를 증명하지 않으며,
-수치가 막히거나 너무 헐거운지만 본다. 목재 비용, 작업장, 비는 모델에 없다.
+수치가 막히거나 너무 헐거운지만 본다. 목재 비용, 작업장은 모델에 없다.
+실제 게임 규칙과 데이터로 같은 조건을 돌리는 것은 CampaignBotEditModeTests다.
 """
 import random
 import statistics

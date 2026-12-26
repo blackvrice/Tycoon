@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemCropCarrotData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: carrot_crop
-  itemName: Carrot
+  itemName: "\uB2F9\uADFC"
   itemType: 2
   maxStack: 99
   buyPrice: 0

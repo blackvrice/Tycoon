@@ -228,6 +228,13 @@
     gap: 10px;
 }
 
+.shop-heading {
+    margin-top: 6px;
+    font-size: 14px;
+    -unity-font-style: bold;
+    color: rgb(170, 180, 194);
+}
+
 .shop-item-row {
     min-height: 82px;
     flex-shrink: 0;
@@ -289,6 +296,10 @@
     margin-top: 4px;
     font-size: 13px;
     color: rgb(190, 199, 212);
+}
+
+.shop-item-row.owned .shop-item-status {
+    color: rgb(150, 220, 150);
 }
 
 .shop-item-row.locked .shop-item-status {

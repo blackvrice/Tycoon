@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Workshop.uss"/>
+    <ui:VisualElement name="WorkshopRoot" class="workshop-root hidden">
+        <ui:VisualElement name="WorkshopPanel" class="workshop-panel">
+            <ui:VisualElement class="workshop-header">
+                <ui:Label text="작업장" class="workshop-title"/>
+                <ui:Button name="WorkshopCloseButton" text="닫기" class="workshop-button"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="workshop-columns">
+                <ui:VisualElement class="workshop-section recipe-section">
+                    <ui:Label text="만들 것" class="workshop-caption"/>
+                    <ui:VisualElement name="RecipeList"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="workshop-section job-section">
+                    <ui:Label text="작업대" class="workshop-caption"/>
+                    <ui:VisualElement name="JobList"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="WorkshopMessageLabel" text="" class="workshop-message"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

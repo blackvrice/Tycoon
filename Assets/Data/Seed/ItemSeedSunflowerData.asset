@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemSeedSunflowerData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: sunflower_seed
-  itemName: Sunflower Seed
+  itemName: "\uD574\uBC14\uB77C\uAE30 \uC528\uC557"
   itemType: 1
   maxStack: 99
   buyPrice: 20

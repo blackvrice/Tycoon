@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f1a467e7124f7888fc916d6aabf5c0, type: 3}
+  m_Name: EggplantCropData
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
+  cropId: eggplant
+  cropName: "\uAC00\uC9C0"
+  growDays: 5
+  regrowDays: 2
+  stageSprites:
+  - {fileID: 8560440366332553143, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: 2993710167911971721, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: 6487273133558081612, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: 8185008857240285399, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  visualScale: 1
+  seedItem: {fileID: 11400000, guid: c220ed7966844199a7a8e82382fd79d1, type: 2}
+  harvestItem: {fileID: 11400000, guid: f591142d208c4ca7ab74c551f3f8eb4b, type: 2}

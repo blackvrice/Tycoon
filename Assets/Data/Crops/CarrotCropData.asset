@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CarrotCropData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
   cropId: carrot
-  cropName: Carrot
+  cropName: "\uB2F9\uADFC"
   growDays: 3
   regrowDays: 0
   stageSprites:

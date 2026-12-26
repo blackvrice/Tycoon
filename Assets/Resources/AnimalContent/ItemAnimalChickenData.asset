@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemAnimalChickenData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: chicken_animal
-  itemName: Chicken
+  itemName: "\uB2ED"
   itemType: 5
   maxStack: 5
   buyPrice: 35

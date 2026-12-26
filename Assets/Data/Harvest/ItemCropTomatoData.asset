@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemCropTomatoData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: tomato_crop
-  itemName: Tomato
+  itemName: "\uD1A0\uB9C8\uD1A0"
   itemType: 2
   maxStack: 99
   buyPrice: 0

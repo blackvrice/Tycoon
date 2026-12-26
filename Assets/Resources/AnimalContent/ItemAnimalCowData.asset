@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemAnimalCowData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: cow_animal
-  itemName: Cow
+  itemName: "\uC18C"
   itemType: 5
   maxStack: 3
   buyPrice: 150

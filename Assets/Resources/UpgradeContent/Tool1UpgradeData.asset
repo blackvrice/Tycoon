@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f9b5aa576a743ffb0e98cf9f313cb94, type: 3}
+  m_Name: Tool1UpgradeData
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.UpgradeData
+  kind: 1
+  level: 1
+  item: {fileID: 11400000, guid: 601cc2e81d234d30be67e3edc2debc64, type: 2}
+  description: "\uAD2D\uC774\uC640 \uBB3C\uBFCC\uB9AC\uAC1C\uAC00 \uC55E\uC73C\uB85C \uC138 \uCE78\uC744 \uD55C \uBC88\uC5D0 \uB2E4\uB8F9\uB2C8\uB2E4."
+  buildingSprite: {fileID: 0}
+  buildingWidth: 0

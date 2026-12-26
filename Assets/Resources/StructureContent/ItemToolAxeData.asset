@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemToolAxeData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: axe_tool
-  itemName: Axe
+  itemName: "\uB3C4\uB07C"
   itemType: 3
   maxStack: 1
   buyPrice: 40

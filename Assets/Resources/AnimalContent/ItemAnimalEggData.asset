@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemAnimalEggData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: egg
-  itemName: Egg
+  itemName: "\uB2EC\uAC40"
   itemType: 5
   maxStack: 99
   buyPrice: 0

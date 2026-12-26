@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e2d827faeed4eadacdcd615018a8344, type: 3}
+  m_Name: LumberMillStructureData
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Structures.StructureData
+  structureId: lumber_mill
+  structureName: "\uBC8C\uBAA9\uC18C"
+  structureItem: {fileID: 11400000, guid: 074fd4b268e64350b44a241e34071780, type: 2}
+  productItem: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
+  productAmount: 20
+  waterRange: 0
+  sprite: {fileID: 5104417029386251206, guid: 25c94057c62a434bab257b1f0d9afb2b, type: 3}

@@ -43,6 +43,13 @@
                         <ui:VisualElement name="IncomeList" class="ledger-list"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
+
+                <ui:VisualElement name="OrderSection" class="ledger-section order-section">
+                    <ui:Label text="마을 주문" class="ledger-caption"/>
+                    <ui:VisualElement name="OrderList"/>
+                    <ui:Label name="OrderMessageLabel" text="" class="ledger-message hidden"/>
+                    <ui:Label name="OrderHintLabel" text="" class="ledger-hint"/>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

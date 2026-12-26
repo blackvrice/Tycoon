@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: ChickenAnimalData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Animals.AnimalData
   animalId: chicken
-  animalName: Chicken
+  animalName: "\uB2ED"
   animalItem: {fileID: 11400000, guid: e7c0482ac8fe460e875ed728314faefc, type: 2}
   productItem: {fileID: 11400000, guid: 01a377d958ac44d2bfa5b2432a63c58a, type: 2}
   productAmount: 1
+  home: 2
+  capacity: 6
+  feedPerDay: 1
   sprite: {fileID: 8560451000399327191, guid: aa187586b33c6e24cb5a7ea55dd5eab2, type: 3}
   moveSprites:
   - {fileID: -1036979789468306671, guid: aa187586b33c6e24cb5a7ea55dd5eab2, type: 3}

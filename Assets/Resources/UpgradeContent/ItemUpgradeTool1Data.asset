@@ -10,14 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8c1bb1eeb5e244c5a7ed2d6167b103bf, type: 3}
-  m_Name: ItemRanchStructureData
+  m_Name: ItemUpgradeTool1Data
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
-  itemId: ranch_structure
-  itemName: Ranch
-  itemType: 5
-  maxStack: 5
-  buyPrice: 120
-  sellPrice: 60
+  itemId: tool_1
+  itemName: "\uB3C4\uAD6C \uAC15\uD654 I"
+  itemType: 6
+  maxStack: 1
+  buyPrice: 200
+  woodCost: 0
+  sellPrice: 0
   dailyDemand: 0
   unlockRank: 2
-  icon: {fileID: 7947428505529812925, guid: 5532989f19e3354498e0ff407a03e2b9, type: 3}
+  icon: {fileID: -554010742415259762, guid: 08b5aa119edb8d5449cfa336c91018a4, type: 3}

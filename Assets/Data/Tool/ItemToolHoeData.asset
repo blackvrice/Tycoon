@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemToolHoeData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: hoe_tool
-  itemName: Hoe
+  itemName: "\uAD2D\uC774"
   itemType: 3
   maxStack: 1
   buyPrice: 30

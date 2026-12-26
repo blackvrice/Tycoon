@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemCropSunflowerData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: sunflower_crop
-  itemName: Sunflower
+  itemName: "\uD574\uBC14\uB77C\uAE30"
   itemType: 2
   maxStack: 99
   buyPrice: 0

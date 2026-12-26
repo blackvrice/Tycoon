@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TomatoCropData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
   cropId: tomato
-  cropName: Tomato
+  cropName: "\uD1A0\uB9C8\uD1A0"
   growDays: 4
   regrowDays: 2
   stageSprites:

@@ -10,11 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e2d827faeed4eadacdcd615018a8344, type: 3}
-  m_Name: RanchStructureData
+  m_Name: SprinklerStructureData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Structures.StructureData
-  structureId: ranch
-  structureName: Ranch
-  structureItem: {fileID: 11400000, guid: 3c609afb0573422ba11f7a9f6833d096, type: 2}
-  productItem: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
-  productAmount: 3
-  sprite: {fileID: 7947428505529812925, guid: 5532989f19e3354498e0ff407a03e2b9, type: 3}
+  structureId: sprinkler
+  structureName: "\uC2A4\uD504\uB9C1\uD074\uB7EC"
+  structureItem: {fileID: 11400000, guid: 5d1360cc0ace4bb98bcd569fb0b73d93, type: 2}
+  productItem: {fileID: 0}
+  productAmount: 0
+  waterRange: 1
+  sprite: {fileID: 5104417029386251204, guid: 25c94057c62a434bab257b1f0d9afb2b, type: 3}

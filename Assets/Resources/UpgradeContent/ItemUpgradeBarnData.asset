@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c1bb1eeb5e244c5a7ed2d6167b103bf, type: 3}
+  m_Name: ItemUpgradeBarnData
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
+  itemId: barn
+  itemName: "\uC678\uC591\uAC04"
+  itemType: 6
+  maxStack: 1
+  buyPrice: 700
+  woodCost: 40
+  sellPrice: 0
+  dailyDemand: 0
+  unlockRank: 3
+  icon: {fileID: -8137550222436726013, guid: e04743d013d87cf44b8b299ae71cb605, type: 3}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemSeedTomatoData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: tomato_seed
-  itemName: Tomato Seed
+  itemName: "\uD1A0\uB9C8\uD1A0 \uC528\uC557"
   itemType: 1
   maxStack: 99
   buyPrice: 16
