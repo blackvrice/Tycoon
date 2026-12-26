@@ -16,6 +16,8 @@ MonoBehaviour:
   itemName: Sunflower Seed
   itemType: 1
   maxStack: 99
-  buyPrice: 10
-  sellPrice: 2
-  icon: {fileID: -3789835460045379964, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  buyPrice: 20
+  sellPrice: 5
+  dailyDemand: 0
+  unlockRank: 2
+  icon: {fileID: 5104417029386251003, guid: 698ced310f07b5144acccbdd334ad09f, type: 3}

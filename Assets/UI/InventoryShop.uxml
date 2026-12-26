@@ -3,6 +3,7 @@
     <ui:VisualElement name="InventoryShopRoot" class="screen-root hidden">
         <ui:VisualElement class="top-bar">
             <ui:Label text="Tycoon Farm" class="game-title"/>
+            <ui:Label name="ShopRankLabel" text="★1" class="rank-label"/>
             <ui:Label name="GoldLabel" text="골드: 0 G" class="gold-label"/>
             <ui:Button name="CloseAllButton" text="닫기" class="icon-button"/>
         </ui:VisualElement>
@@ -25,7 +26,7 @@
                 <ui:VisualElement class="panel-header">
                     <ui:Label text="상점" class="panel-title"/>
                 </ui:VisualElement>
-                <ui:Label text="판매 상품" class="section-label"/>
+                <ui:Label text="사고파는 물건" class="section-label"/>
                 <ui:VisualElement class="shop-control-row">
                     <ui:Label text="수량" class="quantity-caption"/>
                     <ui:Button name="ShopQuantityMinusButton" text="-" class="quantity-button"/>
@@ -45,6 +46,8 @@
                 <ui:Label name="ItemDetailTypeLabel" text="-" class="detail-line"/>
                 <ui:Label name="ItemDetailPriceLabel" text="-" class="detail-line"/>
                 <ui:Label name="ItemDetailStackLabel" text="-" class="detail-line"/>
+                <ui:Label name="ItemDetailTradeLabel" text="" class="detail-line detail-trade"/>
+                <ui:Label name="ItemDetailDemandLabel" text="" class="detail-line"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

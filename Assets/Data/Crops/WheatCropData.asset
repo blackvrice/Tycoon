@@ -21,6 +21,5 @@ MonoBehaviour:
   - {fileID: 8009980020533041875, guid: a7f449139c9c2d94f8646098394906e4, type: 3}
   - {fileID: 873675997408803650, guid: a7f449139c9c2d94f8646098394906e4, type: 3}
   - {fileID: 8411801333702420389, guid: a7f449139c9c2d94f8646098394906e4, type: 3}
-  buyPrice: 4
-  sellPrice: 6
+  seedItem: {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
   harvestItem: {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}

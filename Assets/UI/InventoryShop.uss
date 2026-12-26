@@ -19,7 +19,15 @@
     color: rgb(245, 247, 250);
 }
 
+.rank-label {
+    flex-grow: 1;
+    margin-left: 24px;
+    color: rgb(205, 213, 224);
+    font-size: 16px;
+}
+
 .gold-label {
+    margin-right: 16px;
     padding: 8px 16px;
     border-radius: 14px;
     background-color: rgb(42, 48, 58);
@@ -43,7 +51,7 @@
 }
 
 .inventory-panel {
-    width: 46%;
+    width: 38%;
 }
 
 .shop-panel {
@@ -51,7 +59,7 @@
 }
 
 .detail-panel {
-    width: 24%;
+    width: 22%;
     min-width: 210px;
 }
 
@@ -75,7 +83,7 @@
 }
 
 .icon-button {
-    width: 34px;
+    min-width: 58px;
     height: 34px;
     border-radius: 10px;
     background-color: rgb(52, 58, 70);
@@ -221,8 +229,9 @@
 }
 
 .shop-item-row {
-    height: 82px;
-    padding: 10px;
+    min-height: 82px;
+    flex-shrink: 0;
+    padding: 8px 10px;
     border-radius: 14px;
     background-color: rgb(42, 48, 58);
     border-width: 1px;
@@ -231,8 +240,10 @@
     align-items: center;
 }
 
-.shop-item-row.locked {
-    opacity: 0.45;
+.shop-item-row.locked .shop-icon-frame,
+.shop-item-row.locked .shop-item-name,
+.shop-item-row.locked .shop-item-price {
+    opacity: 0.55;
 }
 
 .shop-icon-frame {
@@ -252,6 +263,14 @@
 
 .shop-info {
     flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.shop-item-name,
+.shop-item-price,
+.shop-item-status {
+    margin: 0;
+    padding: 0;
 }
 
 .shop-item-name {
@@ -266,8 +285,18 @@
     color: rgb(255, 214, 102);
 }
 
+.shop-item-status {
+    margin-top: 4px;
+    font-size: 13px;
+    color: rgb(190, 199, 212);
+}
+
+.shop-item-row.locked .shop-item-status {
+    color: rgb(255, 190, 110);
+}
+
 .buy-button {
-    width: 86px;
+    width: 72px;
     height: 38px;
     border-radius: 12px;
     background-color: rgb(83, 129, 255);
@@ -286,11 +315,12 @@
 
 .shop-actions {
     flex-direction: row;
+    flex-shrink: 0;
     gap: 8px;
 }
 
 .sell-button {
-    min-width: 86px;
+    min-width: 72px;
     height: 38px;
     border-radius: 12px;
     background-color: rgb(75, 165, 116);
@@ -308,10 +338,12 @@
 }
 
 .shop-message {
-    height: 28px;
+    min-height: 36px;
+    flex-shrink: 0;
     margin-top: 12px;
-    color: rgb(255, 135, 135);
-    font-size: 13px;
+    color: rgb(255, 224, 145);
+    font-size: 14px;
+    white-space: normal;
 }
 
 .detail-name {
@@ -327,6 +359,11 @@
     color: rgb(180, 190, 204);
     font-size: 13px;
     white-space: normal;
+}
+
+.detail-trade {
+    color: rgb(255, 224, 145);
+    font-size: 14px;
 }
 
 .drag-preview {

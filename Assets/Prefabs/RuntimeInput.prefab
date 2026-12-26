@@ -87,7 +87,7 @@ MonoBehaviour:
   previousHotbarActionName: PreviousHotbar
   nextHotbarActionName: NextHotbar
   toggleInventoryActionName: ToggleInventory
-  toggleShopActionName: ToggleShop
+  toggleLedgerActionName: ToggleLedger
   closeUiActionName: CloseUI
 --- !u!1 &1200000000000000200
 GameObject:

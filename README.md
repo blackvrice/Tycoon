@@ -10,11 +10,11 @@ Unity 6와 C#으로 제작한 싱글 플레이 농장 경영 Vertical Slice입�
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 4/4 · PlayMode 123/123 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 28/28 · PlayMode 133/133 · Windows Build |
 
 ## Overview
 
-플레이어는 도구와 씨앗을 받아 농장으로 이동하고, `경작 → 파종 → 물주기 → 취침(성장) → 수확 → 판매 → 재투자`를 수행합니다. 하루는 06:00에 시작해 22:00에 끝나고, 할 일을 마치면 언제든 집에서 자고 다음 날로 넘어갑니다. 기능 수보다 상태 일관성과 책임 분리에 집중했으며, 첫 플레이 가이드는 게임 규칙을 직접 변경하지 않고 Farm, Inventory, Economy 상태를 관찰해 진행합니다.
+플레이어는 도구와 씨앗을 받아 농장으로 이동하고, `경작 → 파종 → 물주기 → 취침(성장) → 수확 → 판매 → 재투자`를 수행합니다. 하루는 06:00에 시작해 22:00에 끝나고, 할 일을 마치면 언제든 집에서 자고 다음 날로 넘어갑니다. 목표는 28일차 밤까지 대출 5,000G를 갚는 것이고, 다 갚은 날에 따라 세 가지 엔딩 중 하나를 봅니다. 기능 수보다 상태 일관성과 책임 분리에 집중했으며, 첫 플레이 가이드는 게임 규칙을 직접 변경하지 않고 Farm, Inventory, Economy 상태를 관찰해 진행합니다.
 
 ## Core Gameplay Loop
 
@@ -29,9 +29,12 @@ Title → New Game → Main → Farm
 ```
 
 - 새 게임: 100G, 괭이, 물뿌리개, 도끼, 밀 씨앗 12개, 토마토 씨앗 8개
-- 조작 피드백: 현재 날짜/시간, 골드, 선택 도구, 대상 타일/작물 상태와 수확까지 남은 날, 행동 메시지
-- 밤 정산: 그날의 수입과 지출, 자란 작물과 물을 주지 못한 작물, 내일 거둘 것을 한 화면에 표시
-- 인벤토리, 상점, 설정, 정산 화면이 열려 있으면 시간과 이동이 멈춤
+- 시장: 품목마다 하루에 정가로 팔리는 수량이 정해져 있고, 넘는 만큼은 60%만 받음
+- 대출: 7, 14, 21, 28일차 밤에 자동 상환. `B` 장부에서 미리 갚을 수 있고, 모자라면 남은 원금에 10%가 붙음
+- 농장 등급: 누적 매출로 ★1~★5가 되며 하루 수요가 늘고 새 상품이 열림
+- 조작 피드백: 현재 날짜/시간, 골드, 등급과 다음 상환일, 선택 도구, 대상 타일/작물 상태와 수확까지 남은 날, 행동 메시지
+- 밤 정산: 그날의 수입과 지출, 자란 작물과 물을 주지 못한 작물, 내일 거둘 것, 남은 대출과 등급을 한 화면에 표시
+- 인벤토리, 상점, 장부, 설정, 정산 화면이 열려 있으면 시간과 이동이 멈춤
 - 첫 플레이 가이드: Till, Plant, Water, Grow, Harvest, Sell, Buy Seed의 7단계 상태 기반 안내
 - 확장 지역: Main 허브에서 Farm, Pasture, Livestock로 이동하며 공통 UI와 지역별 상점 재고를 사용
 
@@ -39,7 +42,7 @@ Title → New Game → Main → Farm
 
 1. **상태와 표현 분리** — 밭, 동물, 나무, 시설, 골드, 인벤토리 상태는 `WorldState` 하나에만 있고, 씬의 컨트롤러는 이를 그리고 입력을 전달합니다. 시간이 지나 생기는 변화는 밤 정산 한 곳에서 처리합니다. 그래서 어느 씬에 있든 농장과 축사에 똑같이 하루가 지나고, 씬을 오가도 상태가 사라지지 않습니다.
 2. **상태 흐름 연결** — `PlayerController`와 `FarmInteractionController`가 Inventory의 씨앗을 소모하고 수확물을 추가하며, `ShopSystem`과 `EconomyManager`가 판매·재투자를 처리합니다.
-3. **안전한 Save / Load** — `SaveManager`가 `WorldState` 전체를 임시 파일에 쓴 뒤 교체하고 직전 저장을 백업으로 남깁니다. 최근 저장이 깨지면 백업으로 복구하고, 이전 버전(v2, v3) 저장은 자동으로 변환합니다.
+3. **안전한 Save / Load** — `SaveManager`가 `WorldState` 전체를 임시 파일에 쓴 뒤 교체하고 직전 저장을 백업으로 남깁니다. 최근 저장이 깨지면 백업으로 복구하고, 이전 버전(v2~v4) 저장은 자동으로 변환합니다.
 4. **실제 씬 계약 자동 검증** — Editor installer가 런타임 오브젝트를 설치·검증하고, Scene Smoke가 Build Settings의 5개 씬을 실제로 로드합니다.
 
 ## Architecture
@@ -61,41 +64,44 @@ Runtime Installer / UI Toolkit
 - `GameSession`: 게임 상태 `WorldState`를 하나 소유하고, 새 게임과 불러오기 때 통째로 교체
 - `GameManager`: 상태 전환, Save, Load, New Game 조율
 - `GameClock`: 06:00~22:00을 10분 단위로 진행하고, 화면이 열려 있으면 멈춤. 22:00이 되면 집으로 돌려보냄
-- `DaySettlement`: 하룻밤의 성장, 생산, 나무 재생을 열린 씬과 관계없이 전체 상태에 적용하고 정산 화면에 쓸 `DayReport`를 작성
+- `DaySettlement`: 하룻밤의 성장, 생산, 나무 재생을 열린 씬과 관계없이 전체 상태에 적용하고, 대출 상환과 시장 수요 초기화까지 마친 뒤 정산 화면에 쓸 `DayReport`를 작성
+- `Market` / `FarmRank` / `LoanLedger` / `EndingSummary`: 씬을 모르는 순수 규칙. 수치는 `BalanceConfig.asset`에서 읽음
 - `FarmGrid` / `FieldTile` / `CropInstance`: 그리드 좌표와 경작·파종·물주기·수확 규칙
-- `ContentCatalog`: 모든 씬이 함께 쓰는 콘텐츠 목록과 ID lookup, 상점 재고, 새 게임 시작 구성
+- `ContentCatalog`: 모든 씬이 함께 쓰는 콘텐츠 목록과 ID lookup, 상점 재고, 밸런스 수치, 새 게임 시작 구성
 - UI Controller: 표시와 입력 위임만 담당하고 핵심 규칙은 Domain/System 계층에 유지
 
 ## Data-driven Design
 
 아이템, 작물, 가격과 씨앗-작물 연결은 `Assets/Data`의 ScriptableObject와 `Assets/Resources/ContentCatalog.asset`에서 관리합니다. 작물 추가 시 Farm 규칙 코드를 복제하지 않습니다.
 
-| 작물 | 성장 | 씨앗 구매 | 수확물 판매 | 단위 이익 | 역할 |
-|---|---:|---:|---:|---:|---|
-| Wheat | 2일 | 4G | 6G | 2G | 빠른 회전 |
-| Tomato | 4일, 수확 뒤 2일마다 다시 | 6G | 10G | 4G | 균형형 |
-| Sunflower | 5일 | 10G | 18G | 8G | 느린 고수익 |
+| 작물 | 성장 | 씨앗 구매 | 수확물 판매 | 하루 수요 | 해금 | 역할 |
+|---|---:|---:|---:|---:|:-:|---|
+| Wheat | 2일 | 4G | 11G | 30개 | ★1 | 빠른 회전 |
+| Carrot | 3일 | 7G | 21G | 20개 | ★1 | 무난한 중간 |
+| Tomato | 4일, 수확 뒤 2일마다 다시 | 16G | 15G | 18개 | ★1 | 한 번 심어 오래 수확 |
+| Sunflower | 5일 | 20G | 62G | 12개 | ★2 | 느린 고수익 |
 
-실제 FarmScene 데이터의 성장 시간과 가격 순서, 양의 재투자 이익은 PlayMode 테스트가 검증합니다.
+가격, 하루 수요, 구매 등급은 `ItemData` 한 곳에만 있습니다. 오래 기다리는 작물일수록 28일 동안의 이익이 큰지, 되팔아 이득을 보는 상품이 없는지는 테스트가 검증합니다.
 
 ## Save / Load
 
-저장 포맷 v4는 `WorldState` 전체를 `Application.persistentDataPath/save_data.json`에 기록합니다.
+저장 포맷 v5는 `WorldState` 전체를 `Application.persistentDataPath/save_data.json`에 기록합니다.
 
 - 현재 Scene과 Player 위치, 선택 Hotbar 슬롯
 - 날짜와 시각, Gold와 36-slot Inventory
+- 남은 대출과 미리 갚은 금액, 누적 매출, 오늘 판 수량, 최근 수입과 수확 기록
 - 각 밭의 좌표, 타일 상태, 수분, Crop ID, 자란 날 수
 - 축사의 동물, 농장 시설, 베어낸 나무와 다시 자라는 날
 
-Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`에서 다시 연결합니다. 저장 중에 꺼지거나 파일이 깨져도 직전 저장(`save_data.bak`)으로 이어 할 수 있고, 불러오지 못하면 이유를 화면에 표시합니다. 정산 직후의 자동 저장은 항상 다음 날 아침 상태입니다. v3 저장은 틱을 날 수로 바꿔 그대로 이어지고, v2 저장은 골드, 인벤토리, 밭, 시설을 옮기고 원본을 `save_data.v2.json`으로 남깁니다.
+Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`에서 다시 연결합니다. 저장 중에 꺼지거나 파일이 깨져도 직전 저장(`save_data.bak`)으로 이어 할 수 있고, 불러오지 못하면 이유를 화면에 표시합니다. 정산 직후의 자동 저장은 항상 다음 날 아침 상태입니다. v3·v4 저장은 가진 것을 그대로 두고 1일차부터 새 대출로 시작하며, v2 저장은 골드, 인벤토리, 밭, 시설을 옮기고 원본을 `save_data.v2.json`으로 남깁니다.
 
 ## Automated Testing
 
 2026-12-26 Unity Test Runner 결과:
 
-- **EditMode 4/4** — Runtime installer의 설치, 재설치 멱등성, 참조/데이터 계약
-- **PlayMode 123/123** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2·v3 변환, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
-- **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 HUD/상점/설정/정산 경계와 모달 겹침 검증
+- **EditMode 28/28** — Runtime installer의 설치와 재설치 멱등성, 시장·등급·대출·엔딩 규칙, 실제 데이터로 28일을 완주하는 자동 플레이 3종
+- **PlayMode 133/133** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v4 변환, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
+- **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 HUD/상점/장부/설정/정산/엔딩 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
 테스트는 테스트 전용 대체 구현이 아니라 실제 `FarmGrid`, `Inventory`, `ShopSystem`, `SaveManager`와 프로젝트 씬을 사용합니다.
@@ -125,7 +131,7 @@ README GIF도 같은 FarmScene 코어 루프 테스트에서 10개 실제 런타
 
 **해결:** 단계와 진행도를 따로 두지 않고 작물마다 자란 날 수 하나만 저장합니다. 화면의 성장 단계는 이 값에서 계산하므로 저장과 표시가 어긋날 수 없습니다.
 
-**검증:** 자라는 도중 저장한 뒤 상태를 바꾸고 불러와도 자란 날 수가 그대로인지, 실제 작물 3종이 정확히 정해진 날에 수확되는지 테스트합니다.
+**검증:** 자라는 도중 저장한 뒤 상태를 바꾸고 불러와도 자란 날 수가 그대로인지, 실제 작물 4종이 정확히 정해진 날에 수확되는지 테스트합니다.
 
 ### Unity 6 씬 자동 조립의 레거시 Tile 경로
 
@@ -153,7 +159,8 @@ README GIF도 같은 FarmScene 코어 루프 테스트에서 10개 실제 런타
 2. `Assets/Scenes/TitleScene.unity`를 엽니다.
 3. Play를 누르고 `새 게임`을 선택합니다.
 4. Main의 오른쪽 길을 따라 Farm으로 이동해 화면의 첫 플레이 가이드를 진행합니다.
-5. 물을 준 뒤 Main의 집 문 앞에서 `E`를 눌러 하루를 마치고, 다 자란 작물을 수확합니다.
+5. 물을 준 뒤 Main의 집 문 앞에서 `E`를 눌러 하루를 마치고, 다 자란 작물을 수확해 상인에게 팝니다.
+6. `B` 장부에서 대출을 확인하며 28일차 밤까지 모두 갚습니다.
 
 | 입력 | 동작 |
 |---|---|
@@ -162,7 +169,7 @@ README GIF도 같은 FarmScene 코어 루프 테스트에서 10개 실제 런타
 | E | 수확 / 상인 상호작용 / 집에서 잠자기 |
 | 1–9 / Wheel / Q·R | Hotbar 선택 |
 | I | Inventory |
-| B | Shop |
+| B | 장부 (대출, 등급, 최근 수입) |
 | Esc | UI 닫기 / Settings |
 
 Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 생성합니다.

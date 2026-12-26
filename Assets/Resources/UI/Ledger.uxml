@@ -1,0 +1,49 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Ledger.uss"/>
+    <ui:VisualElement name="LedgerRoot" class="ledger-root hidden">
+        <ui:VisualElement name="LedgerPanel" class="ledger-panel">
+            <ui:VisualElement class="ledger-header">
+                <ui:Label text="장부" class="ledger-title"/>
+                <ui:Label name="LedgerGoldLabel" text="골드: 0 G" class="ledger-gold"/>
+                <ui:Button name="LedgerCloseButton" text="닫기" class="ledger-button"/>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="ledger-columns">
+                <ui:VisualElement name="LoanSection" class="ledger-section loan-section">
+                    <ui:Label text="남은 대출" class="ledger-caption"/>
+                    <ui:Label name="LoanBalanceLabel" text="5,000 G" class="ledger-amount"/>
+                    <ui:Label name="LoanDueLabel" text="" class="ledger-text"/>
+                    <ui:Label name="LoanMissedLabel" text="" class="ledger-warning hidden"/>
+                    <ui:VisualElement name="InstallmentList" class="ledger-list"/>
+
+                    <ui:Label text="미리 갚기" class="ledger-caption repay-caption"/>
+                    <ui:VisualElement class="repay-row">
+                        <ui:Button name="RepaySmallButton" text="100 G" class="ledger-button repay-button left"/>
+                        <ui:Button name="RepayLargeButton" text="500 G" class="ledger-button repay-button"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="repay-row">
+                        <ui:Button name="RepayNextButton" text="다음 회차 200 G" class="ledger-button repay-button left"/>
+                        <ui:Button name="RepayAllButton" text="전부 5,000 G" class="ledger-button repay-button primary"/>
+                    </ui:VisualElement>
+                    <ui:Label name="RepayMessageLabel" text="" class="ledger-message hidden"/>
+                    <ui:Label name="EndingHintLabel" text="" class="ledger-hint"/>
+                </ui:VisualElement>
+
+                <ui:VisualElement class="ledger-side">
+                    <ui:VisualElement name="RankSection" class="ledger-section">
+                        <ui:Label text="농장 등급" class="ledger-caption"/>
+                        <ui:Label name="LedgerRankLabel" text="★1" class="ledger-rank"/>
+                        <ui:VisualElement class="progress-track">
+                            <ui:VisualElement name="RankProgressFill" class="progress-fill"/>
+                        </ui:VisualElement>
+                        <ui:Label name="NextUnlockLabel" text="" class="ledger-text"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="IncomeSection" class="ledger-section income-section">
+                        <ui:Label text="최근 수입" class="ledger-caption"/>
+                        <ui:VisualElement name="IncomeList" class="ledger-list"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

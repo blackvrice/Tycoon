@@ -7,6 +7,8 @@
                 <ui:Label name="TimeLabel" text="06:00" class="status-primary" picking-mode="Ignore"/>
             </ui:VisualElement>
             <ui:Label name="GoldLabel" text="골드: 0 G" class="gold-label" picking-mode="Ignore"/>
+            <ui:Label name="RankLabel" text="★1" class="rank-label" picking-mode="Ignore"/>
+            <ui:Label name="LoanLabel" text="대출 5,000 G" class="loan-label" picking-mode="Ignore"/>
             <ui:Label name="SelectionLabel" text="아이템: -" class="selection-label" picking-mode="Ignore"/>
             <ui:Label name="TileInfoLabel" text="밭: -" class="context-label" picking-mode="Ignore"/>
             <ui:Label name="CropInfoLabel" text="작물: -" class="context-label" picking-mode="Ignore"/>
@@ -28,6 +30,6 @@
             <ui:Label name="InteractionLabel" text="" class="interaction-label" picking-mode="Ignore"/>
         </ui:VisualElement>
 
-        <ui:Label text="I 인벤토리  ·  B 상점  ·  Esc 설정" class="shortcut-hint" picking-mode="Ignore"/>
+        <ui:Label text="I 인벤토리  ·  B 장부  ·  Esc 설정" class="shortcut-hint" picking-mode="Ignore"/>
     </ui:VisualElement>
 </ui:UXML>

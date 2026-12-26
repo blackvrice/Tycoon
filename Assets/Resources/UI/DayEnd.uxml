@@ -30,6 +30,23 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
+            <ui:VisualElement class="money-row goal-row">
+                <ui:VisualElement class="money-card goal-card">
+                    <ui:VisualElement class="goal-line">
+                        <ui:Label text="남은 대출" class="money-name"/>
+                        <ui:Label name="ReportLoanLabel" text="5,000 G" class="goal-value"/>
+                    </ui:VisualElement>
+                    <ui:Label name="ReportLoanDetailLabel" text="" class="goal-detail"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="money-card goal-card last">
+                    <ui:VisualElement class="goal-line">
+                        <ui:Label text="농장 등급" class="money-name"/>
+                        <ui:Label name="ReportRankLabel" text="★1" class="goal-value"/>
+                    </ui:VisualElement>
+                    <ui:Label name="ReportRankDetailLabel" text="" class="goal-detail"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
             <ui:VisualElement class="report-columns">
                 <ui:VisualElement class="section crop-section">
                     <ui:VisualElement class="table-row table-header">
@@ -50,6 +67,29 @@
             <ui:VisualElement class="report-footer">
                 <ui:Label name="SaveLabel" text="저장했습니다." class="save-text"/>
                 <ui:Button name="NextDayButton" text="2일차 시작" class="primary-button"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement name="EndingPanel" class="panel ending-panel hidden">
+            <ui:Label name="EndingTitleLabel" text="황금 농장" class="ending-title"/>
+            <ui:Label name="EndingMessageLabel" text="" class="panel-text ending-message"/>
+            <ui:VisualElement class="money-row">
+                <ui:VisualElement class="money-card">
+                    <ui:Label text="총 매출" class="money-name"/>
+                    <ui:Label name="EndingRevenueLabel" text="0 G" class="money-value ending-value gold"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="money-card">
+                    <ui:Label text="가장 많이 번 날" class="money-name"/>
+                    <ui:Label name="EndingBestDayLabel" text="-" class="money-value ending-value"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="money-card last">
+                    <ui:Label text="가장 많이 거둔 작물" class="money-name"/>
+                    <ui:Label name="EndingTopCropLabel" text="-" class="money-value ending-value"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="report-footer">
+                <ui:Label name="EndingFooterLabel" text="농장은 계속 운영할 수 있습니다." class="save-text"/>
+                <ui:Button name="EndingContinueButton" text="계속하기" class="primary-button"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

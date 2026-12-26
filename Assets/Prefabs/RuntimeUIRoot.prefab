@@ -154,7 +154,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::Tycoon.UI.InventoryShopUIController
   createDebugRuntimeData: 0
-  shopItems: []
   hotbarControl: {fileID: 1300000000000000303}
   startClosed: 1
 --- !u!1 &1300000000000000300

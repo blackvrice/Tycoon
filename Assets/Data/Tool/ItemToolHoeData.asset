@@ -16,6 +16,8 @@ MonoBehaviour:
   itemName: Hoe
   itemType: 3
   maxStack: 1
-  buyPrice: 0
+  buyPrice: 30
   sellPrice: 0
+  dailyDemand: 0
+  unlockRank: 1
   icon: {fileID: -554010742415259762, guid: 08b5aa119edb8d5449cfa336c91018a4, type: 3}

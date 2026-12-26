@@ -16,6 +16,8 @@ MonoBehaviour:
   itemName: Chicken
   itemType: 5
   maxStack: 5
-  buyPrice: 40
-  sellPrice: 20
+  buyPrice: 35
+  sellPrice: 0
+  dailyDemand: 0
+  unlockRank: 2
   icon: {fileID: 8560451000399327191, guid: aa187586b33c6e24cb5a7ea55dd5eab2, type: 3}

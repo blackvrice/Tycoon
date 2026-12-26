@@ -91,6 +91,7 @@
 
 .money-row {
     flex-direction: row;
+    flex-shrink: 0;
     margin-top: 16px;
 }
 
@@ -125,6 +126,84 @@
 
 .money-value.gold {
     color: rgb(255, 214, 102);
+}
+
+.goal-row {
+    margin-top: 10px;
+}
+
+.goal-card {
+    padding: 10px 14px;
+}
+
+.goal-line {
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.goal-value {
+    font-size: 17px;
+    -unity-font-style: bold;
+    color: rgb(255, 214, 102);
+}
+
+.goal-detail {
+    margin-top: 2px;
+    font-size: 14px;
+    color: rgb(205, 213, 224);
+    white-space: normal;
+}
+
+.goal-detail.missed {
+    color: rgb(255, 160, 110);
+}
+
+.ending-panel {
+    width: 640px;
+    max-width: 100%;
+    border-width: 2px;
+}
+
+.ending-title {
+    font-size: 36px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.ending-panel.golden {
+    border-color: rgb(255, 203, 92);
+}
+
+.ending-panel.golden .ending-title {
+    color: rgb(255, 214, 102);
+}
+
+.ending-panel.silver {
+    border-color: rgb(186, 199, 216);
+}
+
+.ending-panel.silver .ending-title {
+    color: rgb(214, 224, 238);
+}
+
+.ending-panel.cozy {
+    border-color: rgb(140, 200, 140);
+}
+
+.ending-panel.cozy .ending-title {
+    color: rgb(160, 220, 160);
+}
+
+.ending-message {
+    margin-top: 8px;
+    -unity-text-align: middle-center;
+}
+
+.ending-value {
+    font-size: 17px;
+    white-space: normal;
 }
 
 .report-columns {

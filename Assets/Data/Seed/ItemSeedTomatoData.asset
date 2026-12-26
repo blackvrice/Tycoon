@@ -16,6 +16,8 @@ MonoBehaviour:
   itemName: Tomato Seed
   itemType: 1
   maxStack: 99
-  buyPrice: 6
-  sellPrice: 1
+  buyPrice: 16
+  sellPrice: 4
+  dailyDemand: 0
+  unlockRank: 1
   icon: {fileID: -1361314268720151567, guid: a7f449139c9c2d94f8646098394906e4, type: 3}

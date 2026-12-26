@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 08f1a467e7124f7888fc916d6aabf5c0, type: 3}
+  m_Name: CarrotCropData
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.CropData
+  cropId: carrot
+  cropName: Carrot
+  growDays: 3
+  regrowDays: 0
+  stageSprites:
+  - {fileID: 4181888372411103800, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: 8392965559478856942, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: 4119805904255188223, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: 568541584943055948, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  seedItem: {fileID: 11400000, guid: 991b5620da694ee7a11897c98eec132f, type: 2}
+  harvestItem: {fileID: 11400000, guid: 0702303f770d4b5ea86c25af2c0753ec, type: 2}

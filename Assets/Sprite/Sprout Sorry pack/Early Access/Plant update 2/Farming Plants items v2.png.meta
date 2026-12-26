@@ -149,6 +149,18 @@ TextureImporter:
   - first:
       213: 7370710390330009463
     second: Farming Plants items v2_48
+  - first:
+      213: 5104417029386251001
+    second: carrot_seed
+  - first:
+      213: 5104417029386251002
+    second: carrot
+  - first:
+      213: 5104417029386251003
+    second: sunflower_seed
+  - first:
+      213: 5104417029386251004
+    second: sunflower
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -1399,6 +1411,94 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: carrot_seed
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9faa50e6e3886d640800000000000000
+      internalID: 5104417029386251001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carrot
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 192
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afaa50e6e3886d640800000000000000
+      internalID: 5104417029386251002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sunflower_seed
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 208
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfaa50e6e3886d640800000000000000
+      internalID: 5104417029386251003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: sunflower
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 208
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfaa50e6e3886d640800000000000000
+      internalID: 5104417029386251004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1462,6 +1562,10 @@ TextureImporter:
       Farming Plants items v2_7: 2773885263916320626
       Farming Plants items v2_8: 2838888470113835514
       Farming Plants items v2_9: 8198124045444385280
+      carrot_seed: 5104417029386251001
+      carrot: 5104417029386251002
+      sunflower_seed: 5104417029386251003
+      sunflower: 5104417029386251004
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

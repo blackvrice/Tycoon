@@ -39,6 +39,24 @@
     -unity-font-style: bold;
 }
 
+.rank-label {
+    margin-top: 4px;
+    color: rgb(240, 243, 247);
+    font-size: 13px;
+    white-space: normal;
+}
+
+.loan-label {
+    margin-top: 3px;
+    color: rgb(213, 220, 231);
+    font-size: 13px;
+    white-space: normal;
+}
+
+.loan-label.short {
+    color: rgb(255, 160, 110);
+}
+
 .selection-label {
     margin-top: 6px;
     color: rgb(213, 220, 231);

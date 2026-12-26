@@ -17,10 +17,9 @@ MonoBehaviour:
   growDays: 5
   regrowDays: 0
   stageSprites:
-  - {fileID: -3789835460045379964, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
-  - {fileID: -2381489172831826401, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
-  - {fileID: 5889838118952122292, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
-  - {fileID: -2002191567230367658, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
-  buyPrice: 10
-  sellPrice: 18
+  - {fileID: -3273047242092511272, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: -4880169615428888881, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: 9107640493575536395, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  - {fileID: -7284542410095024706, guid: 1e15fa4859940f041a3412422c777f46, type: 3}
+  seedItem: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd101, type: 2}
   harvestItem: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}

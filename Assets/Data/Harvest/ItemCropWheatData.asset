@@ -17,5 +17,7 @@ MonoBehaviour:
   itemType: 2
   maxStack: 99
   buyPrice: 0
-  sellPrice: 6
+  sellPrice: 11
+  dailyDemand: 30
+  unlockRank: 1
   icon: {fileID: -5659601288151787448, guid: a7f449139c9c2d94f8646098394906e4, type: 3}
