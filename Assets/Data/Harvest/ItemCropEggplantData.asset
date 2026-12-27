@@ -18,7 +18,7 @@ MonoBehaviour:
   maxStack: 99
   buyPrice: 0
   woodCost: 0
-  sellPrice: 34
+  sellPrice: 42
   dailyDemand: 16
   unlockRank: 3
   icon: {fileID: 5104417029386251105, guid: 698ced310f07b5144acccbdd334ad09f, type: 3}
