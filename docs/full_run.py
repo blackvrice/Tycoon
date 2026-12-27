@@ -42,8 +42,8 @@ def run(args):
             "-fullrun-time", str(args.time), "-fullrun-invest", str(args.invest),
             "-fullrun-reaction", str(args.reaction), "-fullrun-quit-days", args.quit_days,
             "-fullrun-kill-day", str(args.kill_day), "-fullrun-last-day", str(args.last_day),
-            "-screen-fullscreen", "0", "-screen-width", str(args.width), "-screen-height", str(args.height),
             "-logFile", str(player_log),
+            *(["-fullrun-fullscreen"] if args.fullscreen else []),
             *(["-fullrun-film", str(out / "film"), "-fullrun-film-days", args.film_days] if args.film_days else []),
         ]).returncode
         entries = read_log(log_path)
@@ -131,8 +131,7 @@ def main():
     parser.add_argument("--last-day", type=int, default=31)
     parser.add_argument("--film-days", default="", help="화면을 결과 폴더의 film에 PNG로 남길 날. 예: 1,3,25")
     parser.add_argument("--max-launches", type=int, default=10)
-    parser.add_argument("--width", type=int, default=1600)
-    parser.add_argument("--height", type=int, default=900)
+    parser.add_argument("--fullscreen", action="store_true", help="창 대신 게임의 기본값인 전체 화면으로 실행")
     args = parser.parse_args()
     sys.exit(0 if report(*run(args), args) else 1)
 
