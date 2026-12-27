@@ -29,9 +29,12 @@
                 <ui:Label text="사고파는 물건" class="section-label"/>
                 <ui:VisualElement class="shop-control-row">
                     <ui:Label text="수량" class="quantity-caption"/>
+                    <ui:Button name="ShopQuantityMinusTenButton" text="-10" class="quantity-button quantity-step-button"/>
                     <ui:Button name="ShopQuantityMinusButton" text="-" class="quantity-button"/>
                     <ui:Label name="ShopQuantityLabel" text="1" class="quantity-label"/>
                     <ui:Button name="ShopQuantityPlusButton" text="+" class="quantity-button"/>
+                    <ui:Button name="ShopQuantityPlusTenButton" text="+10" class="quantity-button quantity-step-button"/>
+                    <ui:Button name="ShopQuantityMaxButton" text="최대" class="quantity-button quantity-step-button"/>
                 </ui:VisualElement>
                 <ui:ScrollView class="shop-scroll">
                     <ui:VisualElement name="ShopList" class="shop-list"/>

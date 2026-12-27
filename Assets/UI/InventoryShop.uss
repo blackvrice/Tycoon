@@ -212,6 +212,11 @@
     -unity-font-style: bold;
 }
 
+.quantity-step-button {
+    width: 48px;
+    font-size: 14px;
+}
+
 .quantity-button:hover {
     background-color: rgb(75, 84, 100);
 }

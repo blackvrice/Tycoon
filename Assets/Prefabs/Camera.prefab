@@ -156,3 +156,4 @@ MonoBehaviour:
   lookAheadDistance: 0.35
   followAcceleration: 60
   followDamping: 12
+  pixelsPerUnit: 16
