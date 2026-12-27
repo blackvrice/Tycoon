@@ -30,6 +30,6 @@
             <ui:Label name="InteractionLabel" text="" class="interaction-label" picking-mode="Ignore"/>
         </ui:VisualElement>
 
-        <ui:Label text="I 인벤토리  ·  B 장부  ·  Esc 설정" class="shortcut-hint" picking-mode="Ignore"/>
+        <ui:Label text="WASD 이동  ·  I 인벤토리  ·  B 장부  ·  Esc 설정" class="shortcut-hint" picking-mode="Ignore"/>
     </ui:VisualElement>
 </ui:UXML>
