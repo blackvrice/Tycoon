@@ -1,20 +1,20 @@
 # Tycoon
 
-Unity 6와 C#으로 제작한 싱글 플레이 농장 경영 Vertical Slice입니다. 밭 상태, 작물 성장, 인벤토리, 상점 경제, 씬 전환과 저장/복원을 하나의 3~5분 플레이 루프로 연결했습니다.
+Unity 6와 C#으로 만든 싱글 플레이 농장 경영 게임입니다. 대출 5,000G를 안고 물려받은 농장을 28일 안에 키워 빚을 갚습니다. 새 게임에서 세 가지 엔딩, 그 뒤의 자유 플레이까지 끝까지 할 수 있습니다.
 
-[![Tycoon | Unity 6 Gameplay Demo](https://img.youtube.com/vi/VSVncw0xsNU/maxresdefault.jpg)](https://youtu.be/VSVncw0xsNU)
+![첫날의 밭부터 마지막 상환까지](PortfolioMedia/Tycoon_Campaign.gif)
 
-**Gameplay Video:** 썸네일을 클릭하면 YouTube에서 재생됩니다. · **Silent Systems Preview:** [64초 H.264 MP4](PortfolioMedia/Tycoon_CoreSystems_Preview_Silent.mp4)
+**Campaign Preview:** [66초 무음 H.264 MP4](PortfolioMedia/Tycoon_Campaign_Silent.mp4) — Windows 빌드에서 자동 완주 도구가 새 게임부터 엔딩까지 하는 동안 찍은 화면을 골라 이었습니다.
 
-무음 프리뷰는 실제 FarmScene PlayMode 캡처를 64초 시스템 설명 흐름으로 편집한 보조 자료이며, 위 Gameplay Video에서 최종 플레이 흐름을 확인할 수 있습니다.
+**초기 버전 영상:** [YouTube](https://youtu.be/VSVncw0xsNU)는 캠페인을 만들기 전 3~5분 시연판입니다.
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 80/80 · PlayMode 159/159 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 84/84 · PlayMode 171/171 · Windows Build |
 
 ## Overview
 
-플레이어는 도구와 씨앗을 받아 농장으로 이동하고, `경작 → 파종 → 물주기 → 취침(성장) → 수확 → 판매 → 재투자`를 수행합니다. 하루는 06:00에 시작해 22:00에 끝나고, 할 일을 마치면 언제든 집에서 자고 다음 날로 넘어갑니다. 목표는 28일차 밤까지 대출 5,000G를 갚는 것이고, 다 갚은 날에 따라 세 가지 엔딩 중 하나를 봅니다. 기능 수보다 상태 일관성과 책임 분리에 집중했으며, 첫 플레이 가이드는 게임 규칙을 직접 변경하지 않고 게임 상태를 관찰해 진행합니다.
+플레이어는 도구와 씨앗을 받아 농장으로 이동하고, `경작 → 파종 → 물주기 → 취침(성장) → 수확 → 판매 → 재투자`를 수행합니다. 하루는 06:00에 시작해 22:00에 끝나고, 할 일을 마치면 언제든 집에서 자고 다음 날로 넘어갑니다. 목표는 28일차 밤까지 대출 5,000G를 갚는 것이고, 다 갚은 날에 따라 세 가지 엔딩 중 하나를 봅니다(24일차까지 황금, 28일차까지 은빛, 그 뒤 정든 농장). 기능 수보다 상태 일관성과 책임 분리에 집중했으며, 첫 플레이 가이드는 게임 규칙을 직접 변경하지 않고 게임 상태를 관찰해 진행합니다.
 
 ## Core Gameplay Loop
 
@@ -87,7 +87,7 @@ Runtime Installer / UI Toolkit
 | 감자 | 4일 | 12G | 38G | 18개 | ★2 | 안정 |
 | 옥수수 | 5일, 수확 뒤 2일마다 다시 | 30G | 25G | 16개 | ★2 | 손이 적게 감 |
 | 해바라기 | 5일 | 20G | 62G | 12개 | ★2 | 중반 고수익 |
-| 가지 | 5일, 수확 뒤 2일마다 다시 | 40G | 34G | 16개 | ★3 | 장기 투자 |
+| 가지 | 5일, 수확 뒤 2일마다 다시 | 40G | 42G | 16개 | ★3 | 장기 투자 |
 | 호박 | 6일 | 40G | 130G | 12개 | ★3 | 고수익 |
 | 멜론 | 7일 | 60G | 205G | 10개 | ★4 | 최고 수익, 한 주 묶임 |
 | 파인애플 | 7일, 수확 뒤 3일마다 다시 | 110G | 115G | 10개 | ★4 | 후반 자동화용 |
@@ -110,15 +110,24 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`
 
 ## Automated Testing
 
-2026-12-26 Unity Test Runner 결과:
+2026-12-27 Unity Test Runner 결과:
 
-- **EditMode 80/80** — Runtime installer의 설치와 재설치 멱등성, 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장 규칙, 안내와 대화의 조건과 대본, 실제 데이터로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이
-- **PlayMode 159/159** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v6 변환, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 시설을 사서 쓰는 흐름, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
+- **EditMode 84/84** — Runtime installer의 설치와 재설치 멱등성, 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장 규칙, 안내와 대화의 조건과 대본, 실제 데이터와 빌드에서 잰 작업 시간으로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이, 아이템 이름에 맞는 조사
+- **PlayMode 171/171** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v6 변환, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
 - **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 타이틀/HUD/상점/장부/작업장/대화/설정/정산/엔딩 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
 테스트는 테스트 전용 대체 구현이 아니라 실제 `FarmGrid`, `Inventory`, `ShopSystem`, `SaveManager`와 프로젝트 씬을 사용합니다.
-README GIF도 같은 FarmScene 코어 루프 테스트에서 10개 실제 런타임 상태를 960×540으로 캡처해 구성했습니다.
+
+### 빌드에서 하는 자동 완주
+
+에디터 테스트로는 "처음부터 끝까지 되는가"를 알 수 없어서, 실제 Windows 빌드를 가상 키보드와 마우스로 끝까지 하는 도구를 만들었습니다(`Assets/Tests/FullRun`, 출시 빌드에는 들어가지 않음). 걸어가고, 가리키고, 버튼을 누르는 일을 모두 화면에서 하며, 가려진 버튼, 듣지 않는 클릭, 열려 버린 화면, 오류 로그를 문제로 기록합니다. 정한 날에 저장하고 끄거나 강제로 끈 뒤 다시 켜서 저장과 이어 한 상태를 비교합니다.
+
+```powershell
+python docs/full_run.py <확인용 빌드의 exe> <그 빌드의 저장 폴더> <결과 폴더>
+```
+
+2026-12-27 결과: 새 게임에서 시작해 31일을 마치는 동안 문제 0건이었습니다. 1, 5, 14, 24일에 저장하고 껐다 켜고 9일에는 강제로 껐으며, 다섯 번 모두 저장한 상태 그대로 이어졌습니다. 27일차에 대출을 갚아 "은빛 농장" 엔딩을 보고 31일차까지 계속했습니다. 여기서 잰 작업 시간을 밸런스 테스트가 그대로 씁니다. 자동으로 한 결과이며, 사람이 처음부터 끝까지 해 본 기록은 아직 없습니다.
 
 ## Editor Tools
 
@@ -127,8 +136,18 @@ README GIF도 같은 FarmScene 코어 루프 테스트에서 10개 실제 런타
 - `Tycoon/Build/Build Windows Portfolio` — 활성 Build Settings 씬으로 `Builds/Windows/Tycoon.exe` 생성
 - CLI: `Tycoon.Editor.RuntimePrefabSceneInstaller.ReinstallAndValidateConfiguredScenesFromCommandLine`
 - CLI: `Tycoon.Editor.PortfolioBuildTool.BuildWindowsPortfolioFromCommandLine`
+- CLI: `Tycoon.Editor.PortfolioBuildTool.BuildFullRunFromCommandLine` — 자동 완주 도구가 든 확인용 빌드를 `Builds/FullRun`에 생성
+- CLI: `Tycoon.Editor.GameplayFilmTool.CreateFromCommandLine` — 자동 완주가 찍은 화면으로 이 문서의 영상과 GIF 생성
 
 ## Problem Solving
+
+### 테스트는 통과하는데 빌드에서만 막히던 문제
+
+**원인:** 자동 완주가 밭 맨 윗줄에 물을 주려다 며칠 동안 상점만 열었습니다. 가까운 상인이 마우스 클릭을 먼저 가져가서, 플레이어가 가리킨 밭 칸이 무시됐습니다. 목장에서는 가장자리 나무를 베려고 옆에 서는 순간 마을로 나가는 출구를 밟았습니다. 두 곳 모두 기능별 테스트가 다른 자리에서만 확인하고 있었습니다.
+
+**해결:** 마우스로 닿는 밭 칸을 가리키고 있으면 그 칸이 먼저 응답하게 하고, 상인은 직접 가리키거나 키보드로 부르게 했습니다. 나무는 어느 길로 들어와도 출구에서 한 칸 넘게 떨어지도록 옮겼습니다.
+
+**검증:** 상인 옆 밭 칸을 누르는 테스트와 모든 나무가 출구에서 떨어져 있는지 보는 테스트를 추가하고, 31일을 다시 끝까지 돌려 문제가 0건인지 확인했습니다.
 
 ### 씬을 떠나면 상태가 사라지거나 멈추던 문제
 
@@ -190,8 +209,8 @@ Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 
 
 ## Scope
 
-- 포트폴리오 핵심 평가는 Farm → Sell → Reinvest → Save/Load 루프입니다.
-- 최종 Gameplay Video는 [YouTube](https://youtu.be/VSVncw0xsNU)에 공개했습니다.
+- 싱글 플레이, Windows, 한국어입니다. 계절, 호감도, 전투, 멀티플레이는 넣지 않았습니다.
+- 밸런스는 자동 플레이로 맞췄습니다. 처음 하는 사람의 기록은 아직 없습니다([기록표](docs/PLAYTEST.md)).
 
 ## Documentation
 

@@ -120,16 +120,17 @@ public sealed class WorldState
 
 ## 3. 파일별 변경
 
-**M1**~**M5**가 붙은 것은 그 단계에서 끝난 항목이다.
+**M1**~**M6**이 붙은 것은 그 단계에서 끝난 항목이다.
 
 | 대상 | 처리 | 내용 |
 |---|---|---|
 | `Inventory`, `InventorySlot`, `ItemStack` | 유지 | **M1** `CanReceive(item, amount)`로 6개 클래스에 복사돼 있던 검사를 모음 |
-| `GameWorldGrid`, `CameraMove`, `SceneTransitionController`, `SettingsManager` | 유지 | |
+| `GameWorldGrid`, `SceneTransitionController` | 유지 | |
+| `CameraMove`, `SettingsManager` | 수정 | **M6** 그림의 한 픽셀이 화면 픽셀 정수 개를 차지하는 카메라 크기, 바탕 화면에 들어가는 창 크기 |
 | `AudioManager` | 수정 | **M5** 배경음악은 씬이 바뀌어도 남는 `MusicPlayer`가 재생. `AudioManager`는 곡과 음량만 알려 줌 |
 | `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | **M1** 상태를 `WorldState` 기록에 두고 실제 시계 보정 삭제. **M2** 일 단위 성장과 재수확 |
 | `FarmTileControl` | 축소 | **M1** 타일맵 그리기만. 출발 시각과 캐시 코드 삭제 |
-| `FarmInteractionController` | 수정 | **M4** 도구 단계별 대상 칸 계산과 범위 표시. **M5** 마우스로 가리킨 칸 고르기 |
+| `FarmInteractionController` | 수정 | **M4** 도구 단계별 대상 칸 계산과 범위 표시. **M5** 마우스로 가리킨 칸 고르기. **M6** 가리킨 밭 칸이 옆의 상인보다 먼저 답함(`IsPointingAtField`) |
 | `InputManager` | 수정 | **M5** 마우스로 조준하는지 키보드로 하는지 구분(`IsAimingWithMouse`) |
 | `TickManager` | 교체 | **M2** `GameClock`. 화면이 열려 있거나 씬을 옮기는 동안 정지 |
 | `GameManager` | 축소 | **M1** 상태 전환과 저장 요청만 |
@@ -155,6 +156,7 @@ public sealed class WorldState
 | 규칙 | 시장, 등급, 대출, 엔딩 / 구획, 도구, 물, 주문, 축산, 작업장 | EditMode `CampaignRulesEditModeTests` / `FarmExpansionRulesEditModeTests`. 씬 없이 실행 (정산과 저장 변환은 PlayMode) |
 | 이야기 | 안내 단계, 대화가 나오는 때와 순서, 빠진 대본 | EditMode `StoryRulesEditModeTests` |
 | 캠페인 | 실제 데이터로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 확인 | EditMode `CampaignBotEditModeTests` |
+| 빌드 | 새 게임부터 엔딩 뒤까지 화면에서 하고, 저장·종료·강제 종료 뒤 이어하기를 확인 | `Assets/Tests/FullRun`을 넣은 빌드를 `docs/full_run.py`로 실행. 약 8분 |
 | 씬 계약 | 5개 씬 로드, 필수 오브젝트, 씬 왕복 후 상태 동일 | PlayMode. 현재 테스트 확장 |
 | 화면 | 3개 해상도 경계, 새 화면 4종 | PlayMode. 현재 테스트 확장 |
 
@@ -206,6 +208,19 @@ public sealed class WorldState
 
 - 완주 플레이로 밸런스 확정, 엔딩 기준일 조정, Windows 빌드, 크레딧, README와 영상 갱신
 - **완료 기준:** 빌드에서 새 게임 → 저장·종료·재실행 → 엔딩 → 자유 플레이까지 오류 없이 확인
+- **완료(2026-12-27).** 아래의 자동 완주 도구가 실제 Windows 빌드에서 새 게임부터 엔딩을 지나 31일차까지, 저장·종료 네 번과 강제 종료 한 번을 섞어 문제 없이 마쳤다. 밸런스와 엔딩 기준일의 근거는 GAME_DESIGN 5장에 있다. **사람이 처음부터 끝까지 해 보는 확인은 아직 하지 않았다**
+- 완주하며 찾아 고친 것: 상인 옆 밭을 누르면 상점이 열림, 출구에 붙은 나무를 베다 다른 지역으로 넘어감, 전체 화면을 끄면 창이 화면보다 큼, 배율이 정수가 아니어서 도트가 고르지 않음, 마을 카메라에 `MainCamera` 태그가 없음, 농장의 밭 정보가 다른 지역에도 남음, 해바라기 씨앗과 수확물의 해금 등급이 다름, "을(를)" 표기
+
+#### 자동 완주 도구
+
+`Assets/Tests/FullRun`은 `TYCOON_FULL_RUN`을 정의한 빌드에만 들어간다. 출시 빌드에는 코드도 남지 않는다.
+
+- 게임 상태는 읽기만 하고, 행동은 모두 Input System의 가상 키보드와 마우스로 한다. 버튼은 화면 좌표를 눌러 보고, 다른 것에 가려져 있거나 눌러도 답이 없으면 문제로 적는다.
+- `Time.captureDeltaTime`을 1/60로 고정해 60fps로 하는 것과 같은 결과를 10~20배 빨리 얻는다. 화면이 열려 있으면 게임이 시계를 멈추므로, 하루에 쓴 시간은 실제로 일한 시간만 잰다.
+- 정한 날에 저장하고 끄거나(1, 5, 14, 24일) 저장 없이 강제로 끈다(9일). `docs/full_run.py`가 다시 켜면, 이어 한 상태가 저장 파일과 같은지 비교한 뒤 남은 일부터 한다.
+- 저장은 제품 이름으로 정해지는 폴더에 쓰므로, **자기 저장이 있는 이름으로 만든 빌드로는 돌리지 않는다.** 저장이 이미 있으면 드라이버가 시작하지 않는다.
+- 창으로 도는 것이 기본이다. `--fullscreen`을 주면 게임의 기본값인 전체 화면으로 돈다.
+- `--film-days`로 고른 날은 화면을 PNG로 남기고, `GameplayFilmTool`이 이를 이어 README의 영상과 GIF를 만든다.
 
 ## 6. 위험
 
