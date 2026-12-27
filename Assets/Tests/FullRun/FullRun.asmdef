@@ -1,0 +1,19 @@
+{
+    "name": "FullRun",
+    "rootNamespace": "Tycoon.Tests.FullRun",
+    "references": [
+        "Game.Runtime",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_EDITOR || TYCOON_FULL_RUN"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
