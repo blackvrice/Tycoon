@@ -216,6 +216,7 @@ Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 
 
 - [Development Status](DEVELOPMENT_STATUS.md)
 - [완성판 게임 설계](docs/GAME_DESIGN.md) · [기술 설계와 구현 순서](docs/TECH_DESIGN.md)
+- [다음 버전 설계 초안: 나만의 마을 만들기](docs/VILLAGE_DESIGN.md) (구현 전)
 - [플레이 테스트 기록표](docs/PLAYTEST.md)
 
 ## Asset Credits
