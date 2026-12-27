@@ -10,7 +10,7 @@ Unity 6와 C#으로 만든 싱글 플레이 농장 경영 게임입니다. 대�
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 84/84 · PlayMode 171/171 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 97/97 · PlayMode 179/179 · Windows Build |
 
 ## Overview
 
@@ -40,6 +40,7 @@ Title → New Game → Main → Farm
 - 인벤토리, 상점, 장부, 설정, 정산 화면이 열려 있으면 시간과 이동이 멈춤
 - 첫 플레이 가이드: 첫 사흘에 네 가지씩 나눈 상태 기반 안내. 다음에 할 자리나 나가는 길을 화살표로 가리킴
 - 마을 사람: 은행원과 지역 상인 넷이 상환일, 등급 상승, 새 시설을 대화로 알려 줌
+- 마을 꾸미기: 4일차부터 `V`로 길, 울타리, 꽃, 덤불을 놓고 옮기고 거둠. 거둔 물건은 다시 놓을 때 재료가 들지 않고, 집에서 출구와 사람들에게 가는 길은 막을 수 없음
 - 배경음악: 타이틀, 낮, 저녁 세 곡이 씬을 오가도 끊기지 않고 이어짐
 - 확장 지역: Main 허브에서 Farm, Pasture, Livestock로 이동하며 공통 UI와 지역별 상점 재고를 사용
 
@@ -47,7 +48,7 @@ Title → New Game → Main → Farm
 
 1. **상태와 표현 분리** — 밭, 동물, 나무, 시설, 골드, 인벤토리 상태는 `WorldState` 하나에만 있고, 씬의 컨트롤러는 이를 그리고 입력을 전달합니다. 시간이 지나 생기는 변화는 밤 정산 한 곳에서 처리합니다. 그래서 어느 씬에 있든 농장과 축사에 똑같이 하루가 지나고, 씬을 오가도 상태가 사라지지 않습니다.
 2. **상태 흐름 연결** — `PlayerController`와 `FarmInteractionController`가 Inventory의 씨앗을 소모하고 수확물을 추가하며, `ShopSystem`과 `EconomyManager`가 판매·재투자를 처리합니다.
-3. **안전한 Save / Load** — `SaveManager`가 `WorldState` 전체를 임시 파일에 쓴 뒤 교체하고 직전 저장을 백업으로 남깁니다. 최근 저장이 깨지면 백업으로 복구하고, 이전 버전(v2~v6) 저장은 자동으로 변환합니다.
+3. **안전한 Save / Load** — `SaveManager`가 `WorldState` 전체를 임시 파일에 쓴 뒤 교체하고 직전 저장을 백업으로 남깁니다. 최근 저장이 깨지면 백업으로 복구하고, 이전 버전(v2~v7) 저장은 자동으로 변환합니다.
 4. **실제 씬 계약 자동 검증** — Editor installer가 런타임 오브젝트를 설치·검증하고, Scene Smoke가 Build Settings의 5개 씬을 실제로 로드합니다.
 
 ## Architecture
@@ -70,7 +71,7 @@ Runtime Installer / UI Toolkit
 - `GameManager`: 상태 전환, Save, Load, New Game 조율
 - `GameClock`: 06:00~22:00을 10분 단위로 진행하고, 화면이 열려 있으면 멈춤. 22:00이 되면 집으로 돌려보냄
 - `DaySettlement`: 하룻밤의 성장, 생산, 나무 재생을 열린 씬과 관계없이 전체 상태에 적용하고, 대출 상환과 시장 수요 초기화까지 마친 뒤 정산 화면에 쓸 `DayReport`를 작성
-- `Market` / `FarmRank` / `LoanLedger` / `OrderBoard` / `Workshop` / `LivestockCare` / `Irrigation` / `EndingSummary` / `FirstPlayGuide` / `StoryTalks`: 씬을 모르는 순수 규칙. 수치는 `BalanceConfig.asset`에서 읽음
+- `Market` / `FarmRank` / `LoanLedger` / `OrderBoard` / `Workshop` / `LivestockCare` / `Irrigation` / `EndingSummary` / `FirstPlayGuide` / `StoryTalks` / `Village`: 씬을 모르는 순수 규칙. 수치는 `BalanceConfig.asset`에서 읽음
 - `FarmGrid` / `FieldTile` / `CropInstance`: 그리드 좌표와 경작·파종·물주기·수확 규칙
 - `ContentCatalog`: 모든 씬이 함께 쓰는 콘텐츠 목록과 ID lookup, 상점 재고, 밸런스 수치, 새 게임 시작 구성
 - UI Controller: 표시와 입력 위임만 담당하고 핵심 규칙은 Domain/System 계층에 유지
@@ -96,7 +97,7 @@ Runtime Installer / UI Toolkit
 
 ## Save / Load
 
-저장 포맷 v7은 `WorldState` 전체를 `Application.persistentDataPath/save_data.json`에 기록합니다.
+저장 포맷 v8은 `WorldState` 전체를 `Application.persistentDataPath/save_data.json`에 기록합니다.
 
 - 현재 Scene과 Player 위치, 선택 Hotbar 슬롯
 - 날짜와 시각, Gold와 36-slot Inventory
@@ -105,6 +106,7 @@ Runtime Installer / UI Toolkit
 - 열린 밭 구획, 도구 단계, 축사 건물과 동물, 농장 시설, 베어낸 나무와 다시 자라는 날
 - 진행 중인 주문, 작업장에서 만드는 중인 가공품
 - 첫 플레이 안내의 단계와 들은 대화
+- 마을에 놓은 물건과 거두어 둔 물건
 
 Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`에서 다시 연결합니다. 저장 중에 꺼지거나 파일이 깨져도 직전 저장(`save_data.bak`)으로 이어 할 수 있고, 불러오지 못하면 이유를 화면에 표시합니다. 정산 직후의 자동 저장은 항상 다음 날 아침 상태입니다. v3·v4 저장은 가진 것을 그대로 두고 1일차부터 새 대출로 시작하며, v2 저장은 골드, 인벤토리, 밭, 시설을 옮기고 원본을 `save_data.v2.json`으로 남깁니다.
 
@@ -112,8 +114,8 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`
 
 2026-12-27 Unity Test Runner 결과:
 
-- **EditMode 84/84** — Runtime installer의 설치와 재설치 멱등성, 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장 규칙, 안내와 대화의 조건과 대본, 실제 데이터와 빌드에서 잰 작업 시간으로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이, 아이템 이름에 맞는 조사
-- **PlayMode 171/171** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v6 변환, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
+- **EditMode 97/97** — Runtime installer의 설치와 재설치 멱등성, 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장 규칙, 안내와 대화의 조건과 대본, 마을 꾸미기 규칙과 길 막힘 검사, 실제 데이터와 빌드에서 잰 작업 시간으로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이, 아이템 이름에 맞는 조사
+- **PlayMode 179/179** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v7 변환, 가상 마우스와 키보드로 하는 마을 꾸미기, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
 - **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 타이틀/HUD/상점/장부/작업장/대화/설정/정산/엔딩 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
@@ -127,7 +129,7 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`
 python docs/full_run.py <확인용 빌드의 exe> <그 빌드의 저장 폴더> <결과 폴더>
 ```
 
-2026-12-27 결과: 새 게임에서 시작해 31일을 마치는 동안 문제 0건이었습니다. 1, 5, 14, 24일에 저장하고 껐다 켜고 9일에는 강제로 껐으며, 다섯 번 모두 저장한 상태 그대로 이어졌습니다. 27일차에 대출을 갚아 "은빛 농장" 엔딩을 보고 31일차까지 계속했습니다. 여기서 잰 작업 시간을 밸런스 테스트가 그대로 씁니다. 자동으로 한 결과이며, 사람이 처음부터 끝까지 해 본 기록은 아직 없습니다.
+2026-12-27 결과: 새 게임에서 시작해 31일을 마치는 동안 문제 0건이었습니다. 1, 5, 14, 24일에 저장하고 껐다 켜고 9일에는 강제로 껐으며, 다섯 번 모두 저장한 상태 그대로 이어졌습니다. 27일차에 대출을 갚아 "은빛 농장" 엔딩을 보고 31일차까지 계속했습니다. 마을 꾸미기를 넣은 뒤 같은 방법으로 다시 돌린 결과도 문제 0건입니다(28일차 완납, 은빛 농장). 4일차에 마우스로 놓은 길과 울타리가 그 뒤 네 번의 이어하기에서 저장한 그대로였습니다. 여기서 잰 작업 시간을 밸런스 테스트가 그대로 씁니다. 자동으로 한 결과이며, 사람이 처음부터 끝까지 해 본 기록은 아직 없습니다.
 
 ## Editor Tools
 
@@ -203,6 +205,7 @@ python docs/full_run.py <확인용 빌드의 exe> <그 빌드의 저장 폴더> 
 | 1–9 / Wheel / Q·R | Hotbar 선택 |
 | I | Inventory |
 | B | 장부 (대출, 등급, 최근 수입, 마을 주문) |
+| V | 마을 꾸미기 (마을에서, 4일차부터). WASD 둘러보기, 클릭·Space 놓기, Q·R 물건, E 도구 |
 | Esc | UI 닫기 / 대화 건너뛰기 / Settings |
 
 Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 생성합니다.
@@ -216,14 +219,14 @@ Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 
 
 - [Development Status](DEVELOPMENT_STATUS.md)
 - [완성판 게임 설계](docs/GAME_DESIGN.md) · [기술 설계와 구현 순서](docs/TECH_DESIGN.md)
-- [다음 버전 설계 초안: 나만의 마을 만들기](docs/VILLAGE_DESIGN.md) (구현 전)
+- [다음 버전 설계: 나만의 마을 만들기](docs/VILLAGE_DESIGN.md) (V1 짓기까지 구현)
 - [플레이 테스트 기록표](docs/PLAYTEST.md)
 
 ## Asset Credits
 
 **Assets — From: Sprout Lands — By: [Cup Nooble](https://cupnooble.itch.io/sprout-lands-asset-pack)**
 
-`Assets/Sprite/Tycoon`의 시설과 가공품 그림은 이 프로젝트에서 새로 그렸고, 같은 폴더의 마을 사람(`Villagers.png`)은 Sprout Lands의 캐릭터를 고쳐 그린 것, 타이틀 배경(`TitleBackdrop.png`)은 게임의 마을 장면을 찍은 것입니다. `Assets/Audio/Music`의 배경음악 세 곡은 이 프로젝트의 `docs/compose_music.py`로 만들었습니다. 그 밖의 `Assets/Sprite` 그림, UI, 효과음은 모두 Cup Nooble의 Sprout Lands Basic Pack, UI Pack(Basic), Sorry Pack입니다. 이 에셋에는 다음 조건이 적용됩니다.
+`Assets/Sprite/Tycoon`의 시설과 가공품 그림은 이 프로젝트에서 새로 그렸고, 마을에 놓는 물건(`VillageDecor.png`)은 길과 징검돌만 새로 그리고 울타리와 식물은 Sprout Lands의 그림을 모은 것, 같은 폴더의 마을 사람(`Villagers.png`)은 Sprout Lands의 캐릭터를 고쳐 그린 것, 타이틀 배경(`TitleBackdrop.png`)은 게임의 마을 장면을 찍은 것입니다. `Assets/Audio/Music`의 배경음악 세 곡은 이 프로젝트의 `docs/compose_music.py`로 만들었습니다. 그 밖의 `Assets/Sprite` 그림, UI, 효과음은 모두 Cup Nooble의 Sprout Lands Basic Pack, UI Pack(Basic), Sorry Pack입니다. 이 에셋에는 다음 조건이 적용됩니다.
 
 - 비상업 프로젝트에만 사용할 수 있으며 수정은 허용됩니다.
 - 수정본을 포함해 에셋 팩 자체를 재배포하거나 판매할 수 없습니다.

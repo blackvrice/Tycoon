@@ -81,6 +81,114 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 529aabab41f94dfeb38cd6faa3b898d2, type: 2}
   - {fileID: 11400000, guid: 6beda63be3d84353b4c144b88893fab7, type: 2}
   - {fileID: 11400000, guid: 84c8e2301d014c798c401cc14b5bd4d4, type: 2}
+  decorations:
+  - id: stepping_stone
+    displayName: "\uC9D5\uAC80\uB3CC"
+    layer: 0
+    blocksWay: 0
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
+      amount: 1
+    sprites:
+    - {fileID: 5893146198013227024, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  - id: wood_path
+    displayName: "\uB098\uBB34 \uAE38"
+    layer: 0
+    blocksWay: 0
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
+      amount: 1
+    sprites:
+    - {fileID: 5893146198013227025, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  - id: fence
+    displayName: "\uC6B8\uD0C0\uB9AC"
+    layer: 1
+    blocksWay: 1
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
+      amount: 1
+    sprites:
+    - {fileID: 5893146198013227008, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227009, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227010, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227011, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227012, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227013, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227014, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227015, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227016, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227017, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227018, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227019, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227020, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227021, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227022, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+    - {fileID: 5893146198013227023, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  - id: flower_yellow
+    displayName: "\uB178\uB780 \uAF43"
+    layer: 1
+    blocksWay: 0
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: 71e52f289211a534ea0a0472e851f7e9, type: 2}
+      amount: 1
+    sprites:
+    - {fileID: 5893146198013227026, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  - id: flower_pink
+    displayName: "\uBD84\uD64D \uAF43"
+    layer: 1
+    blocksWay: 0
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
+      amount: 1
+    sprites:
+    - {fileID: 5893146198013227028, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  - id: flower_blue
+    displayName: "\uD30C\uB780 \uAF43"
+    layer: 1
+    blocksWay: 0
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: 0702303f770d4b5ea86c25af2c0753ec, type: 2}
+      amount: 1
+    sprites:
+    - {fileID: 5893146198013227027, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  - id: flower_sunflower
+    displayName: "\uD574\uBC14\uB77C\uAE30 \uAF43"
+    layer: 1
+    blocksWay: 0
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: c3e21a7f6b8840c8a16b40df5f8bd102, type: 2}
+      amount: 1
+    sprites:
+    - {fileID: 5893146198013227033, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  - id: bush
+    displayName: "\uB364\uBD88"
+    layer: 1
+    blocksWay: 1
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
+      amount: 2
+    sprites:
+    - {fileID: 5893146198013227029, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  - id: berry_bush
+    displayName: "\uC5F4\uB9E4 \uB364\uBD88"
+    layer: 1
+    blocksWay: 1
+    size: {x: 1, y: 1}
+    costs:
+    - item: {fileID: 11400000, guid: b3c0bdcbd31e46da8fd8f5af4bf2b9ff, type: 2}
+      amount: 2
+    - item: {fileID: 11400000, guid: 59441050a1e94c389a12de8c34c1fc4e, type: 2}
+      amount: 1
+    sprites:
+    - {fileID: 5893146198013227030, guid: 869fa1cf23544901b8866d681c630835, type: 3}
   generalShopItems:
   - {fileID: 11400000, guid: 7344ddb69a367a4499e6d5ddea92bb14, type: 2}
   - {fileID: 11400000, guid: 991b5620da694ee7a11897c98eec132f, type: 2}
@@ -165,6 +273,8 @@ MonoBehaviour:
     standingSprite: {fileID: 5893146198013222930, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
     breathingSprite: {fileID: 5893146198013222931, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
   guideArrowSprite: {fileID: 5893146198013222932, guid: bd81098e5b0042d98bf6eaaf3b8ebea6, type: 3}
+  decorGridSprite: {fileID: 5893146198013227031, guid: 869fa1cf23544901b8866d681c630835, type: 3}
+  decorCursorSprite: {fileID: 5893146198013227032, guid: 869fa1cf23544901b8866d681c630835, type: 3}
   startingGold: 100
   startingItems:
   - item: {fileID: 11400000, guid: 7c2d02541f9becc4dbcee7987c10fd4a, type: 2}

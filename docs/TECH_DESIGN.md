@@ -33,13 +33,13 @@ M1 전에는 밭, 동물, 나무, 시설의 상태를 **그 씬의 컨트롤러�
 
 ### 2.1 WorldState
 
-M5까지 마친 모습이다. 필드는 그 기능을 만드는 단계에서 추가한다.
+2.0의 V1까지 마친 모습이다. 필드는 그 기능을 만드는 단계에서 추가한다.
 
 ```csharp
 [Serializable]
 public sealed class WorldState
 {
-    public int version = 7;
+    public int version = 8;
     public ClockState clock;         // day(1부터), minuteOfDay(360~1320)
     public PlayerState player;       // scene, position, hotbar, inventory[]
     public FarmState farm;           // unlockedPlots, tiles[], structures[](스프링클러, 벌목소)
@@ -50,6 +50,7 @@ public sealed class WorldState
     public LoanState loan;           // principal, prepaid, missedPayments, paidOffDay
     public OrderState orders;        // active[]{ itemId, amount, dueDay, unitPrice }, randomState
     public ProgressState progress;   // toolLevel, endingSeen, guideStep, introPending, seen[], dailyIncome[], bestIncome, harvests[]
+    public VillageState village;     // placed[]{ decorId, x, y }, stored[]{ decorId, amount }
 }
 ```
 
@@ -67,6 +68,7 @@ public sealed class WorldState
 | `orders` | `active[]{ itemId, amount, unitPrice, dueDay }`, `randomState` |
 | `workshop` | `isBuilt`, `jobs[]{ recipeId, amount, readyAtMinute }` |
 | `progress` | `toolLevel`, `endingSeen`, `guideStep`, `introPending`, `seen[]`(들은 대화와 열어 본 화면), `dailyIncome[]`(최근 7일), `bestIncome`, `bestIncomeDay`, `harvests[]{ cropId, count }` |
+| `village` | `placed[]{ decorId, x, y }`(마을에 놓은 물건), `stored[]{ decorId, amount }`(거두어 둔 물건) |
 
 하루 안에서 저절로 바뀌는 것은 `clock.minuteOfDay`뿐이다. 나머지 변화는 모두 밤에 `DaySettlement.Run` 한 곳에서 일어난다. 상태가 통째로 바뀌면 `GameSession.WorldReplaced`가 알리고, 열려 있는 씬의 컨트롤러가 다시 그린다.
 
@@ -106,7 +108,7 @@ public sealed class WorldState
 - (M4 완료) 한 번만 사는 강화(구획, 도구, 닭장, 외양간, 작업장, 자동 급여기)는 `UpgradeData`, 가공법은 `RecipeData`에 두고 `ContentCatalog`에 등록한다. 값과 등급은 다른 물건처럼 `ItemData`에 있고, 목재가 드는 물건은 `woodCost`를 쓴다. 강화는 사는 즉시 `FarmUpgrades`가 `WorldState`에 적용하며 인벤토리에 들어가지 않는다.
 - (M4 완료) `StructureData.waterRange`가 0보다 크면 스프링클러, `AnimalData`의 `home`, `capacity`, `feedPerDay`가 사는 건물, 수용 수, 사료를 정한다.
 
-### 2.4 저장 v7 (M5 완료)
+### 2.4 저장 v8 (V1 완료)
 
 - 임시 파일에 쓴 뒤 교체하고, 직전 저장은 `save_data.bak`으로 남긴다. 저장 중에 꺼져도 둘 중 하나는 온전하다.
 - 최근 저장이 깨졌으면 `save_data.corrupt.json`으로 옮기고 `.bak`을 불러온다. 둘 다 안 되면 이유를 화면에 알린다. 더 새로운 버전의 저장은 불러오지도 덮어쓰지도 않도록 타이틀에서 멈춘다.
@@ -114,13 +116,14 @@ public sealed class WorldState
 - v3(M1)와 v4(M2) 파일은 골드, 아이템, 밭, 동물, 위치를 그대로 두고 **1일차 06:00에 새 대출로 시작한다.** 대출이 없던 저장을 원래 날짜로 이으면 상환일이 이미 지나 있기 때문이다. 이 사실은 불러온 뒤 화면에 알린다. v3의 작물은 자란 비율을 지키되, 덜 자란 작물이 변환만으로 수확 가능해지지는 않는다. v3에서 베어 둔 나무는 다음 날 아침에 자라고, v4의 나무는 남은 날 수를 지킨다.
 - v5(M3)와 그 이전 파일은 쓰던 밭 구획을 열어 주고, 길이 된 가운데 줄의 작물과 없어진 목장 시설은 구매가로 돌려준다. 이미 동물이 있으면 그 동물이 사는 건물도 지어 준다. v5는 날짜와 대출을 그대로 잇는다.
 - v6(M4)은 안내와 대화 기록만 더한다. v6과 그 이전 저장은 하던 농장이므로 안내를 마친 것으로 치고, 이미 지난 일의 대화는 다시 나오지 않는다.
+- v7(M5, 1.0)은 하던 농장을 그대로 두고 마을만 빈 땅으로 더한다. 그때 없던 마을 꾸미기 이야기는 하던 저장에서도 한 번 나온다.
 - 타이틀은 `SaveManager.Peek`으로 어디까지 했는지만 읽어 보여 준다. 깨진 파일을 옮기는 일은 실제로 불러올 때만 한다.
 - 정산 직후의 자동 저장은 늘 다음 날 아침 집 앞이다. 씬을 옮길 때, 게임을 끌 때, 설정에서 저장할 때는 하루 중간의 시각과 위치를 그대로 저장한다.
 - 상점, 장부, 대화, 잠자기 확인, 정산, 엔딩 화면이 열려 있으면 설정이 열리지 않아 수동 저장도 할 수 없다.
 
 ## 3. 파일별 변경
 
-**M1**~**M6**이 붙은 것은 그 단계에서 끝난 항목이다.
+**M1**~**M6**이 붙은 것은 그 단계에서 끝난 항목이다. 2.0에서 더하는 것은 [VILLAGE_DESIGN.md](VILLAGE_DESIGN.md) 9장에 있다.
 
 | 대상 | 처리 | 내용 |
 |---|---|---|
@@ -155,6 +158,7 @@ public sealed class WorldState
 |---|---|---|
 | 규칙 | 시장, 등급, 대출, 엔딩 / 구획, 도구, 물, 주문, 축산, 작업장 | EditMode `CampaignRulesEditModeTests` / `FarmExpansionRulesEditModeTests`. 씬 없이 실행 (정산과 저장 변환은 PlayMode) |
 | 이야기 | 안내 단계, 대화가 나오는 때와 순서, 빠진 대본 | EditMode `StoryRulesEditModeTests` |
+| 마을 꾸미기 | 놓기, 옮기기, 거두기, 재료, 길 막힘 검사 / 실제 마을에서 키보드와 마우스로 꾸미고 저장했다 불러오기 | EditMode `VillageRulesEditModeTests` / PlayMode `VillageBuildPlayModeTests` |
 | 캠페인 | 실제 데이터로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 확인 | EditMode `CampaignBotEditModeTests` |
 | 빌드 | 새 게임부터 엔딩 뒤까지 화면에서 하고, 저장·종료·강제 종료 뒤 이어하기를 확인 | `Assets/Tests/FullRun`을 넣은 빌드를 `docs/full_run.py`로 실행. 약 8분 |
 | 씬 계약 | 5개 씬 로드, 필수 오브젝트, 씬 왕복 후 상태 동일 | PlayMode. 현재 테스트 확장 |

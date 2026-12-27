@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="VillageBuild.uss"/>
+    <ui:VisualElement name="VillageBuildRoot" class="build-root hidden" picking-mode="Ignore">
+        <ui:Label name="VillageBuildMessageLabel" text="" class="build-message hidden" picking-mode="Ignore"/>
+        <ui:VisualElement name="VillageBuildPanel" class="build-panel">
+            <ui:VisualElement class="build-header">
+                <ui:Label text="마을 꾸미기" class="build-title"/>
+                <ui:Button name="PlaceToolButton" text="놓기" class="build-tool"/>
+                <ui:Button name="MoveToolButton" text="옮기기" class="build-tool"/>
+                <ui:Button name="PickUpToolButton" text="거두기" class="build-tool"/>
+                <ui:Label name="DecorDetailLabel" text="" class="build-detail"/>
+                <ui:Button name="VillageBuildCloseButton" text="끝내기" class="build-tool build-close"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="DecorList" class="build-list"/>
+            <ui:Label text="WASD 둘러보기  ·  클릭 또는 Space 놓기, 누른 채 끌면 이어서  ·  Q R 물건  ·  E 도구  ·  V 끝내기  ·  주황색 칸은 길만" class="build-hint"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
