@@ -137,7 +137,7 @@ public sealed class WorldState
 | `InputManager` | 수정 | **M5** 마우스로 조준하는지 키보드로 하는지 구분(`IsAimingWithMouse`) |
 | `TickManager` | 교체 | **M2** `GameClock`. 화면이 열려 있거나 씬을 옮기는 동안 정지 |
 | `GameManager` | 축소 | **M1** 상태 전환과 저장 요청만 |
-| `GameExit` | 신규 | **2.0** Windows 빌드에서 `OnApplicationQuit`의 저장이 끝나면 프로세스를 직접 끝냄. Unity 마무리 단계가 끝나지 않아 프로세스가 남는 일을 피함. 끌 때 할 일은 `OnApplicationQuit`까지 마쳐야 하고, 그 뒤의 `OnDisable`·`OnDestroy`는 불리지 않음 |
+| `GameExit` | 신규 | **1.0.1** Windows 빌드에서 `OnApplicationQuit`의 저장이 끝나면 프로세스를 직접 끝냄. Unity 마무리 단계가 끝나지 않아 프로세스가 남는 일을 피함. 끌 때 할 일은 `OnApplicationQuit`까지 마쳐야 하고, 그 뒤의 `OnDisable`·`OnDestroy`는 불리지 않음 |
 | `GameSession` | 수정 | **M1** `WorldState` 소유. 개별 캐시 필드 삭제 |
 | `SaveManager` | 수정 | **M1** `WorldState` 직렬화, 안전한 쓰기, v2 변환. **M2** v3 변환. **M3** v4 변환. **M4** v5 변환. **M5** v6 변환, 타이틀용 요약 읽기 |
 | `ShopSystem` | 수정 | **M3** 가격과 등급은 `ItemData`, 판매 대금은 `Market`을 따름. 판매는 상점이 열려 있을 때만. **M4** 강화와 동물은 사는 즉시 적용, 목재 비용, 살 수 없는 이유 |
