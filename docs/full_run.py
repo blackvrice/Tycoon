@@ -106,7 +106,8 @@ def report(entries, failures, args):
 
     # 짧게 돌리거나 다시 켜지 않는 실행에서는 볼 수 없는 기록이 있다.
     relaunches = args.kill_day > 0 or args.quit_days.strip("0,") != ""
-    for wanted in ["done"] + ["load_matches"] * relaunches + ["paid_off", "ending"] * (args.last_day >= 28):
+    # 28일차 밤에 저절로 갚으면 장부에서 갚은 기록(paid_off)은 없으므로, 완납은 엔딩으로 확인한다.
+    for wanted in ["done"] + ["load_matches"] * relaunches + ["ending"] * (args.last_day >= 28):
         if not any(entry["type"] == wanted for entry in entries):
             failures.append(f"'{wanted}' 기록이 없음")
 
