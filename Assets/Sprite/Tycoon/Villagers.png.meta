@@ -246,14 +246,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 000a50e6e39a8c150800000000000000
+      spriteID: f7a04aab95578bf5e166b2cf9407a970
       internalID: 5893146198013222912
       vertices: []
       indices: 
@@ -268,14 +268,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 100a50e6e39a8c150800000000000000
+      spriteID: 41d7f4e999e498319213a867baa16405
       internalID: 5893146198013222913
       vertices: []
       indices: 
@@ -286,18 +286,18 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 144
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 136
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 200a50e6e39a8c150800000000000000
+      spriteID: b05243dfbe5bf4ec3575f073b8bd1cbf
       internalID: 5893146198013222914
       vertices: []
       indices: 
@@ -307,19 +307,19 @@ TextureImporter:
       name: banker_breathe
       rect:
         serializedVersion: 2
-        x: 80
-        y: 144
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 88
+        y: 136
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 300a50e6e39a8c150800000000000000
+      spriteID: 39b345044aafb26d1ab89dc167d98c40
       internalID: 5893146198013222915
       vertices: []
       indices: 
@@ -334,14 +334,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 400a50e6e39a8c150800000000000000
+      spriteID: 9cbc43c738b5c2fbdb475d1f60d2cac3
       internalID: 5893146198013222916
       vertices: []
       indices: 
@@ -356,14 +356,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 500a50e6e39a8c150800000000000000
+      spriteID: 76691f8cb349e89241c92196050431a1
       internalID: 5893146198013222917
       vertices: []
       indices: 
@@ -374,18 +374,18 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 112
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 104
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 600a50e6e39a8c150800000000000000
+      spriteID: 6e32d5214fe2c67ba174bb4d9a8cf37b
       internalID: 5893146198013222918
       vertices: []
       indices: 
@@ -395,19 +395,19 @@ TextureImporter:
       name: merchant_breathe
       rect:
         serializedVersion: 2
-        x: 80
-        y: 112
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 88
+        y: 104
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 700a50e6e39a8c150800000000000000
+      spriteID: 10be0cb525a67cc65dce060b5914ff63
       internalID: 5893146198013222919
       vertices: []
       indices: 
@@ -422,14 +422,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 800a50e6e39a8c150800000000000000
+      spriteID: 38c4d9f3fbcd1962f3295fa32d552a02
       internalID: 5893146198013222920
       vertices: []
       indices: 
@@ -444,14 +444,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 900a50e6e39a8c150800000000000000
+      spriteID: 1d46b4d6b7e09c3ea3e7392d9f7b7545
       internalID: 5893146198013222921
       vertices: []
       indices: 
@@ -462,18 +462,18 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 80
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 72
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a00a50e6e39a8c150800000000000000
+      spriteID: 4ba7cdb6238193d235c92bb29d092ee4
       internalID: 5893146198013222922
       vertices: []
       indices: 
@@ -483,19 +483,19 @@ TextureImporter:
       name: carpenter_breathe
       rect:
         serializedVersion: 2
-        x: 80
-        y: 80
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 88
+        y: 72
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b00a50e6e39a8c150800000000000000
+      spriteID: be0bb7c69e2724724a1d8b3a994c4bff
       internalID: 5893146198013222923
       vertices: []
       indices: 
@@ -510,14 +510,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c00a50e6e39a8c150800000000000000
+      spriteID: 51c79811a0e0b261afbc2899b642b7fc
       internalID: 5893146198013222924
       vertices: []
       indices: 
@@ -532,14 +532,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d00a50e6e39a8c150800000000000000
+      spriteID: f86bd7061e53e65838958c21a1bc27b9
       internalID: 5893146198013222925
       vertices: []
       indices: 
@@ -550,18 +550,18 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 48
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 40
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e00a50e6e39a8c150800000000000000
+      spriteID: 387521214e50d69f04453640497d2bfc
       internalID: 5893146198013222926
       vertices: []
       indices: 
@@ -571,19 +571,19 @@ TextureImporter:
       name: woodcutter_breathe
       rect:
         serializedVersion: 2
-        x: 80
-        y: 48
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 88
+        y: 40
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f00a50e6e39a8c150800000000000000
+      spriteID: 755b78b10306bb4a8dc633668264d0cd
       internalID: 5893146198013222927
       vertices: []
       indices: 
@@ -598,14 +598,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 010a50e6e39a8c150800000000000000
+      spriteID: f516b247bca613cf2536718a03239a2c
       internalID: 5893146198013222928
       vertices: []
       indices: 
@@ -620,14 +620,14 @@ TextureImporter:
         width: 32
         height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 110a50e6e39a8c150800000000000000
+      spriteID: 8f46cf38c3bbf1d7f6e2c9e9f548a8b2
       internalID: 5893146198013222929
       vertices: []
       indices: 
@@ -638,18 +638,18 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 8
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 210a50e6e39a8c150800000000000000
+      spriteID: 2fc4864bebf9606e7727711b52419db4
       internalID: 5893146198013222930
       vertices: []
       indices: 
@@ -659,19 +659,19 @@ TextureImporter:
       name: rancher_breathe
       rect:
         serializedVersion: 2
-        x: 80
-        y: 16
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 88
+        y: 8
+        width: 24
+        height: 24
+      alignment: 9
+      pivot: {x: 0.5, y: 0.333333}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 310a50e6e39a8c150800000000000000
+      spriteID: eed16ce4d70fe7234cc0ce80cdb0b5e5
       internalID: 5893146198013222931
       vertices: []
       indices: 
@@ -681,19 +681,19 @@ TextureImporter:
       name: guide_arrow
       rect:
         serializedVersion: 2
-        x: 96
+        x: 120
         y: 144
         width: 16
         height: 16
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 410a50e6e39a8c150800000000000000
+      spriteID: db3b332e8966f7e34a1f0751c39aff29
       internalID: 5893146198013222932
       vertices: []
       indices: 
@@ -713,27 +713,27 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      banker_quiet: 5893146198013222912
-      banker_talking: 5893146198013222913
-      banker_stand: 5893146198013222914
       banker_breathe: 5893146198013222915
-      merchant_quiet: 5893146198013222916
-      merchant_talking: 5893146198013222917
-      merchant_stand: 5893146198013222918
-      merchant_breathe: 5893146198013222919
-      carpenter_quiet: 5893146198013222920
-      carpenter_talking: 5893146198013222921
-      carpenter_stand: 5893146198013222922
+      banker_quiet: 5893146198013222912
+      banker_stand: 5893146198013222914
+      banker_talking: 5893146198013222913
       carpenter_breathe: 5893146198013222923
-      woodcutter_quiet: 5893146198013222924
-      woodcutter_talking: 5893146198013222925
-      woodcutter_stand: 5893146198013222926
-      woodcutter_breathe: 5893146198013222927
-      rancher_quiet: 5893146198013222928
-      rancher_talking: 5893146198013222929
-      rancher_stand: 5893146198013222930
-      rancher_breathe: 5893146198013222931
+      carpenter_quiet: 5893146198013222920
+      carpenter_stand: 5893146198013222922
+      carpenter_talking: 5893146198013222921
       guide_arrow: 5893146198013222932
+      merchant_breathe: 5893146198013222919
+      merchant_quiet: 5893146198013222916
+      merchant_stand: 5893146198013222918
+      merchant_talking: 5893146198013222917
+      rancher_breathe: 5893146198013222931
+      rancher_quiet: 5893146198013222928
+      rancher_stand: 5893146198013222930
+      rancher_talking: 5893146198013222929
+      woodcutter_breathe: 5893146198013222927
+      woodcutter_quiet: 5893146198013222924
+      woodcutter_stand: 5893146198013222926
+      woodcutter_talking: 5893146198013222925
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -10,7 +10,7 @@ Unity 6와 C#으로 만든 싱글 플레이 농장 경영 게임입니다. 대�
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 97/97 · PlayMode 179/179 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 98/98 · PlayMode 178/178 · Windows Build |
 
 ## Overview
 
@@ -114,8 +114,8 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`
 
 2026-12-27 Unity Test Runner 결과:
 
-- **EditMode 97/97** — Runtime installer의 설치와 재설치 멱등성, 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장 규칙, 안내와 대화의 조건과 대본, 마을 꾸미기 규칙과 길 막힘 검사, 실제 데이터와 빌드에서 잰 작업 시간으로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이, 아이템 이름에 맞는 조사
-- **PlayMode 179/179** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v7 변환, 가상 마우스와 키보드로 하는 마을 꾸미기, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
+- **EditMode 98/98** — Runtime installer의 설치와 재설치 멱등성, 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장 규칙, 안내와 대화의 조건과 대본, 마을 꾸미기 규칙과 길 막힘 검사, 실제 데이터와 빌드에서 잰 작업 시간으로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이, 아이템 이름에 맞는 조사
+- **PlayMode 178/178** — Farm과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v7 변환, 가상 마우스와 키보드로 하는 마을 꾸미기, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 5개 실제 씬 smoke와 FarmScene 코어 루프
 - **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 타이틀/HUD/상점/장부/작업장/대화/설정/정산/엔딩 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
@@ -224,13 +224,6 @@ Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 
 
 ## Asset Credits
 
-**Assets — From: Sprout Lands — By: [Cup Nooble](https://cupnooble.itch.io/sprout-lands-asset-pack)**
+게임에 들어가는 그림은 `Assets/Sprite/Tycoon`에 있습니다. PixelLab으로 그린 뒤 색과 칸을 맞추고, 울타리·나무 길·대화 상자는 같은 색으로 직접 그렸습니다. 타이틀 배경(`TitleBackdrop.png`)은 게임의 마을 장면을 찍은 것입니다. 배경음악 세 곡은 `docs/compose_music.py`로, 효과음 일곱 개는 `docs/make_sounds.py`로 만들었습니다. 따로 표기해야 하는 외부 그림과 소리는 없습니다.
 
-`Assets/Sprite/Tycoon`의 시설과 가공품 그림은 이 프로젝트에서 새로 그렸고, 마을에 놓는 물건(`VillageDecor.png`)은 길과 징검돌만 새로 그리고 울타리와 식물은 Sprout Lands의 그림을 모은 것, 같은 폴더의 마을 사람(`Villagers.png`)은 Sprout Lands의 캐릭터를 고쳐 그린 것, 타이틀 배경(`TitleBackdrop.png`)은 게임의 마을 장면을 찍은 것입니다. `Assets/Audio/Music`의 배경음악 세 곡은 이 프로젝트의 `docs/compose_music.py`로 만들었습니다. 그 밖의 `Assets/Sprite` 그림, UI, 효과음은 모두 Cup Nooble의 Sprout Lands Basic Pack, UI Pack(Basic), Sorry Pack입니다. 이 에셋에는 다음 조건이 적용됩니다.
-
-- 비상업 프로젝트에만 사용할 수 있으며 수정은 허용됩니다.
-- 수정본을 포함해 에셋 팩 자체를 재배포하거나 판매할 수 없습니다.
-- NFT와 AI 학습에 사용할 수 없습니다.
-- 제작자(Cup Nooble)를 표기해야 합니다.
-
-조건 전문은 `Assets/Sprite` 안 각 팩 폴더의 `read_me.txt`에 있습니다.
+`Assets/Sprite`의 `Sprout Lands …`와 `Sprout Sorry pack` 폴더는 1.0과 1.0.1에서 쓰던 [Cup Nooble의 Sprout Lands](https://cupnooble.itch.io/sprout-lands-asset-pack)이며 이제 게임에 들어가지 않습니다(`AssetCreditEditModeTests`가 확인). 맨 위 영상도 1.0 때의 화면입니다. 이 폴더와 1.0, 1.0.1에는 비상업 이용과 제작자 표기 조건이 그대로 적용됩니다.

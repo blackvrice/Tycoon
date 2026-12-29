@@ -98,17 +98,6 @@
 }
 
 /* 메뉴 배치에 영향을 주지 않도록 화면 아래에 따로 고정한다 */
-.credit-label {
-    position: absolute;
-    right: 20px;
-    bottom: 14px;
-    padding: 3px 10px;
-    border-radius: 6px;
-    background-color: rgba(25, 33, 31, 0.72);
-    color: rgb(230, 235, 222);
-    font-size: 14px;
-}
-
 .dialog {
     position: absolute;
     left: 0;

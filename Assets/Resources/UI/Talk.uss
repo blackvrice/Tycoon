@@ -15,7 +15,7 @@
     width: 912px;
     height: 192px;
     flex-shrink: 0;
-    background-image: url("project://database/Assets/Sprite/Sprout%20Lands%20-%20UI%20Pack%20-%20Basic%20pack/Sprite%20sheets/Dialouge%20UI/Premade%20dialog%20box%20%20big.png?fileID=2800000&guid=5295275d94e3da54993bc5ae203633e0&type=3#Premade dialog box  big");
+    background-image: url("project://database/Assets/Sprite/Tycoon/DialogueBox.png?fileID=2800000&guid=5295275d94e3da54993bc5ae203633e0&type=3#DialogueBox");
     background-size: 100% 100%;
 }
 

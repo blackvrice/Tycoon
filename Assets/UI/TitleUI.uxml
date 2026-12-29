@@ -17,8 +17,6 @@
             </ui:VisualElement>
             <ui:Label name="StatusLabel" text="" class="status-label"/>
         </ui:VisualElement>
-        <!-- Sprout Lands 라이선스가 요구하는 제작자 표기. 지우지 않는다. -->
-        <ui:Label name="CreditLabel" text="Assets: Sprout Lands by Cup Nooble" picking-mode="Ignore" class="credit-label"/>
         <ui:VisualElement name="NewGameConfirmDialog" class="dialog hidden">
             <ui:VisualElement class="dialog-window">
                 <ui:Label text="새 게임을 시작할까요?" class="dialog-title"/>
@@ -32,10 +30,10 @@
         <ui:VisualElement name="CreditsPanel" class="dialog hidden">
             <ui:VisualElement class="dialog-window">
                 <ui:Label text="만든 사람들" class="dialog-title"/>
-                <ui:Label text="그림, 화면, 효과음" class="credit-heading"/>
-                <ui:Label text="Sprout Lands — Cup Nooble&#10;cupnooble.itch.io/sprout-lands-asset-pack" class="dialog-text"/>
-                <ui:Label text="시설, 가공품 그림과 배경음악" class="credit-heading"/>
-                <ui:Label text="Farm Tycoon을 위해 새로 만들었습니다. 마을 사람은 Sprout Lands의 캐릭터를 고쳐 그렸습니다." class="dialog-text"/>
+                <ui:Label text="그림" class="credit-heading"/>
+                <ui:Label text="PixelLab으로 새로 그리고 다듬었습니다." class="dialog-text"/>
+                <ui:Label text="배경음악과 효과음" class="credit-heading"/>
+                <ui:Label text="Farm Tycoon을 위해 새로 만들었습니다." class="dialog-text"/>
                 <ui:Label text="엔진" class="credit-heading"/>
                 <ui:Label text="Unity 6" class="dialog-text"/>
                 <ui:VisualElement class="dialog-actions">
