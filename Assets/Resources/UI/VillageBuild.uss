@@ -58,6 +58,10 @@
     -unity-font-style: bold;
 }
 
+.build-zone-first {
+    margin-left: 10px;
+}
+
 .build-tool:hover {
     background-color: rgb(82, 92, 110);
 }

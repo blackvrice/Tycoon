@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ItemUpgradePlotCData
   m_EditorClassIdentifier: Game.Runtime::Tycoon.Data.ItemData
   itemId: plot_c
-  itemName: "\uBC2D \uAD6C\uD68D C"
+  itemName: "\uBC2D \uB113\uD788\uAE30 II"
   itemType: 6
   maxStack: 1
   buyPrice: 800

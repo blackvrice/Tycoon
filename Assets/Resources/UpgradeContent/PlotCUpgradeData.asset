@@ -15,6 +15,6 @@ MonoBehaviour:
   kind: 0
   level: 2
   item: {fileID: 11400000, guid: 6e1a35d49d9740d6a6baa3a5ff1ccc1e, type: 2}
-  description: "\uBC2D 48\uCE78\uC774 \uB354 \uC5F4\uB9BD\uB2C8\uB2E4."
+  description: "\uBC2D\uC73C\uB85C \uCE60\uD560 \uCE78\uC774 48\uCE78 \uB298\uC5B4\uB0A9\uB2C8\uB2E4. \uB0B4 \uB9C8\uC744\uC5D0\uC11C V \uD0A4\uB85C \uCE60\uD558\uC138\uC694."
   buildingSprite: {fileID: 0}
   buildingWidth: 0
