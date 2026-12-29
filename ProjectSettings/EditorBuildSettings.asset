@@ -9,17 +9,11 @@ EditorBuildSettings:
     path: Assets/Scenes/TitleScene.unity
     guid: d9bca52f36dc36a4e89b94222a8574b1
   - enabled: 1
-    path: Assets/Scenes/FarmScene.unity
-    guid: 96afea9c03ab89647831ac6f1840b04e
-  - enabled: 1
     path: Assets/Scenes/MainScene.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
-    path: Assets/Scenes/PastureScene.unity
-    guid: 44ebf0a822cd4d4c9f3441ffab0af1ed
-  - enabled: 1
-    path: Assets/Scenes/LivestockScene.unity
-    guid: 2cfdf574d48b489dbd71f81bcf9fceea
+    path: Assets/Scenes/TownScene.unity
+    guid: 8e8d87772dd1f4246a4f7de035ddc1b3
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: 152e1b951a4c88e44aa3960ef9a4f248, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 3c81d6d54c99cc341a247faa77ac4884, type: 3}

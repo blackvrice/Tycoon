@@ -1,0 +1,22 @@
+.shipping-section {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.shipping-bag {
+    margin-right: 10px;
+}
+
+.shipping-list {
+    height: 340px;
+}
+
+.shipping-box-header {
+    height: 36px;
+}
+
+.shipping-total {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(255, 224, 145);
+}

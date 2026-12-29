@@ -69,6 +69,7 @@ public sealed class WorldState
 | `workshop` | `isBuilt`, `jobs[]{ recipeId, amount, readyAtMinute }` |
 | `progress` | `toolLevel`, `endingSeen`, `guideStep`, `introPending`, `seen[]`(들은 대화와 열어 본 화면), `dailyIncome[]`(최근 7일), `bestIncome`, `bestIncomeDay`, `harvests[]{ cropId, count }` |
 | `village` | `placed[]{ decorId, x, y }`(마을에 놓은 물건), `stored[]{ decorId, amount }`(거두어 둔 물건) |
+| `shipping` | `items[]{ itemId, amount }`(출하 상자에 넣어 둔 물건) |
 
 하루 안에서 저절로 바뀌는 것은 `clock.minuteOfDay`뿐이다. 나머지 변화는 모두 밤에 `DaySettlement.Run` 한 곳에서 일어난다. 상태가 통째로 바뀌면 `GameSession.WorldReplaced`가 알리고, 열려 있는 씬의 컨트롤러가 다시 그린다.
 
@@ -87,7 +88,7 @@ public sealed class WorldState
 | 1 | 스프링클러 범위에 물 적용 | 성장 판정 전에 젖어 있어야 함 |
 | 2 | 물 준 작물 성장 +1일, 물 상태 초기화 | |
 | 3 | 먹인 동물과 벌목소 생산, 급여 상태 초기화 | |
-| 4 | 납부일이면 분할금 처리, 연체 시 10% 가산 | 그날 수입까지 반영한 뒤 |
+| 4 | 출하 상자의 물건을 판 뒤, 납부일이면 분할금 처리, 연체 시 10% 가산 | 그날 수입까지 반영한 뒤 |
 | 5 | 자동 급여기 작동(사료비 차감) | 다음 날 몫이므로 3 뒤. 사료비 때문에 연체하지 않도록 4 뒤 |
 | 6 | 그날 수입을 기록하고 날짜 +1, 시각 06:00(강제 귀가면 08:00) | |
 | 7 | 시장 수요 초기화, 스프링클러 다시 적용 | 아침에 보는 밭도 젖어 있어야 함 |
@@ -108,7 +109,7 @@ public sealed class WorldState
 - (M4 완료) 한 번만 사는 강화(구획, 도구, 닭장, 외양간, 작업장, 자동 급여기)는 `UpgradeData`, 가공법은 `RecipeData`에 두고 `ContentCatalog`에 등록한다. 값과 등급은 다른 물건처럼 `ItemData`에 있고, 목재가 드는 물건은 `woodCost`를 쓴다. 강화는 사는 즉시 `FarmUpgrades`가 `WorldState`에 적용하며 인벤토리에 들어가지 않는다.
 - (M4 완료) `StructureData.waterRange`가 0보다 크면 스프링클러, `AnimalData`의 `home`, `capacity`, `feedPerDay`가 사는 건물, 수용 수, 사료를 정한다.
 
-### 2.4 저장 v8 (V1 완료)
+### 2.4 저장 v9 (2.0 R1 완료)
 
 - 임시 파일에 쓴 뒤 교체하고, 직전 저장은 `save_data.bak`으로 남긴다. 저장 중에 꺼져도 둘 중 하나는 온전하다.
 - 최근 저장이 깨졌으면 `save_data.corrupt.json`으로 옮기고 `.bak`을 불러온다. 둘 다 안 되면 이유를 화면에 알린다. 더 새로운 버전의 저장은 불러오지도 덮어쓰지도 않도록 타이틀에서 멈춘다.
@@ -117,6 +118,7 @@ public sealed class WorldState
 - v5(M3)와 그 이전 파일은 쓰던 밭 구획을 열어 주고, 길이 된 가운데 줄의 작물과 없어진 목장 시설은 구매가로 돌려준다. 이미 동물이 있으면 그 동물이 사는 건물도 지어 준다. v5는 날짜와 대출을 그대로 잇는다.
 - v6(M4)은 안내와 대화 기록만 더한다. v6과 그 이전 저장은 하던 농장이므로 안내를 마친 것으로 치고, 이미 지난 일의 대화는 다시 나오지 않는다.
 - v7(M5, 1.0)은 하던 농장을 그대로 두고 마을만 빈 땅으로 더한다. 그때 없던 마을 꾸미기 이야기는 하던 저장에서도 한 번 나온다.
+- v8(V1)과 그 이전 파일은 네 지역을 내 마을로 합친다. 밭 구획의 윗줄과 아랫줄을 바꾸고, 새 시설과 겹치는 꾸미기 물건은 보관함에 넣고, 집 앞에서 시작한다. 작물, 시설, 동물, 골드, 날짜는 그대로다.
 - 타이틀은 `SaveManager.Peek`으로 어디까지 했는지만 읽어 보여 준다. 깨진 파일을 옮기는 일은 실제로 불러올 때만 한다.
 - 정산 직후의 자동 저장은 늘 다음 날 아침 집 앞이다. 씬을 옮길 때, 게임을 끌 때, 설정에서 저장할 때는 하루 중간의 시각과 위치를 그대로 저장한다.
 - 상점, 장부, 대화, 잠자기 확인, 정산, 엔딩 화면이 열려 있으면 설정이 열리지 않아 수동 저장도 할 수 없다.
@@ -130,7 +132,7 @@ public sealed class WorldState
 | `Inventory`, `InventorySlot`, `ItemStack` | 유지 | **M1** `CanReceive(item, amount)`로 6개 클래스에 복사돼 있던 검사를 모음 |
 | `GameWorldGrid`, `SceneTransitionController` | 유지 | |
 | `CameraMove`, `SettingsManager` | 수정 | **M6** 그림의 한 픽셀이 화면 픽셀 정수 개를 차지하는 카메라 크기, 바탕 화면에 들어가는 창 크기 |
-| `AudioManager` | 수정 | **M5** 배경음악은 씬이 바뀌어도 남는 `MusicPlayer`가 재생. `AudioManager`는 곡과 음량만 알려 줌 |
+| `AudioManager` | 수정 | **M5** 배경음악은 씬이 바뀌어도 남는 `MusicPlayer`가 재생. `AudioManager`는 곡과 음량만 알려 줌. **2.0** 아침·낮·노을·밤 곡으로 나눔 |
 | `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | **M1** 상태를 `WorldState` 기록에 두고 실제 시계 보정 삭제. **M2** 일 단위 성장과 재수확 |
 | `FarmTileControl` | 축소 | **M1** 타일맵 그리기만. 출발 시각과 캐시 코드 삭제 |
 | `FarmInteractionController` | 수정 | **M4** 도구 단계별 대상 칸 계산과 범위 표시. **M5** 마우스로 가리킨 칸 고르기. **M6** 가리킨 밭 칸이 옆의 상인보다 먼저 답함(`IsPointingAtField`) |
@@ -162,7 +164,8 @@ public sealed class WorldState
 | 마을 꾸미기 | 놓기, 옮기기, 거두기, 재료, 길 막힘 검사 / 실제 마을에서 키보드와 마우스로 꾸미고 저장했다 불러오기 | EditMode `VillageRulesEditModeTests` / PlayMode `VillageBuildPlayModeTests` |
 | 캠페인 | 실제 데이터로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 확인 | EditMode `CampaignBotEditModeTests` |
 | 빌드 | 새 게임부터 엔딩 뒤까지 화면에서 하고, 저장·종료·강제 종료 뒤 이어하기를 확인 | `Assets/Tests/FullRun`을 넣은 빌드를 `docs/full_run.py`로 실행. 약 8분 |
-| 씬 계약 | 5개 씬 로드, 필수 오브젝트, 씬 왕복 후 상태 동일 | PlayMode. 현재 테스트 확장 |
+| 출하 | 넣기·꺼내기, 밤 정산에서 상점과 수요 나누기, 상환보다 먼저 팔기 / 실제 마을에서 상자를 열어 넣고 저장했다 불러오기 | EditMode `ShippingRulesEditModeTests` / PlayMode `ShippingPlayModeTests` |
+| 씬 계약 | 세 씬 로드, 필수 오브젝트, 씬 왕복 후 상태 동일 | PlayMode. 현재 테스트 확장 |
 | 화면 | 3개 해상도 경계, 새 화면 4종 | PlayMode. 현재 테스트 확장 |
 
 결함은 각각 "고쳐야 통과하는 테스트"를 먼저 넣고 고친다. D1~D6, D8, D10은 `WorldPersistencePlayModeTests`에, D7과 D9는 `WorldRulesPlayModeTests`에 있다. 하루의 흐름(취침, 강제 귀가, 정산, 시간 정지, 3일 플레이)은 `DayCyclePlayModeTests`가 실제 씬에서 확인한다. 상인 거래, 장부 상환, 엔딩으로 이어지는 화면은 `CampaignFlowPlayModeTests`가 확인한다. PlayMode 테스트는 `PlayModeTestEnvironment`가 지정한 임시 폴더에 저장하므로 플레이 중인 저장 파일을 건드리지 않는다. 구획부터 작업장까지 M4 시설을 사서 쓰는 흐름은 `FarmExpansionPlayModeTests`에 있고, 새로 세우는 것이 바닥에 가려지지 않는지도 여기서 확인한다. 대화가 다른 화면과 겹치지 않고 키 입력으로 넘어가는지, 모든 대사가 말풍선에 들어가는지는 `TalkPlayModeTests`가 확인한다. 가리킨 밭 칸에 도구가 쓰이는지는 `MouseAimPlayModeTests`가 실제 농장 씬에 가상 마우스와 키보드를 연결해 확인한다. 농장 카메라의 `MainCamera` 태그가 다시 빠져도 이 테스트가 잡는다.

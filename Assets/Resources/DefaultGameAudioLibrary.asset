@@ -28,6 +28,8 @@ MonoBehaviour:
   footstepClips:
   - {fileID: 8300000, guid: edf281f42e1082348a39960604ba95d5, type: 3}
   - {fileID: 8300000, guid: 8945aa6d39e0e184494d6cad8f9661e8, type: 3}
-  titleMusic: {fileID: 8300000, guid: 8fed9d23cde74d46af679306d63b5215, type: 3}
-  dayMusic: {fileID: 8300000, guid: c7f6d9428f994751baacf688701ac9bb, type: 3}
-  eveningMusic: {fileID: 8300000, guid: 95f6cbd6c29d4c25b274af75e67b3e9e, type: 3}
+  titleMusic: {fileID: 8300000, guid: ccd56a0d38bb4e418c6439bcd1603e3b, type: 3}
+  morningMusic: {fileID: 8300000, guid: 4fc0aeb50c004fa392f608ab5bef8495, type: 3}
+  dayMusic: {fileID: 8300000, guid: 9dcb69ac41bd42d2a946012d6fb14a92, type: 3}
+  sunsetMusic: {fileID: 8300000, guid: 0d352bd76e4d48af9dbec4cd65402e1c, type: 3}
+  nightMusic: {fileID: 8300000, guid: 6da4adc8d31f404d9b1960595b32a3a9, type: 3}

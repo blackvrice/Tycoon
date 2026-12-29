@@ -60,6 +60,7 @@
                 <ui:VisualElement class="section product-section">
                     <ui:Label text="내일 거둘 생산물" class="section-title"/>
                     <ui:ScrollView name="ProductList" class="list" horizontal-scroller-visibility="Hidden"/>
+                    <ui:Label name="ShipmentLabel" text="" class="tree-text hidden"/>
                     <ui:Label name="HungryLabel" text="" class="warning-text hidden"/>
                     <ui:Label name="TreeLabel" text="" class="tree-text hidden"/>
                 </ui:VisualElement>
