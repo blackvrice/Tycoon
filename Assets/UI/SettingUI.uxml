@@ -23,14 +23,22 @@
                     <ui:Slider name="SfxVolumeSlider" low-value="0" high-value="100" value="85" class="setting-slider"/>
                     <ui:Label name="SfxVolumeValueLabel" text="85%" class="setting-value"/>
                 </ui:VisualElement>
+                <ui:VisualElement class="setting-row">
+                    <ui:Label text="환경음" class="setting-label"/>
+                    <ui:Slider name="AmbienceVolumeSlider" low-value="0" high-value="100" value="80" class="setting-slider"/>
+                    <ui:Label name="AmbienceVolumeValueLabel" text="80%" class="setting-value"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="setting-row">
+                    <ui:Label text="화면 소리" class="setting-label"/>
+                    <ui:Slider name="UiVolumeSlider" low-value="0" high-value="100" value="85" class="setting-slider"/>
+                    <ui:Label name="UiVolumeValueLabel" text="85%" class="setting-value"/>
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="setting-section">
                 <ui:Label text="화면" class="section-title"/>
                 <ui:VisualElement class="setting-row">
                     <ui:Label text="전체 화면" class="setting-label"/>
                     <ui:Toggle name="FullscreenToggle" value="true" class="setting-toggle"/>
-                </ui:VisualElement>
-                <ui:VisualElement class="setting-row">
                     <ui:Label text="수직 동기화" class="setting-label"/>
                     <ui:Toggle name="VSyncToggle" value="true" class="setting-toggle"/>
                 </ui:VisualElement>

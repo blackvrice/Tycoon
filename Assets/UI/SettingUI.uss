@@ -9,7 +9,7 @@
 
 .setting-window {
     width: 520px;
-    padding: 18px;
+    padding: 14px 18px;
     border-radius: 18px;
     background-color: rgb(31, 35, 43);
     border-width: 1px;
@@ -21,7 +21,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 8px;
 }
 
 .setting-title {
@@ -45,8 +45,8 @@
 }
 
 .setting-section {
-    padding: 14px;
-    margin-bottom: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
     border-radius: 14px;
     background-color: rgb(42, 48, 58);
     border-width: 1px;
@@ -54,16 +54,17 @@
 }
 
 .section-title {
-    margin-bottom: 12px;
+    margin-bottom: 6px;
     color: rgb(170, 180, 194);
     font-size: 14px;
 }
 
+/* 음량 다섯 줄과 저장 단추까지 1280×720에 들어가는 높이 */
 .setting-row {
-    min-height: 42px;
+    min-height: 36px;
     flex-direction: row;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
 }
 
 .setting-label {

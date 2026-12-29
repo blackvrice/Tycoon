@@ -132,7 +132,7 @@ public sealed class WorldState
 | `Inventory`, `InventorySlot`, `ItemStack` | 유지 | **M1** `CanReceive(item, amount)`로 6개 클래스에 복사돼 있던 검사를 모음 |
 | `GameWorldGrid`, `SceneTransitionController` | 유지 | |
 | `CameraMove`, `SettingsManager` | 수정 | **M6** 그림의 한 픽셀이 화면 픽셀 정수 개를 차지하는 카메라 크기, 바탕 화면에 들어가는 창 크기 |
-| `AudioManager` | 수정 | **M5** 배경음악은 씬이 바뀌어도 남는 `MusicPlayer`가 재생. `AudioManager`는 곡과 음량만 알려 줌. **2.0** 아침·낮·노을·밤 곡으로 나눔 |
+| `AudioManager` | 수정 | **M5** 배경음악은 씬이 바뀌어도 남는 `MusicPlayer`가 재생. `AudioManager`는 곡과 음량만 알려 줌. **2.0** `Tycoon.Audio`로 다시 만듦. 씬에 놓지 않고 켜질 때 한 번 생김. `MusicPlayer`와 `GameAudioLibrary`는 삭제([사운드 안내](AUDIO_GUIDE.md)) |
 | `FieldTile`, `CropInstance`, `FarmGrid` | 수정 | **M1** 상태를 `WorldState` 기록에 두고 실제 시계 보정 삭제. **M2** 일 단위 성장과 재수확 |
 | `FarmTileControl` | 축소 | **M1** 타일맵 그리기만. 출발 시각과 캐시 코드 삭제 |
 | `FarmInteractionController` | 수정 | **M4** 도구 단계별 대상 칸 계산과 범위 표시. **M5** 마우스로 가리킨 칸 고르기. **M6** 가리킨 밭 칸이 옆의 상인보다 먼저 답함(`IsPointingAtField`) |

@@ -10,7 +10,7 @@ Unity 6와 C#으로 만든 싱글 플레이 농장 경영 게임입니다. 대�
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 107/107 · PlayMode 183/183 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 125/125 · PlayMode 179/179 · Windows Build |
 
 ## Overview
 
@@ -41,7 +41,7 @@ Title → New Game → 내 마을 (집, 밭, 숲, 방목장) ⇄ 옆 마을 (상
 - 첫 플레이 가이드: 첫 사흘에 네 가지씩 나눈 상태 기반 안내. 다음에 할 자리나 나가는 길을 화살표로 가리킴
 - 마을 사람: 은행원과 지역 상인 넷이 상환일, 등급 상승, 새 시설을 대화로 알려 줌
 - 마을 꾸미기: 4일차부터 `V`로 길, 울타리, 꽃, 덤불을 놓고 옮기고 거둠. 거둔 물건은 다시 놓을 때 재료가 들지 않고, 집에서 출구와 사람들에게 가는 길은 막을 수 없음
-- 배경음악: 타이틀, 아침, 낮, 노을, 밤 다섯 곡이 시각에 따라 바뀌고 지역을 오가도 이어짐
+- 배경음악: 타이틀, 아침, 낮, 노을, 밤, 작업장, 하루 정산에 맞춰 부드럽게 바뀌고 지역을 오가도 이어짐. 음악·효과음·환경음·화면 소리 음량을 따로 조절
 - 두 지역: 밭, 숲, 방목장, 작업장이 모두 내 마을에 있고, 씨앗·건물·동물을 사고 주문을 받는 일은 길 건너 옆 마을에서 함
 - 출하 상자: 집 앞 상자에 넣어 둔 수확물은 그날 밤 정산에서 상점과 같은 값으로 팔리고, 자기 전에는 도로 꺼낼 수 있음
 
@@ -115,8 +115,8 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`
 
 2026-12-29 Unity Test Runner 결과:
 
-- **EditMode 107/107** — 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장·출하 규칙, 안내와 대화의 조건과 대본, 마을 꾸미기 규칙과 길 막힘 검사, 실제 데이터와 빌드에서 잰 작업 시간으로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이, 아이템 이름에 맞는 조사
-- **PlayMode 183/183** — 밭과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v8 변환, 가상 마우스와 키보드로 하는 마을 꾸미기, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 출하, 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 세 실제 씬 smoke와 내 마을 코어 루프
+- **EditMode 125/125** — 시장·등급·대출·엔딩과 구획·도구·주문·축산·작업장·출하 규칙, 안내와 대화의 조건과 대본, 마을 꾸미기 규칙과 길 막힘 검사, 실제 데이터와 빌드에서 잰 작업 시간으로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이, 아이템 이름에 맞는 조사
+- **PlayMode 179/179** — 밭과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v8 변환, 가상 마우스와 키보드로 하는 마을 꾸미기, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 출하, 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 세 실제 씬 smoke와 내 마을 코어 루프
 - **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 타이틀/HUD/상점/장부/작업장/출하 상자/대화/설정/정산/엔딩 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
@@ -212,10 +212,11 @@ Windows 실행 파일은 Unity 메뉴 `Tycoon/Build/Build Windows Portfolio`로 
 - [Development Status](DEVELOPMENT_STATUS.md)
 - [완성판 게임 설계](docs/GAME_DESIGN.md) · [기술 설계와 구현 순서](docs/TECH_DESIGN.md)
 - [다음 버전 설계: 나만의 마을 만들기](docs/VILLAGE_DESIGN.md) (V1 짓기와 R1 지역 합치기까지 구현)
+- [사운드 안내](docs/AUDIO_GUIDE.md)
 - [플레이 테스트 기록표](docs/PLAYTEST.md)
 
 ## Asset Credits
 
-게임에 들어가는 그림은 `Assets/Sprite/Tycoon`에 있습니다. PixelLab으로 그린 뒤 색과 칸을 맞추고, 울타리·나무 길·대화 상자는 같은 색으로 직접 그렸습니다. 타이틀 배경(`TitleBackdrop.png`)은 게임의 마을 장면을 찍은 것입니다. 배경음악 다섯 곡은 개발자가 AI 음악 도구로 만들었고, 효과음 일곱 개는 `docs/make_sounds.py`로 만들었습니다. 따로 표기해야 하는 외부 그림과 소리는 없습니다.
+게임에 들어가는 그림은 `Assets/Sprite/Tycoon`에 있습니다. PixelLab으로 그린 뒤 색과 칸을 맞추고, 울타리·나무 길·대화 상자는 같은 색으로 직접 그렸습니다. 타이틀 배경(`TitleBackdrop.png`)은 게임의 마을 장면을 찍은 것입니다. 배경음악 열일곱 곡은 개발자가 AI 음악 도구로 만들었고, 효과음 일곱 개는 `docs/make_sounds.py`로 만들었습니다. 따로 표기해야 하는 외부 그림과 소리는 없습니다.
 
 `Assets/Sprite`의 `Sprout Lands …`와 `Sprout Sorry pack` 폴더는 1.0과 1.0.1에서 쓰던 [Cup Nooble의 Sprout Lands](https://cupnooble.itch.io/sprout-lands-asset-pack)이며 이제 게임에 들어가지 않습니다(`AssetCreditEditModeTests`가 확인). 맨 위 영상도 1.0 때의 화면입니다. 이 폴더와 1.0, 1.0.1에는 비상업 이용과 제작자 표기 조건이 그대로 적용됩니다.

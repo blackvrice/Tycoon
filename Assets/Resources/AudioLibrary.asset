@@ -1,0 +1,413 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec7f40d95ef6b8f40ac4ffefa5397114, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: Game.Runtime::Tycoon.Audio.AudioLibrary
+  mixer: {fileID: 24100000, guid: 73a827bd62c52224aa164989120d1fd5, type: 2}
+  bgm:
+  - id: 1
+    clip: {fileID: 8300000, guid: ccd56a0d38bb4e418c6439bcd1603e3b, type: 3}
+    volume: 0.5
+    loopStartTime: 26.15
+    loopEndTime: 137.37
+    fadeSeconds: 1.5
+    muffleIndoors: 0
+  - id: 2
+    clip: {fileID: 8300000, guid: 7840f8e3335388147990d465c4d15fd9, type: 3}
+    volume: 0.5
+    loopStartTime: 23
+    loopEndTime: 151.78
+    fadeSeconds: 1.5
+    muffleIndoors: 0
+  - id: 10
+    clip: {fileID: 8300000, guid: 4fc0aeb50c004fa392f608ab5bef8495, type: 3}
+    volume: 0.5
+    loopStartTime: 14.5
+    loopEndTime: 156.74
+    fadeSeconds: 3
+    muffleIndoors: 1
+  - id: 11
+    clip: {fileID: 8300000, guid: 9dcb69ac41bd42d2a946012d6fb14a92, type: 3}
+    volume: 0.5
+    loopStartTime: 17
+    loopEndTime: 156.64
+    fadeSeconds: 3
+    muffleIndoors: 1
+  - id: 12
+    clip: {fileID: 8300000, guid: 0d352bd76e4d48af9dbec4cd65402e1c, type: 3}
+    volume: 0.5
+    loopStartTime: 11.25
+    loopEndTime: 143.01
+    fadeSeconds: 3
+    muffleIndoors: 1
+  - id: 13
+    clip: {fileID: 8300000, guid: 6da4adc8d31f404d9b1960595b32a3a9, type: 3}
+    volume: 0.5
+    loopStartTime: 24
+    loopEndTime: 153.5
+    fadeSeconds: 3
+    muffleIndoors: 1
+  - id: 20
+    clip: {fileID: 8300000, guid: 4f7ba1f2d934f6446862800c4ba925cf, type: 3}
+    volume: 0.5
+    loopStartTime: 31
+    loopEndTime: 149.85
+    fadeSeconds: 3
+    muffleIndoors: 1
+  - id: 21
+    clip: {fileID: 8300000, guid: 25f499196cc17714487ec260c7c3408f, type: 3}
+    volume: 0.5
+    loopStartTime: 21
+    loopEndTime: 163.82
+    fadeSeconds: 3
+    muffleIndoors: 1
+  - id: 22
+    clip: {fileID: 8300000, guid: 7f4c802dad2bb8a46b83a8216dafd85d, type: 3}
+    volume: 0.5
+    loopStartTime: 23.5
+    loopEndTime: 151.5
+    fadeSeconds: 3
+    muffleIndoors: 1
+  - id: 23
+    clip: {fileID: 8300000, guid: d05c541223e45924fbb232df032ded1c, type: 3}
+    volume: 0.5
+    loopStartTime: 16
+    loopEndTime: 146
+    fadeSeconds: 3
+    muffleIndoors: 1
+  - id: 30
+    clip: {fileID: 0}
+    volume: 0.5
+    loopStartTime: 0
+    loopEndTime: 0
+    fadeSeconds: 2.5
+    muffleIndoors: 1
+  - id: 31
+    clip: {fileID: 8300000, guid: d05c541223e45924fbb232df032ded1c, type: 3}
+    volume: 0.5
+    loopStartTime: 16
+    loopEndTime: 146
+    fadeSeconds: 2.5
+    muffleIndoors: 1
+  - id: 40
+    clip: {fileID: 0}
+    volume: 0.5
+    loopStartTime: 0
+    loopEndTime: 0
+    fadeSeconds: 2
+    muffleIndoors: 0
+  - id: 41
+    clip: {fileID: 0}
+    volume: 0.5
+    loopStartTime: 0
+    loopEndTime: 0
+    fadeSeconds: 2
+    muffleIndoors: 0
+  - id: 42
+    clip: {fileID: 8300000, guid: 4d88fbacf524eee49a30a8f164e880b1, type: 3}
+    volume: 0.5
+    loopStartTime: 30.95
+    loopEndTime: 152.07
+    fadeSeconds: 2
+    muffleIndoors: 0
+  - id: 43
+    clip: {fileID: 8300000, guid: c2f9bb9012a6ac04aab3b5f2d4f835aa, type: 3}
+    volume: 0.5
+    loopStartTime: 20.25
+    loopEndTime: 131.47
+    fadeSeconds: 2
+    muffleIndoors: 1
+  - id: 44
+    clip: {fileID: 8300000, guid: 227b57abbad220c408229f1d21f5a664, type: 3}
+    volume: 0.5
+    loopStartTime: 13.25
+    loopEndTime: 144.41
+    fadeSeconds: 2
+    muffleIndoors: 1
+  - id: 45
+    clip: {fileID: 8300000, guid: 21c810d95fdce7d41a0e4ad225f0294f, type: 3}
+    volume: 0.5
+    loopStartTime: 15.55
+    loopEndTime: 151.08
+    fadeSeconds: 2
+    muffleIndoors: 0
+  - id: 46
+    clip: {fileID: 8300000, guid: 16a72e33d806d8649badcfe90d9b77a1, type: 3}
+    volume: 0.5
+    loopStartTime: 14.25
+    loopEndTime: 166.5
+    fadeSeconds: 2
+    muffleIndoors: 1
+  - id: 50
+    clip: {fileID: 8300000, guid: db9ecc7cf59300547a384a1ecb07807f, type: 3}
+    volume: 0.5
+    loopStartTime: 20.25
+    loopEndTime: 152.25
+    fadeSeconds: 2
+    muffleIndoors: 1
+  - id: 51
+    clip: {fileID: 8300000, guid: 75cef5580005c7c4b81d3cf624709719, type: 3}
+    volume: 0.5
+    loopStartTime: 11.5
+    loopEndTime: 143.5
+    fadeSeconds: 0.8
+    muffleIndoors: 1
+  ambience:
+  - id: 1
+    clip: {fileID: 0}
+    volume: 0.15
+    isIndoor: 0
+  - id: 2
+    clip: {fileID: 0}
+    volume: 0.15
+    isIndoor: 0
+  - id: 3
+    clip: {fileID: 0}
+    volume: 0.15
+    isIndoor: 0
+  - id: 4
+    clip: {fileID: 0}
+    volume: 0.15
+    isIndoor: 1
+  - id: 5
+    clip: {fileID: 0}
+    volume: 0.15
+    isIndoor: 1
+  - id: 6
+    clip: {fileID: 0}
+    volume: 0.15
+    isIndoor: 0
+  sfx:
+  - id: 1
+    clips:
+    - {fileID: 8300000, guid: 9ffb2d99c52db70498ca31496c06aa58, type: 3}
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 2
+    clips:
+    - {fileID: 8300000, guid: 4e5269d4adf42bc4687ce32f4ca965af, type: 3}
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.97
+    pitchMax: 1.03
+    cooldown: 0.05
+    isUI: 0
+  - id: 3
+    clips:
+    - {fileID: 8300000, guid: 82315526a95b5d04db5904668e5e9351, type: 3}
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 4
+    clips:
+    - {fileID: 8300000, guid: b9fc7a29e3b2b614f87705fc90c29b62, type: 3}
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.97
+    pitchMax: 1.03
+    cooldown: 0.05
+    isUI: 0
+  - id: 5
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 0
+  - id: 20
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 21
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 22
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 23
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 40
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 41
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 42
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 43
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 44
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 0
+  - id: 60
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 61
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 62
+    clips: []
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
+  - id: 63
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 0
+  - id: 64
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 0
+  - id: 80
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 0
+  - id: 81
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 0
+  - id: 82
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 0
+  - id: 83
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 1
+  - id: 84
+    clips: []
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 1
+  - id: 85
+    clips:
+    - {fileID: 8300000, guid: 89470a4347b709d46b56c825389c8fd3, type: 3}
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 1
+  - id: 86
+    clips:
+    - {fileID: 8300000, guid: 4e5269d4adf42bc4687ce32f4ca965af, type: 3}
+    volume: 1
+    volumeJitter: 0
+    pitchMin: 1
+    pitchMax: 1
+    cooldown: 0.05
+    isUI: 1
+  - id: 100
+    clips:
+    - {fileID: 8300000, guid: edf281f42e1082348a39960604ba95d5, type: 3}
+    - {fileID: 8300000, guid: 8945aa6d39e0e184494d6cad8f9661e8, type: 3}
+    volume: 1
+    volumeJitter: 0.05
+    pitchMin: 0.92
+    pitchMax: 1.08
+    cooldown: 0.05
+    isUI: 0
