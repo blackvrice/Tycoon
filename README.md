@@ -10,7 +10,7 @@ Unity 6와 C#으로 만든 싱글 플레이 농장 경영 게임입니다. 대�
 
 | 개발 | Engine | Language | 핵심 기술 | 최신 검증 |
 |---|---|---|---|---|
-| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 125/125 · PlayMode 182/182 · Windows Build |
+| 개인 프로젝트 / 1인 개발 | Unity `6000.3.10f1` | C# | Domain State · ScriptableObject · Save/Load · UI Toolkit | EditMode 125/125 · PlayMode 183/183 · Windows Build |
 
 ## Overview
 
@@ -117,7 +117,7 @@ Load는 ScriptableObject 자체를 직렬화하지 않고 ID로 `ContentCatalog`
 2026-12-29 Unity Test Runner 결과:
 
 - **EditMode 136/136** — 시장·등급·대출·엔딩과 밭·도구·주문·축산·작업장·출하 규칙, 안내와 대화의 조건과 대본, 마을 꾸미기와 구역 정하기의 규칙과 길 막힘 검사(아무렇게나 500번 옮겨 보기 포함), 실제 데이터와 빌드에서 잰 작업 시간으로 여섯 가지 플레이를 100번씩 돌려 완납일이 설계의 ±2일인지 보는 자동 플레이, 아이템 이름에 맞는 조사
-- **PlayMode 182/182** — 밭과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v9 변환, 가상 마우스와 키보드로 하는 마을 꾸미기와 구역 정하기, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 출하, 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 세 실제 씬 smoke와 내 마을 코어 루프
+- **PlayMode 183/183** — 밭과 밤 정산 규칙, 실제 씬에서 이어서 보내는 사흘, Inventory/Shop/Economy, 저장 복구와 v2~v9 변환, 가상 마우스와 키보드로 하는 마을 꾸미기와 구역 정하기, 대화 상자와 안내 화살표, 타이틀과 설정, 가상 마우스와 키보드로 하는 밭 조준, 화면 크기별 카메라 배율과 창 크기, 시설을 사서 쓰는 흐름, 상인 거래와 출하, 장부 상환에서 엔딩까지의 화면 흐름, 씬 왕복 뒤 상태 동일성, UI, 씬 이동, 세 실제 씬 smoke와 내 마을 코어 루프
 - **Responsive UI** — 1920×1080, 1600×900, 1280×720 UI Toolkit 렌더 타깃에서 타이틀/HUD/상점/장부/작업장/출하 상자/대화/설정/정산/엔딩 경계와 모달 겹침 검증
 - **C# compile** — `Game.Runtime`, `Assembly-CSharp-Editor`, `PlayMode` 모두 warning 0 / error 0
 
