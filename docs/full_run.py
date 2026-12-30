@@ -13,7 +13,7 @@ import pathlib
 import subprocess
 import sys
 
-ACTIVITY_COLUMNS = ["travel", "harvest", "water", "yard", "workshop", "ship", "orders", "shop", "till", "plant", "wood"]
+ACTIVITY_COLUMNS = ["travel", "harvest", "water", "yard", "workshop", "ship", "orders", "shop", "till", "plant", "wood", "neighbors"]
 
 
 def read_log(path):

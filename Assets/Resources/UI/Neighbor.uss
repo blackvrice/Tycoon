@@ -1,0 +1,70 @@
+.neighbor-header {
+    flex-direction: row;
+    align-items: flex-start;
+    flex-shrink: 0;
+}
+
+.neighbor-portrait {
+    width: 96px;
+    height: 96px;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.neighbor-intro {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.neighbor-title-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.neighbor-hearts {
+    margin: 0 10px 0 16px;
+    flex-direction: row;
+}
+
+.neighbor-heart {
+    width: 24px;
+    height: 24px;
+    margin-right: 2px;
+    background-image: url("project://database/Assets/Sprite/Tycoon/VillageFurniture.png?fileID=5893146198013228014&guid=b1c0e7a94d5f4a3e8f6d2b7c9e0a1f52&type=3#heart");
+}
+
+.neighbor-heart.empty {
+    opacity: 0.4;
+    background-image: url("project://database/Assets/Sprite/Tycoon/VillageFurniture.png?fileID=5893146198013228015&guid=b1c0e7a94d5f4a3e8f6d2b7c9e0a1f52&type=3#heart_empty");
+}
+
+.neighbor-line {
+    min-height: 66px;
+    margin-top: 8px;
+    font-size: 17px;
+    color: rgb(245, 232, 208);
+    white-space: normal;
+}
+
+.neighbor-close {
+    margin-left: 12px;
+}
+
+.neighbor-section {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.neighbor-gifts {
+    margin-right: 10px;
+}
+
+.neighbor-caption {
+    font-size: 16px;
+    -unity-font-style: bold;
+    color: rgb(255, 224, 145);
+}
+
+.neighbor-list {
+    height: 270px;
+}

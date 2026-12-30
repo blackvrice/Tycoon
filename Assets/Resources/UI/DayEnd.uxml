@@ -66,6 +66,9 @@
                 </ui:VisualElement>
             </ui:VisualElement>
 
+            <!-- 이웃 소식은 오른쪽 칸이 넘치지 않게 아래 한 줄로 적는다 -->
+            <ui:Label name="NeighborLabel" text="" class="tree-text hidden"/>
+
             <ui:VisualElement class="report-footer">
                 <ui:Label name="SaveLabel" text="저장했습니다." class="save-text"/>
                 <ui:Button name="NextDayButton" text="2일차 시작" class="primary-button"/>

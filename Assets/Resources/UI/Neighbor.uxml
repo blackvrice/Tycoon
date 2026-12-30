@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <!-- 줄과 버튼의 모양은 작업장 화면과 같다 -->
+    <Style src="Workshop.uss"/>
+    <Style src="Neighbor.uss"/>
+    <ui:VisualElement name="NeighborRoot" class="workshop-root hidden">
+        <ui:VisualElement name="NeighborPanel" class="workshop-panel">
+            <ui:VisualElement class="neighbor-header">
+                <ui:Image name="NeighborPortrait" class="neighbor-portrait"/>
+                <ui:VisualElement class="neighbor-intro">
+                    <ui:VisualElement class="neighbor-title-row">
+                        <ui:Label name="NeighborNameLabel" text="" class="workshop-title"/>
+                        <ui:VisualElement name="NeighborHearts" class="neighbor-hearts"/>
+                        <ui:Label name="NeighborHeartLabel" text="" class="workshop-caption"/>
+                    </ui:VisualElement>
+                    <ui:Label name="NeighborLineLabel" text="" class="neighbor-line"/>
+                </ui:VisualElement>
+                <ui:Button name="NeighborCloseButton" text="닫기" class="workshop-button neighbor-close"/>
+            </ui:VisualElement>
+            <ui:VisualElement class="workshop-columns">
+                <ui:VisualElement class="workshop-section neighbor-section neighbor-gifts">
+                    <ui:Label text="선물" class="neighbor-caption"/>
+                    <ui:Label name="NeighborGiftLabel" text="" class="workshop-detail"/>
+                    <ui:ScrollView name="NeighborGiftList" class="neighbor-list" horizontal-scroller-visibility="Hidden"/>
+                </ui:VisualElement>
+                <ui:VisualElement class="workshop-section neighbor-section">
+                    <ui:Label text="부탁" class="neighbor-caption"/>
+                    <ui:Label text="옆 마을 주문판에서 넘겨도 됩니다." class="workshop-detail"/>
+                    <ui:ScrollView name="NeighborRequestList" class="neighbor-list" horizontal-scroller-visibility="Hidden"/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
